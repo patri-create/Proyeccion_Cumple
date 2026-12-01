@@ -227,6 +227,7 @@
     slide.querySelectorAll('[data-count]').forEach(countUp);
     slide.querySelectorAll('.countdown').forEach(countdown);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
+    if (slide.classList.contains('slide--terminal')) runConsole();
   }
 
   /** Detiene temporizadores al salir de una diapositiva. */
@@ -241,6 +242,7 @@
       el.classList.add('is-pending');
       el.classList.remove('is-revealed');
     });
+    if (slide.classList.contains('slide--terminal')) resetConsole();
   }
 
   /* =================================================================
@@ -365,6 +367,117 @@
     bootTimers.push(setTimeout(onDone, BOOT_TOTAL));
   }
 
+  /* ============ Terminal de conexión remota (diapositiva 06) ============
+     Edita libremente los pasos, los tiempos y la pregunta. Cualquier
+     respuesta se da por buena: lo único que importa es que escriba algo. */
+  const CONSOLE_STEPS = [
+    { at: 0,    text: '> ssh allstar7@archivo-central.acc' },
+    { at: 700,  text: '> Clave pública aceptada',                    tag: 'ok',   tagText: 'OK' },
+    { at: 1500, text: '> Túnel VPN · 3 saltos (Madrid · Reikiavik · ???)' },
+    { at: 2400, text: '> Montando unidad remota…' },
+    { at: 3200, text: '> Integridad del volumen ……… 100%',           tag: 'ok',   tagText: 'ÍNTEGRO' },
+    { at: 4100, text: '> Directorios recuperados: 3' },
+    { at: 5000, text: '> Se requiere verificación humana.',          tag: 'warn', tagText: 'PENDIENTE' }
+  ];
+  const CONSOLE_QUESTION = '¿Qué le regalarías a la agente ALLSTAR7 si no existiera el dinero?';
+  const CONSOLE_ANSWER_STEPS = [
+    { at: 600,  text: '> Contrastando con el perfil psicológico…' },
+    { at: 1600, text: '> Coincidencia suficiente.',  tag: 'ok', tagText: 'VÁLIDA' },
+    { at: 2500, text: 'Acceso al archivo concedido', ok: true }
+  ];
+  const CONSOLE_QUESTION_AT = 6000;   // cuándo aparece la pregunta
+  const CONSOLE_ADVANCE_IN  = 1600;   // espera tras el visto bueno
+
+  const consoleBody  = document.getElementById('consoleBody');
+  const consoleForm  = document.getElementById('consoleForm');
+  const consoleInput = document.getElementById('consoleInput');
+  const consoleState = document.getElementById('consoleState');
+  let consoleTimers = [];
+  let consoleDone = false;
+
+  function consolePrint(text, opts) {
+    const o = opts || {};
+    const line = document.createElement('p');
+    line.className = 'console__line'
+      + (o.question ? ' is-question' : '')
+      + (o.echo ? ' is-echo' : '')
+      + (o.ok ? ' is-ok' : '');
+    line.textContent = text;
+    if (o.tagText) {
+      const tag = document.createElement('span');
+      tag.className = o.tag || 'ok';
+      tag.textContent = ' ' + o.tagText;
+      line.appendChild(tag);
+    }
+    consoleBody.appendChild(line);
+    consoleBody.scrollTop = consoleBody.scrollHeight;
+    return line;
+  }
+
+  function resetConsole() {
+    consoleTimers.forEach(clearTimeout);
+    consoleTimers = [];
+    consoleDone = false;
+    if (!consoleBody) return;
+    consoleBody.innerHTML = '';
+    consoleForm.hidden = true;
+    consoleInput.value = '';
+    consoleInput.disabled = false;
+    consoleState.textContent = 'CONECTANDO';
+    consoleState.classList.remove('is-ok');
+  }
+
+  function runConsole() {
+    resetConsole();
+    CONSOLE_STEPS.forEach((step) => {
+      consoleTimers.push(setTimeout(() => {
+        consolePrint(step.text, step);
+        AudioManager.playSfx('beep', 0.28);
+      }, step.at));
+    });
+
+    consoleTimers.push(setTimeout(() => {
+      consolePrint(CONSOLE_QUESTION, { question: true });
+      consoleState.textContent = 'ESPERANDO RESPUESTA';
+      consoleForm.hidden = false;
+      consoleInput.focus();
+      AudioManager.playSfx('alert', 0.4);
+    }, CONSOLE_QUESTION_AT));
+  }
+
+  if (consoleForm) {
+    consoleForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (consoleDone) return;
+      const answer = consoleInput.value.trim();
+      if (!answer) { consoleInput.focus(); return; }   // que escriba algo
+      consoleDone = true;
+
+      consolePrint('> ' + answer, { echo: true });
+      consoleInput.disabled = true;
+      consoleForm.hidden = true;
+      AudioManager.playSfx('click');
+
+      CONSOLE_ANSWER_STEPS.forEach((step) => {
+        consoleTimers.push(setTimeout(() => {
+          consolePrint(step.text, step);
+          AudioManager.playSfx(step.ok ? 'access' : 'beep', step.ok ? 0.7 : 0.3);
+          if (step.ok) {
+            consoleState.textContent = 'CONECTADO';
+            consoleState.classList.add('is-ok');
+          }
+        }, step.at));
+      });
+
+      const last = CONSOLE_ANSWER_STEPS[CONSOLE_ANSWER_STEPS.length - 1].at;
+      consoleTimers.push(setTimeout(() => {
+        const slide = consoleForm.closest('.slide');
+        if (slide) slide.classList.add('is-unlocked');
+        next();
+      }, last + CONSOLE_ADVANCE_IN));
+    });
+  }
+
   /* -------------------- Arranque -------------------- */
   function enterDeck() {
     bootTimers.forEach(clearTimeout);
@@ -392,6 +505,8 @@
 
   /* -------------------- Teclado -------------------- */
   document.addEventListener('keydown', (e) => {
+    // Mientras se escribe en la terminal, el teclado no navega
+    if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
     if (!started) {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
       return;
@@ -445,6 +560,18 @@
     if (!opener) return;
     const slide = opener.closest('.slide');
     if (slide) slide.classList.add('is-unlocked');
+
+    /* En el escritorio: el directorio abierto queda marcado y el
+       siguiente empieza a descifrarse, como si fuera a caer después. */
+    if (opener.classList.contains('folder')) {
+      opener.classList.add('is-opened');
+      opener.querySelector('.folder__meta').textContent = 'Nivel 1 · Abierto';
+      const siguiente = opener.parentElement.querySelector('.folder--locked:not(.is-thawing)');
+      if (siguiente) {
+        siguiente.classList.add('is-thawing');
+        siguiente.querySelector('.folder__meta').textContent = 'Nivel 2 · Descifrando…';
+      }
+    }
     next();
   });
 
@@ -546,6 +673,15 @@
     slides.forEach((s) => s.classList.remove('is-unlocked'));
     if (retinaBtn) retinaBtn.disabled = false;
     document.querySelectorAll('.redacted.is-open, .evidence.is-open').forEach((b) => b.classList.remove('is-open'));
+    const presente = document.getElementById('folderPresente');
+    if (presente) {
+      presente.classList.remove('is-opened');
+      presente.querySelector('.folder__meta').textContent = 'Nivel 1 · Acceso permitido';
+    }
+    document.querySelectorAll('.folder.is-thawing').forEach((f) => {
+      f.classList.remove('is-thawing');
+      f.querySelector('.folder__meta').textContent = 'Nivel 2 · Requiere nivel 1';
+    });
     goTo(0, { force: true, silent: true });
   }
   if (restartBtn) restartBtn.addEventListener('click', restart);

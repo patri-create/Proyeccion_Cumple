@@ -229,7 +229,32 @@
       </div>
     </section>
 
-    <!-- ============ 06 · ESCRITORIO / CARPETAS ============
+    <!-- ============ 06 · CONEXIÓN REMOTA ============
+         Registro de conexión + pregunta de seguridad. Vale cualquier
+         respuesta. Los pasos y la pregunta están en js/app.js
+         (CONSOLE_STEPS, CONSOLE_QUESTION y CONSOLE_ANSWER_STEPS). -->
+    <section class="slide slide--terminal" data-music="./assets/audio/musica-tension.mp3" data-sfx="beep" data-lock>
+      <div class="slide__content">
+        <p class="eyebrow">Sección 05 — Enlace con el archivo central</p>
+        <div class="console">
+          <div class="console__bar">
+            <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="console__title">sesión remota · acc-01</span>
+            <span class="console__state" id="consoleState">CONECTANDO</span>
+          </div>
+          <div class="console__body" id="consoleBody"></div>
+          <form class="console__prompt" id="consoleForm" hidden autocomplete="off">
+            <span class="console__caret" aria-hidden="true">&gt;</span>
+            <input id="consoleInput" class="console__input" type="text"
+                   autocomplete="off" autocorrect="off" spellcheck="false"
+                   aria-label="Respuesta a la pregunta de seguridad" />
+            <button class="console__send" type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 07 · ESCRITORIO / CARPETAS ============
          Solo 'Presente' es pulsable y lleva a la diapositiva siguiente.
          Para habilitar otra carpeta: quítale la clase folder--locked,
          el atributo disabled y el bloque <span class="folder__lock">,
@@ -248,14 +273,15 @@
 
             <div class="folders">
               <!-- Carpeta habilitada -->
-              <button class="folder" type="button" data-unlock data-click-sfx="reveal">
+              <button class="folder" type="button" id="folderPresente" data-unlock data-click-sfx="reveal">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
                   </svg>
                 </span>
                 <span class="folder__name">Presente</span>
-                <span class="folder__meta">ACCESO PERMITIDO</span>
+                <span class="folder__link">\\ACC-01\PRESENTE</span>
+                <span class="folder__meta">Nivel 1 · Acceso permitido</span>
               </button>
 
               <!-- Carpetas bloqueadas -->
@@ -272,7 +298,9 @@
                   </span>
                 </span>
                 <span class="folder__name">Experimento futuro</span>
-                <span class="folder__meta">RESTRINGIDO</span>
+                <span class="folder__link">\\ACC-01\EXP_FUTURO</span>
+                <span class="folder__meta">Nivel 2 · Requiere nivel 1</span>
+                <span class="folder__bar" aria-hidden="true"><i></i></span>
               </button>
 
               <button class="folder folder--locked" type="button" disabled>
@@ -288,7 +316,9 @@
                   </span>
                 </span>
                 <span class="folder__name">Futuro</span>
-                <span class="folder__meta">RESTRINGIDO</span>
+                <span class="folder__link">\\ACC-01\FUTURO</span>
+                <span class="folder__meta">Nivel 3 · Requiere nivel 2</span>
+                <span class="folder__bar" aria-hidden="true"><i></i></span>
               </button>
             </div>
           </div>
@@ -296,7 +326,7 @@
       </div>
     </section>
 
-    <!-- ============ 07 · PRESENTE ============
+    <!-- ============ 08 · PRESENTE ============
          De momento en blanco: el contenido va dentro de slide__content. -->
     <section class="slide slide--presente" data-sfx="beep">
       <div class="slide__content slide__content--center">
@@ -340,7 +370,7 @@
     <span class="hud__label">SECCIÓN</span>
     <span id="slideNum" class="hud__num">01</span>
     <span class="hud__sep">/</span>
-    <span id="slideTotal" class="hud__total">07</span>
+    <span id="slideTotal" class="hud__total">08</span>
   </div>
 
   <div id="progress" class="progress" hidden><div id="progressBar" class="progress__bar"></div></div>
