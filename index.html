@@ -38,13 +38,11 @@
       <p class="intro__code">N.º DE CASO <span class="ph">[00-000]</span> · NIVEL DE ACCESO: MÁXIMO</p>
       <p class="intro__sub">
         El contenido de este dossier es confidencial. Su apertura queda registrada.
-        Active el audio: la transmisión incluye canal sonoro.
       </p>
       <button id="startBtn" class="btn-start" type="button">
         <span class="btn-start__dot" aria-hidden="true"></span>
         Iniciar desencriptado
       </button>
-      <p class="intro__hint">← → o barra espaciadora para avanzar · M silencia · F pantalla completa</p>
     </div>
   </section>
 
@@ -53,8 +51,41 @@
     <div class="scanlines" aria-hidden="true"></div>
     <div class="grid-bg" aria-hidden="true"></div>
 
-    <!-- ============ 01 · ACCESO CONCEDIDO ============ -->
-    <section class="slide slide--boot" data-music="./assets/audio/musica-intro.mp3" data-sfx="access">
+    <!-- ============ 01 · ACCESO DENEGADO ============
+         data-lock impide avanzar hasta escanear la retina.
+         Quita el atributo si prefieres poder saltarla. -->
+    <section class="slide slide--denied" data-music="./assets/audio/musica-intro.mp3" data-sfx="denied" data-lock>
+      <div class="slide__content slide__content--center">
+        <div class="denied__sigil" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" />
+            <path d="M24 24l52 52" />
+          </svg>
+        </div>
+        <h2 class="denied__title">Acceso denegado</h2>
+        <p class="denied__reason">
+          Credenciales insuficientes · Error <span class="ph">[403]</span><br />
+          Se requiere autenticación biométrica de nivel 1.
+        </p>
+
+        <!-- Botón de escaneo: al pulsarlo corre la animación y pasa a la
+             diapositiva siguiente (Acceso concedido). -->
+        <button id="retinaBtn" class="btn-retina" type="button" data-click-sfx="retina">
+          <span class="btn-retina__eye" aria-hidden="true">
+            <svg viewBox="0 0 48 28">
+              <path d="M2 14s8-11 22-11 22 11 22 11-8 11-22 11S2 14 2 14z" />
+              <circle cx="24" cy="14" r="6.5" />
+            </svg>
+          </span>
+          Escanear retina
+        </button>
+
+        <p class="denied__hint">Coloque el ojo frente al lector y no parpadee.</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 · ACCESO CONCEDIDO ============ -->
+    <section class="slide slide--boot" data-sfx="access">
       <div class="slide__content slide__content--center">
         <div class="terminal">
           <p class="terminal__line" data-type="&gt; Estableciendo conexión segura..."></p>
@@ -66,7 +97,7 @@
       </div>
     </section>
 
-    <!-- ============ 02 · PERFIL DEL AGENTE ============ -->
+    <!-- ============ 03 · PERFIL DEL AGENTE ============ -->
     <section class="slide slide--profile" data-sfx="scan">
       <div class="slide__content">
         <p class="eyebrow">Sección 01 — Identificación del sujeto</p>
@@ -105,7 +136,7 @@
       </div>
     </section>
 
-    <!-- ============ 03 · HISTORIAL DE MISIONES ============ -->
+    <!-- ============ 04 · HISTORIAL DE MISIONES ============ -->
     <section class="slide slide--timeline" data-music="./assets/audio/musica-tension.mp3" data-sfx="beep">
       <div class="slide__content">
         <p class="eyebrow">Sección 02 — Historial de operaciones</p>
@@ -143,7 +174,7 @@
       </div>
     </section>
 
-    <!-- ============ 04 · CAPACIDADES ============ -->
+    <!-- ============ 05 · CAPACIDADES ============ -->
     <section class="slide slide--skills" data-sfx="beep">
       <div class="slide__content">
         <p class="eyebrow">Sección 03 — Evaluación de capacidades</p>
@@ -175,7 +206,7 @@
       </div>
     </section>
 
-    <!-- ============ 05 · DOCUMENTO CENSURADO ============ -->
+    <!-- ============ 06 · DOCUMENTO CENSURADO ============ -->
     <section class="slide slide--redacted" data-music="./assets/audio/musica-misterio.mp3" data-sfx="stamp">
       <div class="slide__content">
         <p class="eyebrow">Sección 04 — Informe parcialmente censurado</p>
@@ -204,7 +235,7 @@
       </div>
     </section>
 
-    <!-- ============ 06 · TRANSMISIONES INTERCEPTADAS ============ -->
+    <!-- ============ 07 · TRANSMISIONES INTERCEPTADAS ============ -->
     <section class="slide slide--messages" data-sfx="beep">
       <div class="slide__content">
         <p class="eyebrow">Sección 05 — Transmisiones interceptadas</p>
@@ -227,7 +258,7 @@
       </div>
     </section>
 
-    <!-- ============ 07 · NUEVA MISIÓN ============ -->
+    <!-- ============ 08 · NUEVA MISIÓN ============ -->
     <section class="slide slide--briefing" data-music="./assets/audio/musica-accion.mp3" data-sfx="alert">
       <div class="slide__content">
         <p class="eyebrow eyebrow--alert">Prioridad máxima — Asignación inmediata</p>
@@ -243,7 +274,7 @@
       </div>
     </section>
 
-    <!-- ============ 08 · CIERRE ============ -->
+    <!-- ============ 09 · CIERRE ============ -->
     <section class="slide slide--final" data-music="./assets/audio/musica-final.mp3" data-sfx="fanfare">
       <div class="slide__content slide__content--center">
         <p class="eyebrow">Misión cumplida</p>
@@ -257,6 +288,25 @@
     </section>
 
   </main>
+
+  <!-- Superposición del escáner de retina (la activa el JS desde la
+       diapositiva de acceso denegado). Va fuera del deck para poder
+       cubrir toda la pantalla. -->
+  <div id="retinaScan" class="retina-scan" hidden aria-hidden="true">
+    <div class="retina-scan__lens">
+      <div class="retina-scan__ring"></div>
+      <div class="retina-scan__eye">
+        <svg viewBox="0 0 48 28">
+          <path d="M2 14s8-11 22-11 22 11 22 11-8 11-22 11S2 14 2 14z" />
+          <circle cx="24" cy="14" r="6.5" />
+          <circle cx="24" cy="14" r="2.4" />
+        </svg>
+        <span class="retina-scan__beam"></span>
+      </div>
+    </div>
+    <p class="retina-scan__status">Analizando patrón vascular…</p>
+    <div class="retina-scan__bar"><span></span></div>
+  </div>
 
   <!-- ===================== CONTROLES FLOTANTES ===================== -->
   <button id="muteBtn" class="mute-btn" type="button" hidden
@@ -273,7 +323,7 @@
     <span class="hud__label">SECCIÓN</span>
     <span id="slideNum" class="hud__num">01</span>
     <span class="hud__sep">/</span>
-    <span id="slideTotal" class="hud__total">08</span>
+    <span id="slideTotal" class="hud__total">09</span>
   </div>
 
   <div id="progress" class="progress" hidden><div id="progressBar" class="progress__bar"></div></div>

@@ -9,11 +9,13 @@ Una diapositiva sin `data-music` hereda la música de la anterior sin cortes.
 
 | Archivo | Diapositivas |
 |---|---|
-| `musica-intro.mp3` | 01 Acceso concedido · 02 Perfil |
-| `musica-tension.mp3` | 03 Historial · 04 Capacidades |
-| `musica-misterio.mp3` | 05 Documento censurado · 06 Mensajes |
-| `musica-accion.mp3` | 07 Nueva misión |
-| `musica-final.mp3` | 08 Cierre |
+| `musica-intro.mp3` | 01 Acceso denegado · 02 Acceso concedido · 03 Perfil |
+| `musica-tension.mp3` | 04 Historial · 05 Capacidades |
+| `musica-misterio.mp3` | 06 Documento censurado · 07 Mensajes |
+| `musica-accion.mp3` | 08 Nueva misión |
+| `musica-final.mp3` | 09 Cierre |
+
+(La numeración es la del *deck*; la portada de inicio no cuenta como diapositiva.)
 
 ## Efectos (SFX)
 Se registran en `js/app.js`, objeto `SFX`. Se disparan con `data-sfx` (al entrar
@@ -21,6 +23,8 @@ en la diapositiva) o `data-click-sfx` (al pulsar un elemento).
 
 | Archivo | Nombre | Dónde suena |
 |---|---|---|
+| `sfx-denegado.mp3` | `denied` | Acceso denegado y al intentar avanzar sin escanear |
+| `sfx-retina.mp3` | `retina` | Al pulsar "Escanear retina" |
 | `sfx-acceso.mp3` | `access` | Al conceder el acceso |
 | `sfx-escaner.mp3` | `scan` | Escáner de la ficha del agente |
 | `sfx-beep.mp3` | `beep` | Pitidos de consola y cuenta atrás |

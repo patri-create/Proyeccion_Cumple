@@ -17,6 +17,8 @@
               HTML como data-sfx (al entrar) o data-click-sfx (al pulsar).
      ================================================================= */
   const SFX = {
+    denied:  './assets/audio/sfx-denegado.mp3',   // "acceso denegado"
+    retina:  './assets/audio/sfx-retina.mp3',     // escáner de retina
     access:  './assets/audio/sfx-acceso.mp3',     // "acceso concedido"
     scan:    './assets/audio/sfx-escaner.mp3',    // escáner de la ficha
     beep:    './assets/audio/sfx-beep.mp3',       // pitido de consola
@@ -34,6 +36,7 @@
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
     fadeDuration: 1600,   // ms del fundido entre canciones
     navSfx:       'next', // efecto al cambiar de slide (null para desactivar)
+    retinaScanMs: 3200,   // duración del escaneo de retina
     typeSpeed:    26,     // ms por carácter en el terminal
     typeSfxEvery: 3,      // suena 'type' cada N caracteres (0 = desactivado)
     loopMusic:    true
@@ -280,7 +283,24 @@
     runSlideEffects(slides[index]);
   }
 
-  function next() { if (index < slides.length - 1) goTo(index + 1); }
+  /** Diapositivas con data-lock no dejan avanzar hasta desbloquearse. */
+  function isLocked(slide) {
+    return slide.hasAttribute('data-lock') && !slide.classList.contains('is-unlocked');
+  }
+
+  function denyAdvance(slide) {
+    AudioManager.playSfx('denied', 0.5);
+    slide.classList.remove('is-blocked');
+    void slide.offsetWidth;            // reinicia la animación
+    slide.classList.add('is-blocked');
+    setTimeout(() => slide.classList.remove('is-blocked'), 500);
+  }
+
+  function next() {
+    const current = slides[index];
+    if (isLocked(current)) { denyAdvance(current); return; }
+    if (index < slides.length - 1) goTo(index + 1);
+  }
   function prev() { if (index > 0) goTo(index - 1); }
 
   /* -------------------- Arranque -------------------- */
@@ -362,7 +382,76 @@
   /* -------------------- Controles -------------------- */
   prevBtn.addEventListener('click', prev);
   nextBtn.addEventListener('click', next);
-  if (restartBtn) restartBtn.addEventListener('click', () => goTo(0));
+
+  /* ---------------- Escáner de retina (diapositiva 2) ----------------
+     Corre la animación, desbloquea la diapositiva y pasa a la siguiente. */
+  const retinaBtn  = document.getElementById('retinaBtn');
+  const retinaScan = document.getElementById('retinaScan');
+
+  if (retinaBtn && retinaScan) {
+    const statusEl = retinaScan.querySelector('.retina-scan__status');
+    const barEl    = retinaScan.querySelector('.retina-scan__bar span');
+    const phases   = [
+      'Analizando patrón vascular…',
+      'Comparando con base de datos…',
+      'Verificando identidad…',
+      'COINCIDENCIA ENCONTRADA'
+    ];
+
+    retinaBtn.addEventListener('click', () => {
+      retinaBtn.disabled = true;
+      retinaScan.hidden = false;
+
+      const total = CONFIG.retinaScanMs;
+      const start = performance.now();
+      let phase = -1;
+      let done = false;
+
+      /* Cierra el escáner y avanza. Es idempotente: la lanza lo primero
+         que llegue, el rAF o el temporizador de seguridad. */
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(safety);
+        retinaScan.hidden = true;
+        statusEl.classList.remove('is-ok');
+        statusEl.textContent = phases[0];
+        barEl.style.width = '0%';
+        slides[index].classList.add('is-unlocked');  // desbloquea
+        next();
+      };
+
+      /* requestAnimationFrame se congela si la pestaña pasa a segundo
+         plano, así que este temporizador garantiza el desenlace. */
+      const safety = setTimeout(finish, total + 1200);
+
+      const tick = (now) => {
+        if (done) return;
+        const t = Math.min(1, (now - start) / total);
+        barEl.style.width = (t * 100) + '%';
+
+        const p = Math.min(phases.length - 1, Math.floor(t * phases.length));
+        if (p !== phase) {
+          phase = p;
+          statusEl.textContent = phases[p];
+          if (p === phases.length - 1) statusEl.classList.add('is-ok');
+          else AudioManager.playSfx('beep', 0.35);
+        }
+
+        if (t < 1) requestAnimationFrame(tick);
+        else setTimeout(finish, 650);
+      };
+      requestAnimationFrame(tick);
+    });
+  }
+
+  if (restartBtn) restartBtn.addEventListener('click', () => {
+    // Al reiniciar, vuelve a pedir el escaneo
+    slides.forEach((s) => s.classList.remove('is-unlocked'));
+    if (retinaBtn) retinaBtn.disabled = false;
+    document.querySelectorAll('.redacted.is-open').forEach((b) => b.classList.remove('is-open'));
+    goTo(0);
+  });
 
   function setMuteUI(muted) {
     muteBtn.classList.toggle('is-muted', muted);
