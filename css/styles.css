@@ -692,47 +692,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 
-/* ================= 07 · MENSAJES ================= */
-.messages {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-  gap: 1rem;
-  margin-top: 2.2rem;
-}
-.msg {
-  padding: 1.2rem 1.3rem 1.3rem;
-  border: 1px solid var(--line-soft);
-  border-left: 2px solid var(--accent);
-  background: var(--panel);
-  transition: border-color 300ms, transform 300ms var(--ease), background 300ms;
-}
-.msg:hover { transform: translateY(-4px); border-left-color: var(--accent-2); background: rgba(16,238,200,0.08); }
-.msg header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.7rem; }
-.msg__from { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.msg__meta { font-size: 0.56rem; letter-spacing: 0.16em; color: var(--ink-faint); }
-.msg p { margin: 0; font-size: 0.86rem; line-height: 1.7; color: var(--ink-dim); }
-
-/* ================= 08 · BRIEFING ================= */
-.briefing {
-  margin-top: 2.2rem;
-  border: 1px solid var(--line);
-  background: rgba(0,0,0,0.32);
-}
-.briefing__row {
-  display: grid;
-  grid-template-columns: minmax(150px, 32%) 1fr;
-  gap: 1rem;
-  padding: 0.95rem clamp(0.9rem, 2.4vw, 1.6rem);
-  border-bottom: 1px solid var(--line-soft);
-}
-.briefing__row:last-child { border-bottom: 0; }
-.briefing__key { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint); padding-top: 0.25em; }
-.briefing__val { font-size: clamp(0.9rem, 1.4vw, 1.1rem); letter-spacing: 0.04em; color: var(--ink); }
-
-.selfdestruct { margin-top: 1.8rem; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--alert); text-transform: uppercase; }
-.countdown { font-weight: 700; }
-
-/* ================= 09 · CIERRE ================= */
+/* ================= 07 · CIERRE ================= */
 .slide--final { text-align: center; }
 .final__actions { margin-top: 2.6rem; }
 
@@ -870,7 +830,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .profile { grid-template-columns: 1fr; }
   .photo { max-width: 200px; }
   .datasheet__row,
-  .briefing__row,
   .skill { grid-template-columns: 1fr; gap: 0.35rem; }
   .skill__val { text-align: left; }
   .stamp { display: none; }
