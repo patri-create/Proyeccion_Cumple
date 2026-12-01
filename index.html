@@ -185,6 +185,7 @@
         <p class="eyebrow">Sección 04 — Informe parcialmente censurado</p>
         <h2 class="headline">Lo que <em>no</em> consta en acta</h2>
         <p class="redacted-hint">Pulsa sobre los bloques negros para desclasificar.</p>
+        <div class="case-file">
         <div class="dossier">
           <p>
             El sujeto fue visto por última vez en
@@ -203,6 +204,26 @@
             La agencia considera este expediente
             <span class="redacted" data-click-sfx="reveal">altamente peligroso</span>.
           </p>
+        </div>
+
+        <!-- ---- PRUEBA ADJUNTA ----
+             Se destapa al pulsarla, como los bloques de texto.
+             Para cambiarla, sustituye el src por otro archivo de
+             ./assets/img/ -->
+        <figure class="evidence" data-click-sfx="reveal" tabindex="0" role="button"
+                aria-label="Desclasificar prueba adjunta">
+          <div class="evidence__frame">
+            <img src="./assets/img/5-no-consta-en-acta.jpg" alt="" />
+            <span class="evidence__veil">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              <span>Prueba adjunta<br />Pulsar para desclasificar</span>
+            </span>
+          </div>
+          <figcaption>ANEXO 01 · CAPTURA NO AUTORIZADA</figcaption>
+        </figure>
         </div>
         <div class="stamp" aria-hidden="true">ALTO SECRETO</div>
       </div>

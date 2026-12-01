@@ -397,6 +397,17 @@
       return;
     }
     if (deck.hidden) return;   // durante la secuencia de conexión no se navega
+
+    // Enter o espacio sobre la prueba adjunta la desclasifica
+    const focused = document.activeElement;
+    if (focused && focused.classList.contains('evidence') && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault();
+      if (!focused.classList.contains('is-open')) {
+        focused.classList.add('is-open');
+        AudioManager.playSfx('reveal');
+      }
+      return;
+    }
     switch (e.key) {
       case 'ArrowRight':
       case ' ':
@@ -437,9 +448,9 @@
     next();
   });
 
-  /* ------------- Bloques censurados ------------- */
+  /* ------------- Bloques censurados y pruebas adjuntas ------------- */
   document.addEventListener('click', (e) => {
-    const block = e.target.closest('.redacted');
+    const block = e.target.closest('.redacted, .evidence');
     if (block && !block.classList.contains('is-open')) {
       block.classList.add('is-open');
     }
@@ -534,7 +545,7 @@
   function restart() {
     slides.forEach((s) => s.classList.remove('is-unlocked'));
     if (retinaBtn) retinaBtn.disabled = false;
-    document.querySelectorAll('.redacted.is-open').forEach((b) => b.classList.remove('is-open'));
+    document.querySelectorAll('.redacted.is-open, .evidence.is-open').forEach((b) => b.classList.remove('is-open'));
     goTo(0, { force: true, silent: true });
   }
   if (restartBtn) restartBtn.addEventListener('click', restart);
