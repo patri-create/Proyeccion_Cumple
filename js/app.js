@@ -25,7 +25,6 @@
     stamp:   './assets/audio/sfx-sello.mp3',      // golpe de sello
     reveal:  './assets/audio/sfx-revelar.mp3',    // desclasificar un bloque
     alert:   './assets/audio/sfx-alerta.mp3',     // alerta de misión
-    fanfare: './assets/audio/sfx-fanfarria.mp3',  // cierre / cumpleaños
     click:   './assets/audio/sfx-click.mp3',      // clic genérico
     type:    './assets/audio/sfx-tecla.mp3',      // tecleo del terminal
     next:    './assets/audio/sfx-siguiente.mp3'   // avance de diapositiva
@@ -412,6 +411,8 @@
       case 'M':    setMuteUI(AudioManager.toggleMute()); break;
       case 'f':
       case 'F':    toggleFullscreen(); break;
+      case 'r':
+      case 'R':    restart(); break;
     }
   });
 
@@ -516,13 +517,16 @@
     });
   }
 
-  if (restartBtn) restartBtn.addEventListener('click', () => {
-    // Al reiniciar, vuelve a pedir el escaneo
+  /* Reinicio: vuelve al principio dejándolo todo como estaba (pide otra vez
+     el escaneo y tapa los bloques censurados). Se lanza con la tecla R o
+     desde la consola con Presentacion.restart(). */
+  function restart() {
     slides.forEach((s) => s.classList.remove('is-unlocked'));
     if (retinaBtn) retinaBtn.disabled = false;
     document.querySelectorAll('.redacted.is-open').forEach((b) => b.classList.remove('is-open'));
-    goTo(0);
-  });
+    goTo(0, { force: true, silent: true });
+  }
+  if (restartBtn) restartBtn.addEventListener('click', restart);
 
   function setMuteUI(muted) {
     muteBtn.classList.toggle('is-muted', muted);
@@ -543,5 +547,5 @@
   });
 
   // Para depurar desde la consola: Presentacion.goTo(4)
-  window.Presentacion = { goTo, next, prev, AudioManager, CONFIG, SFX };
+  window.Presentacion = { goTo, next, prev, restart, AudioManager, CONFIG, SFX };
 })();

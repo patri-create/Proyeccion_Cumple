@@ -12,7 +12,6 @@ Una diapositiva sin `data-music` hereda la música de la anterior sin cortes.
 | `musica-intro.mp3` | 01 Acceso denegado · 02 Acceso concedido · 03 Perfil |
 | `musica-tension.mp3` | 04 Capacidades |
 | `musica-misterio.mp3` | 05 Documento censurado |
-| `musica-final.mp3` | 06 Cierre |
 
 (La numeración es la del *deck*; la portada de inicio no cuenta como diapositiva.)
 
@@ -29,8 +28,7 @@ en la diapositiva) o `data-click-sfx` (al pulsar un elemento).
 | `sfx-beep.mp3` | `beep` | Pitidos de consola y cuenta atrás |
 | `sfx-sello.mp3` | `stamp` | Sello de ALTO SECRETO |
 | `sfx-revelar.mp3` | `reveal` | Al desclasificar un bloque censurado |
-| `sfx-fanfarria.mp3` | `fanfare` | Diapositiva final |
-| `sfx-click.mp3` | `click` | Botones |
+| `sfx-click.mp3` | `click` | Al pulsar "Iniciar desencriptado" |
 | `sfx-tecla.mp3` | `type` | Tecleo del terminal (muy bajito) |
 | `sfx-siguiente.mp3` | `next` | Avance genérico de diapositiva |
 
