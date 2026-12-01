@@ -10,9 +10,9 @@ Una diapositiva sin `data-music` hereda la música de la anterior sin cortes.
 | Archivo | Diapositivas |
 |---|---|
 | `musica-intro.mp3` | 01 Acceso denegado · 02 Acceso concedido · 03 Perfil |
-| `musica-tension.mp3` | 04 Historial · 05 Capacidades |
-| `musica-misterio.mp3` | 06 Documento censurado |
-| `musica-final.mp3` | 07 Cierre |
+| `musica-tension.mp3` | 04 Capacidades |
+| `musica-misterio.mp3` | 05 Documento censurado |
+| `musica-final.mp3` | 06 Cierre |
 
 (La numeración es la del *deck*; la portada de inicio no cuenta como diapositiva.)
 

@@ -582,39 +582,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   animation: pulse 1.6s ease-in-out infinite;
 }
 
-/* ================= 04 · HISTORIAL ================= */
-.timeline { list-style: none; margin: 2.2rem 0 0; padding: 0 0 0 1.4rem; border-left: 1px solid var(--line); }
-.timeline__item { position: relative; padding: 0 0 1.6rem 1.2rem; }
-.timeline__item:last-child { padding-bottom: 0; }
-.timeline__item::before {
-  content: "";
-  position: absolute;
-  left: -1.95rem;
-  top: 0.45em;
-  width: 9px; height: 9px;
-  border: 1px solid var(--accent);
-  background: var(--bg);
-  transform: rotate(45deg);
-}
-.timeline__item--now::before { background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: pulse 1.8s infinite; }
-.timeline__year {
-  display: block;
-  font-size: 0.62rem;
-  letter-spacing: 0.22em;
-  color: var(--accent);
-  margin-bottom: 0.3rem;
-}
-.timeline__body h3 {
-  margin: 0 0 0.3rem;
-  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  font-weight: 700;
-}
-.timeline__body p { margin: 0; font-size: 0.88rem; line-height: 1.65; color: var(--ink-dim); }
-.timeline__item--now .timeline__body h3 { color: var(--accent); }
-
-/* ================= 05 · CAPACIDADES ================= */
+/* ================= 04 · CAPACIDADES ================= */
 .skills { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 1.15rem; }
 .skill {
   display: grid;
@@ -633,11 +601,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: width 1.4s var(--ease) 260ms;
 }
 .slide.is-active .skill__fill { width: calc(var(--val) * 1%); }
+.skill__fill--mid { background: repeating-linear-gradient(90deg, var(--accent-2) 0 6px, rgba(255,179,64,0.35) 6px 9px); box-shadow: 0 0 14px rgba(255,179,64,0.45); }
 .skill__fill--low { background: repeating-linear-gradient(90deg, var(--alert) 0 6px, rgba(255,77,94,0.35) 6px 9px); box-shadow: 0 0 14px rgba(255,77,94,0.45); }
 .skill__val { font-size: 0.8rem; letter-spacing: 0.1em; color: var(--accent); min-width: 2.4em; text-align: right; }
+.skill__val--mid { color: var(--accent-2); }
 .skill__val--low { color: var(--alert); }
 
-/* ================= 06 · CENSURADO ================= */
+/* ================= 05 · CENSURADO ================= */
 .redacted-hint { margin: 1.2rem 0 0; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--accent-2); text-transform: uppercase; }
 
 .dossier {
@@ -692,7 +662,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   pointer-events: none;
 }
 
-/* ================= 07 · CIERRE ================= */
+/* ================= 06 · CIERRE ================= */
 .slide--final { text-align: center; }
 .final__actions { margin-top: 2.6rem; }
 
