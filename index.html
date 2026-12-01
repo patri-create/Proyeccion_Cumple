@@ -43,6 +43,13 @@
         <span class="btn-start__dot" aria-hidden="true"></span>
         Iniciar desencriptado
       </button>
+
+      <!-- Registro de conexión: el JS lo rellena al pulsar el botón.
+           Los pasos y sus tiempos se definen en js/app.js (BOOT_STEPS). -->
+      <div id="bootSeq" class="bootseq" hidden>
+        <div id="bootLog" class="bootseq__log"></div>
+        <div class="bootseq__bar"><span id="bootBar"></span></div>
+      </div>
     </div>
   </section>
 
@@ -88,12 +95,18 @@
     <section class="slide slide--boot" data-sfx="access">
       <div class="slide__content slide__content--center">
         <div class="terminal">
-          <p class="terminal__line" data-type="&gt; Estableciendo conexión segura..."></p>
-          <p class="terminal__line" data-type="&gt; Verificando huella biométrica......... CORRECTA" data-type-delay="1400"></p>
-          <p class="terminal__line" data-type="&gt; Descifrando expediente................ 100%" data-type-delay="2900"></p>
+          <!-- data-type-delay: cuándo empieza a escribirse cada línea (ms).
+               Sube o baja estos números para alargar o acortar la carga. -->
+          <p class="terminal__line" data-type="&gt; Restableciendo conexión segura..."></p>
+          <p class="terminal__line" data-type="&gt; Canal cifrado AES-256.......... ACTIVO" data-type-delay="1600"></p>
+          <p class="terminal__line" data-type="&gt; Verificando huella biométrica.. CORRECTA" data-type-delay="3400"></p>
+          <p class="terminal__line" data-type="&gt; Cotejando patrón de retina..... CORRECTA" data-type-delay="5200"></p>
+          <p class="terminal__line" data-type="&gt; Descifrando expediente......... 100%" data-type-delay="6900"></p>
         </div>
-        <h2 class="granted">Acceso concedido</h2>
-        <p class="lede">Bienvenida al expediente del agente que hoy cumple <span class="ph">[EDAD]</span> años.</p>
+        <!-- data-reveal-after: milisegundos que tardan en aparecer, contados
+             desde que entra la diapositiva. Ajusta ahí el ritmo. -->
+        <h2 class="granted is-pending" data-reveal-after="8200">Acceso concedido</h2>
+        <p class="lede is-pending" data-reveal-after="8900">Bienvenida al expediente del agente que hoy cumple <span class="ph">[EDAD]</span> años.</p>
       </div>
     </section>
 

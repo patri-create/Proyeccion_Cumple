@@ -210,11 +210,24 @@
     }, 1000);
   }
 
+  /** Muestra el elemento cuando pasan sus data-reveal-after milisegundos. */
+  function revealLater(el) {
+    const wait = parseInt(el.dataset.revealAfter || '0', 10);
+    clearTimeout(el._revealTimer);
+    el.classList.add('is-pending');
+    el.classList.remove('is-revealed');
+    el._revealTimer = setTimeout(() => {
+      el.classList.remove('is-pending');
+      el.classList.add('is-revealed');
+    }, wait);
+  }
+
   /** Lanza los efectos propios de la diapositiva que acaba de entrar. */
   function runSlideEffects(slide) {
     slide.querySelectorAll('[data-type]').forEach(typewriter);
     slide.querySelectorAll('[data-count]').forEach(countUp);
     slide.querySelectorAll('.countdown').forEach(countdown);
+    slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
   }
 
   /** Detiene temporizadores al salir de una diapositiva. */
@@ -223,6 +236,11 @@
     slide.querySelectorAll('[data-type]').forEach((el) => {
       clearTimeout(el._typeDelay);
       clearTimeout(el._typeTimer);
+    });
+    slide.querySelectorAll('[data-reveal-after]').forEach((el) => {
+      clearTimeout(el._revealTimer);
+      el.classList.add('is-pending');
+      el.classList.remove('is-revealed');
     });
   }
 
@@ -303,20 +321,72 @@
   }
   function prev() { if (index > 0) goTo(index - 1); }
 
+  /* ============ Secuencia de conexión fallida de la portada ============
+     Cada paso: texto, cuándo aparece (ms) y cómo termina.
+     Edita libremente los textos y los tiempos. */
+  const BOOT_STEPS = [
+    { at: 0,    text: '> Localizando servidor central ACC-01…' },
+    { at: 900,  text: '> Enlace establecido',            tag: 'ok',   tagText: 'OK' },
+    { at: 1800, text: '> Negociando canal cifrado…',     tag: 'ok',   tagText: 'OK' },
+    { at: 2700, text: '> Solicitando token de sesión…',  tag: 'warn', tagText: 'SIN RESPUESTA' },
+    { at: 3700, text: '> Reintento 2 de 3…',             tag: 'warn', tagText: 'SIN RESPUESTA' },
+    { at: 4700, text: 'ENLACE RECHAZADO', fail: true }
+  ];
+  const BOOT_TOTAL = 5600;   // cuándo salta a la diapositiva de acceso denegado
+
+  const bootSeq = document.getElementById('bootSeq');
+  const bootLog = document.getElementById('bootLog');
+  const bootBar = document.getElementById('bootBar');
+  const bootTimers = [];
+
+  function runBootSequence(onDone) {
+    bootLog.innerHTML = '';
+    bootBar.style.width = '0%';
+    bootBar.classList.remove('is-fail');
+    bootSeq.hidden = false;
+
+    BOOT_STEPS.forEach((step) => {
+      bootTimers.push(setTimeout(() => {
+        const line = document.createElement('p');
+        line.className = 'bootseq__line' + (step.fail ? ' is-fail' : '');
+        line.textContent = step.text;
+        if (step.tagText) {
+          const tag = document.createElement('span');
+          tag.className = step.tag || 'ok';
+          tag.textContent = ' ' + step.tagText;
+          line.appendChild(tag);
+        }
+        bootLog.appendChild(line);
+        bootBar.style.width = Math.min(96, (step.at / BOOT_TOTAL) * 100) + '%';
+        AudioManager.playSfx(step.fail ? 'denied' : 'beep', step.fail ? 0.6 : 0.3);
+        if (step.fail) bootBar.classList.add('is-fail');
+      }, step.at));
+    });
+
+    bootTimers.push(setTimeout(onDone, BOOT_TOTAL));
+  }
+
   /* -------------------- Arranque -------------------- */
-  function start() {
-    if (started) return;
-    started = true;
-
-    AudioManager.unlock();            // debe ocurrir dentro del gesto del usuario
-    AudioManager.playSfx('click');
-
+  function enterDeck() {
+    bootTimers.forEach(clearTimeout);
     intro.classList.add('is-hidden');
     deck.hidden = false;
     [muteBtn, hud, progress, frame, prevBtn, nextBtn].forEach((el) => { el.hidden = false; });
 
     requestAnimationFrame(() => goTo(0, { force: true, silent: true }));
     setTimeout(() => { intro.style.display = 'none'; }, 900);
+  }
+
+  function start() {
+    if (started) return;
+    started = true;
+
+    AudioManager.unlock();            // debe ocurrir dentro del gesto del usuario
+    AudioManager.playSfx('click');
+    AudioManager.playMusic(slides[0].dataset.music);   // música ya desde la portada
+
+    startBtn.hidden = true;
+    runBootSequence(enterDeck);       // intenta conectar, falla y entra al deck
   }
 
   startBtn.addEventListener('click', start);
@@ -327,6 +397,7 @@
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
       return;
     }
+    if (deck.hidden) return;   // durante la secuencia de conexión no se navega
     switch (e.key) {
       case 'ArrowRight':
       case ' ':

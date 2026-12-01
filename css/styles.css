@@ -185,6 +185,50 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .intro__hint { margin-top: 2.2rem; font-size: 0.68rem; letter-spacing: 0.14em; color: var(--ink-faint); }
 
+/* ---- Registro de conexión de la portada ---- */
+.bootseq {
+  margin: 2.4rem auto 0;
+  max-width: 30rem;
+  text-align: left;
+  animation: rise 400ms var(--ease) both;
+}
+.bootseq__log {
+  min-height: 7.4em;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line-soft);
+  background: rgba(0, 0, 0, 0.45);
+}
+.bootseq__line {
+  margin: 0 0 0.4rem;
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  white-space: pre-wrap;
+}
+.bootseq__line:last-child { margin-bottom: 0; }
+.bootseq__line .ok   { color: var(--accent); }
+.bootseq__line .warn { color: var(--accent-2); }
+.bootseq__line.is-fail {
+  color: var(--alert);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  animation: blink 0.7s steps(2) 4;
+}
+.bootseq__bar { margin-top: 0.8rem; height: 3px; background: rgba(16, 238, 200, 0.12); }
+.bootseq__bar span {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--accent);
+  transition: width 300ms linear, background 300ms;
+}
+.bootseq__bar span.is-fail { background: var(--alert); }
+
+/* Elementos que aparecen con retardo (data-reveal-after) */
+.is-pending { opacity: 0 !important; animation: none !important; }
+.is-revealed { animation: rise 700ms var(--ease) both !important; }
+
 /* ========================= DIAPOSITIVAS ========================= */
 .deck {
   position: fixed;
