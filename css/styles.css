@@ -123,6 +123,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
   opacity: 0.85;
 }
 
+/* Frase de enlace entre el remitente y el título */
+.intro__intent {
+  margin: 0 0 0.9rem;
+  font-size: clamp(0.92rem, 2.1vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+.intro__intent::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  margin: 0.9rem auto 0;
+  background: var(--line);
+}
+
 .intro__title {
   margin: 0;
   font-size: clamp(2.6rem, 8.5vw, 5.6rem);
