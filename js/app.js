@@ -426,6 +426,17 @@
     else next();
   });
 
+  /* ------------- Elementos que desbloquean y avanzan -------------
+     Cualquier elemento con data-unlock (la carpeta 'Presente', por
+     ejemplo) desbloquea su diapositiva y pasa a la siguiente. */
+  document.addEventListener('click', (e) => {
+    const opener = e.target.closest('[data-unlock]');
+    if (!opener) return;
+    const slide = opener.closest('.slide');
+    if (slide) slide.classList.add('is-unlocked');
+    next();
+  });
+
   /* ------------- Bloques censurados ------------- */
   document.addEventListener('click', (e) => {
     const block = e.target.closest('.redacted');
