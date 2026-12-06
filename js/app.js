@@ -18,8 +18,10 @@
      ================================================================= */
   const SFX = {
     denied:  './assets/audio/sfx-denegado.mp3',   // "acceso denegado"
-    retina:  './assets/audio/sfx-retina.mp3',     // escáner de retina
     access:  './assets/audio/sfx-acceso.mp3',     // "acceso concedido"
+    // Los tres siguientes no los dispara nada ahora mismo: los cambios de
+    // diapositiva son mudos. Para recuperar alguno, pon data-sfx="scan"
+    // (o "stamp") en su <section>, o CONFIG.navSfx = 'next'.
     scan:    './assets/audio/sfx-escaner.mp3',    // escáner de la ficha
     beep:    './assets/audio/sfx-beep.mp3',       // pitido de consola
     stamp:   './assets/audio/sfx-sello.mp3',      // golpe de sello
@@ -34,7 +36,7 @@
     musicVolume:  0.4,    // volumen de la música de fondo (0–1)
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
     fadeDuration: 1600,   // ms del fundido entre canciones
-    navSfx:       'next', // efecto al cambiar de slide (null para desactivar)
+    navSfx:       null,   // efecto al cambiar de slide (null = sin sonido)
     retinaScanMs: 3200,   // duración del escaneo de retina
     typeSpeed:    26,     // ms por carácter en el terminal
     typeSfxEvery: 3,      // suena 'type' cada N caracteres (0 = desactivado)
@@ -147,6 +149,20 @@
   /* =================================================================
      3) EFECTOS DE DIAPOSITIVA
      ================================================================= */
+
+  /** Ráfaga de tecleo: acompaña a cada línea que sale por una terminal.
+      La longitud del texto decide cuántos golpes suenan. */
+  let typeTimers = [];
+  function playTypeBurst(texto) {
+    const golpes = Math.min(11, Math.max(3, Math.round((texto || '').length / 4)));
+    for (let i = 0; i < golpes; i++) {
+      typeTimers.push(setTimeout(() => AudioManager.playSfx('type', 0.5), i * 36));
+    }
+  }
+  function stopTypeBurst() {
+    typeTimers.forEach(clearTimeout);
+    typeTimers = [];
+  }
 
   /** Escribe el texto de data-type carácter a carácter. */
   function typewriter(el) {
@@ -359,8 +375,12 @@
         }
         bootLog.appendChild(line);
         bootBar.style.width = Math.min(96, (step.at / BOOT_TOTAL) * 100) + '%';
-        AudioManager.playSfx(step.fail ? 'denied' : 'beep', step.fail ? 0.6 : 0.3);
-        if (step.fail) bootBar.classList.add('is-fail');
+        if (step.fail) {
+          AudioManager.playSfx('denied', 0.6);
+          bootBar.classList.add('is-fail');
+        } else {
+          playTypeBurst(step.text);     // los datos salen tecleados
+        }
       }, step.at));
     });
 
@@ -417,6 +437,7 @@
   function resetConsole() {
     consoleTimers.forEach(clearTimeout);
     consoleTimers = [];
+    stopTypeBurst();
     consoleDone = false;
     if (!consoleBody) return;
     consoleBody.innerHTML = '';
@@ -432,7 +453,7 @@
     CONSOLE_STEPS.forEach((step) => {
       consoleTimers.push(setTimeout(() => {
         consolePrint(step.text, step);
-        AudioManager.playSfx('beep', 0.28);
+        playTypeBurst(step.text);        // los datos salen tecleados
       }, step.at));
     });
 
@@ -441,7 +462,8 @@
       consoleState.textContent = 'ESPERANDO RESPUESTA';
       consoleForm.hidden = false;
       consoleInput.focus();
-      AudioManager.playSfx('alert', 0.4);
+      playTypeBurst(CONSOLE_QUESTION);
+      typeTimers.push(setTimeout(() => AudioManager.playSfx('alert', 0.4), 520));
     }, CONSOLE_QUESTION_AT));
   }
 
@@ -461,7 +483,8 @@
       CONSOLE_ANSWER_STEPS.forEach((step) => {
         consoleTimers.push(setTimeout(() => {
           consolePrint(step.text, step);
-          AudioManager.playSfx(step.ok ? 'access' : 'beep', step.ok ? 0.7 : 0.3);
+          if (step.ok) AudioManager.playSfx('access', 0.7);
+          else playTypeBurst(step.text);
           if (step.ok) {
             consoleState.textContent = 'CONECTADO';
             consoleState.classList.add('is-ok');

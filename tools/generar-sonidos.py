@@ -192,39 +192,6 @@ def sfx_denegado():
     return pad(np.concatenate([golpe(), hueco, golpe()]))
 
 
-def sfx_retina():
-    """Escáner de retina: motor, carro que va y viene, y lámpara.
-
-    Nada de barridos sintéticos: el carro es ruido filtrado cuya banda
-    se desplaza, que es lo que de verdad suena como un escáner.
-    """
-    dur, pasadas = 1.45, 3
-    ts = t(dur)
-    pos = triangular(dur, pasadas)
-
-    # Carro: la banda de ruido sube y baja con la posición
-    carro = lowpass_var(noise(dur, 11), 600 + 2400 * pos)
-    carro = lowpass(carro, 5000)          # quita el siseo más fino
-    carro = highpass(carro, 350) * 1.8
-
-    # Motor paso a paso: zumbido grave con ondulación
-    motor = lowpass(noise(dur, 12), 190) * 0.55
-    motor *= 1 + 0.4 * np.sin(2 * np.pi * 46 * ts)
-
-    # Lámpara: hilo agudo y constante, apenas audible
-    lampara = np.sin(2 * np.pi * (3050 + 90 * pos) * ts) * 0.07
-
-    # Chasquidos al cambiar de sentido
-    clics = np.zeros(len(ts))
-    for k in range(1, pasadas):
-        i = int(len(ts) * k / pasadas)
-        golpe = decay(noise(0.025, 13 + k), 0.005)
-        clics[i:i + len(golpe)] += highpass(golpe, 1200)[:len(clics) - i] * 0.5
-
-    x = carro * 0.55 + motor + lampara + clics
-    return pad(env(x, ataque=0.09, release=0.22))
-
-
 def sfx_acceso():
     """Acceso concedido: tres notas ascendentes y cola brillante."""
     notas = [(659, 0.10), (880, 0.10), (1319, 0.34)]
@@ -274,13 +241,18 @@ def sfx_sello():
 
 
 def sfx_revelar():
-    """Desclasificar: roce seco, como retirar una tira de tinta.
+    """Desclasificar: pestillo que se suelta y deja ver lo de debajo.
 
-    Sin glissando ni nota: eso era lo que lo hacía sonar a videojuego.
+    Dos chasquidos muy seguidos en la banda media, con un golpe grave
+    corto debajo. Ni nota ni roce: suena a mecanismo.
     """
-    roce = decay(bandpass(noise(0.13, 18), 700, 3200), 0.04) * 0.8
-    base = decay(np.sin(2 * np.pi * 190 * t(0.13)), 0.03) * 0.55
-    return pad(mezcla(roce, base))
+    def chasquido(semilla, ganancia):
+        return decay(bandpass(noise(0.045, semilla), 420, 2600), 0.009) * ganancia
+
+    hueco = np.zeros(int(SR * 0.028))
+    secuencia = np.concatenate([chasquido(21, 1.0), hueco, chasquido(22, 0.62)])
+    cuerpo = decay(np.sin(2 * np.pi * 120 * t(len(secuencia) / SR)), 0.03) * 0.4
+    return pad(mezcla(secuencia, cuerpo))
 
 
 def sfx_alerta():
@@ -301,7 +273,6 @@ SONIDOS = {
     'sfx-tecla':      sfx_tecla,
     'sfx-siguiente':  sfx_siguiente,
     'sfx-denegado':   sfx_denegado,
-    'sfx-retina':     sfx_retina,
     'sfx-acceso':     sfx_acceso,
     'sfx-escaner':    sfx_escaner,
     'sfx-sello':      sfx_sello,

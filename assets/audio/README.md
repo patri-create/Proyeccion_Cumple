@@ -29,17 +29,24 @@ conservando el nombre.
 
 | Archivo | Nombre | Dónde suena |
 |---|---|---|
-| `sfx-denegado.mp3` | `denied` | Acceso denegado y al intentar avanzar sin escanear |
-| `sfx-retina.mp3` | `retina` | Al pulsar "Escanear retina" |
-| `sfx-acceso.mp3` | `access` | Al conceder el acceso |
-| `sfx-escaner.mp3` | `scan` | Escáner de la ficha del agente |
-| `sfx-beep.mp3` | `beep` | Pitidos de consola y cuenta atrás |
-| `sfx-sello.mp3` | `stamp` | Sello de ALTO SECRETO |
-| `sfx-revelar.mp3` | `reveal` | Al desclasificar un bloque censurado |
-| `sfx-alerta.mp3` | `alert` | Pregunta de seguridad de la terminal |
-| `sfx-click.mp3` | `click` | Al pulsar "Iniciar desencriptado" y al enviar la respuesta |
-| `sfx-tecla.mp3` | `type` | Tecleo del terminal (muy bajito) |
-| `sfx-siguiente.mp3` | `next` | Avance genérico de diapositiva |
+| `sfx-tecla.mp3` | `type` | Cada línea que sale por una terminal, en ráfaga |
+| `sfx-denegado.mp3` | `denied` | Enlace rechazado y al intentar avanzar sin autenticarse |
+| `sfx-acceso.mp3` | `access` | "Acceso al archivo concedido" de la terminal |
+| `sfx-alerta.mp3` | `alert` | Pregunta de seguridad |
+| `sfx-revelar.mp3` | `reveal` | Al desclasificar un bloque, la prueba adjunta o abrir un directorio |
+| `sfx-beep.mp3` | `beep` | Fases del escaneo de retina |
+| `sfx-click.mp3` | `click` | "Iniciar desencriptado" y envío de la respuesta |
+
+**Los cambios de diapositiva son mudos a propósito.** Estos tres quedan
+registrados en `app.js` pero sin disparar; para recuperarlos, pon
+`data-sfx="scan"` (o `"stamp"`) en la `<section>` que quieras, o
+`CONFIG.navSfx = 'next'`:
+
+| Archivo | Nombre |
+|---|---|
+| `sfx-escaner.mp3` | `scan` |
+| `sfx-sello.mp3` | `stamp` |
+| `sfx-siguiente.mp3` | `next` |
 
 ## Dónde conseguir la música
 - pixabay.com/music (uso libre, sin registro)
