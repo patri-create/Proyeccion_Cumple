@@ -334,12 +334,22 @@
 
         <div class="file-card">
           <figure class="file-card__shot">
-            <div class="shot">
+            <!-- protegido: sale borrosa hasta que se pulsa -->
+            <div class="shot protegido" data-click-sfx="reveal" tabindex="0" role="button"
+                 aria-label="Descifrar fotografía">
               <img src="./assets/img/presente/Mariluz/1-bolera.jpg" alt="" loading="lazy" />
               <span class="shot__rec" aria-hidden="true">REC</span>
               <span class="shot__code" aria-hidden="true">CÁM 04 · 22:14:06</span>
               <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
               <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+              <span class="cover">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2" />
+                  <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                </svg>
+                <span class="cover__label">Descifrar</span>
+                <span class="cover__hint">Imagen cifrada · AES-256</span>
+              </span>
             </div>
           </figure>
 
@@ -358,7 +368,16 @@
             </div>
           </dl>
 
-          <div class="file-card__report">
+          <div class="file-card__report protegido" data-click-sfx="reveal" tabindex="0" role="button"
+               aria-label="Descifrar informe del analista">
+            <span class="cover">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="5" y="11" width="14" height="10" rx="2" />
+                <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+              </svg>
+              <span class="cover__label">Descifrar</span>
+              <span class="cover__hint">Informe protegido · Nivel 2</span>
+            </span>
             <p class="report__label">Informe del analista</p>
             <p class="report__text">
               Se detecta un patrón reiterado de desabastecimiento: las bolas del

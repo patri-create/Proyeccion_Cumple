@@ -976,6 +976,50 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .folder__lock svg { width: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 
 /* ================= 08 · FICHAS DEL DIRECTORIO ================= */
+
+/* --- Contenido protegido: se descifra con un clic ---
+   Sirve para cualquier bloque; basta con añadirle la clase
+   .protegido y un <span class="cover"> dentro. */
+.protegido {
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+}
+.protegido .cover {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.55rem;
+  padding: 1rem;
+  text-align: center;
+  background: rgba(4, 6, 11, 0.74);
+  backdrop-filter: blur(2px);
+  transition: opacity 520ms var(--ease), background 300ms;
+}
+.protegido .cover svg { width: 22px; fill: none; stroke: var(--alert); stroke-width: 2; }
+.cover__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  line-height: 1;
+}
+.cover__hint {
+  font-size: 0.54rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.protegido:hover .cover,
+.protegido:focus-visible .cover { background: rgba(4, 6, 11, 0.62); outline: none; }
+.protegido:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+
+.protegido.is-open { cursor: default; }
+.protegido.is-open .cover { opacity: 0; pointer-events: none; }
+
 .file-card {
   display: grid;
   grid-template-columns: 1.25fr 1fr;
@@ -1000,7 +1044,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
   max-height: 58vh;
   object-fit: cover;
   filter: grayscale(0.35) contrast(1.08) brightness(0.94);
+  transition: filter 760ms var(--ease), transform 760ms var(--ease);
 }
+/* Cifrada: borrosa y sin color hasta que se descifra */
+.shot.protegido:not(.is-open) img {
+  filter: blur(20px) grayscale(1) brightness(0.55);
+  transform: scale(1.08);          /* tapa los bordes del desenfoque */
+}
+.shot.protegido:not(.is-open) .shot__rec,
+.shot.protegido:not(.is-open) .shot__code { opacity: 0; }
 /* Barrido tenue por encima, como un monitor de seguridad */
 .shot::after {
   content: "";
@@ -1076,7 +1128,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink-dim);
   text-align: justify;
   hyphens: auto;
+  transition: filter 620ms var(--ease);
 }
+/* Protegido: el texto se lee emborronado bajo el velo */
+.file-card__report.protegido:not(.is-open) .report__text { filter: blur(5px); }
+.file-card__report.protegido:not(.is-open) .report__label { opacity: 0.25; }
+.file-card__report.protegido { min-height: 9rem; }
 
 @media (max-width: 880px) {
   .file-card { grid-template-columns: 1fr; }

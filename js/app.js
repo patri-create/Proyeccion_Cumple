@@ -531,9 +531,10 @@
     }
     if (deck.hidden) return;   // durante la secuencia de conexión no se navega
 
-    // Enter o espacio sobre la prueba adjunta la desclasifica
+    // Enter o espacio sobre un bloque protegido lo descifra
     const focused = document.activeElement;
-    if (focused && focused.classList.contains('evidence') && (e.key === 'Enter' || e.key === ' ')) {
+    if (focused && (focused.classList.contains('evidence') || focused.classList.contains('protegido'))
+        && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
       if (!focused.classList.contains('is-open')) {
         focused.classList.add('is-open');
@@ -595,7 +596,7 @@
 
   /* ------------- Bloques censurados y pruebas adjuntas ------------- */
   document.addEventListener('click', (e) => {
-    const block = e.target.closest('.redacted, .evidence');
+    const block = e.target.closest('.redacted, .evidence, .protegido');
     if (block && !block.classList.contains('is-open')) {
       block.classList.add('is-open');
     }
@@ -690,7 +691,8 @@
   function restart() {
     slides.forEach((s) => s.classList.remove('is-unlocked'));
     if (retinaBtn) retinaBtn.disabled = false;
-    document.querySelectorAll('.redacted.is-open, .evidence.is-open').forEach((b) => b.classList.remove('is-open'));
+    document.querySelectorAll('.redacted.is-open, .evidence.is-open, .protegido.is-open')
+      .forEach((b) => b.classList.remove('is-open'));
     const presente = document.getElementById('folderPresente');
     if (presente) {
       presente.classList.remove('is-opened');
