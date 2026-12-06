@@ -92,6 +92,33 @@ def highpass(x, corte):
     return x - lowpass(x, corte)
 
 
+def lowpass_var(x, cortes):
+    """Paso bajo cuya frecuencia de corte cambia muestra a muestra.
+    Es lo que permite imitar el carro de un escáner moviéndose."""
+    a = 1 - np.exp(-2 * np.pi * np.asarray(cortes) / SR)
+    y = np.empty_like(x)
+    acc = 0.0
+    for i, v in enumerate(x):
+        acc += a[i] * (v - acc)
+        y[i] = acc
+    return y
+
+
+def bandpass(x, bajo, alto, polos=2):
+    """Paso banda. Con un solo polo la pendiente es muy suave y se cuela
+    demasiado agudo, así que por defecto encadena dos."""
+    y = x
+    for _ in range(polos):
+        y = lowpass(y, alto)
+    return highpass(y, bajo)
+
+
+def triangular(dur, pasadas):
+    """Posición del carro: va y viene `pasadas` veces, de 0 a 1."""
+    ts = t(dur)
+    return np.abs(((ts / dur * pasadas) % 1.0) * 2 - 1)
+
+
 def pad(x, antes=0.0, despues=0.02):
     return np.concatenate([np.zeros(int(SR * antes)), x, np.zeros(int(SR * despues))])
 
@@ -166,14 +193,36 @@ def sfx_denegado():
 
 
 def sfx_retina():
-    """Escáner: barrido ascendente con trémolo y lecho de ruido."""
-    dur = 1.3
-    barrido = sweep(280, 1500, dur)
-    tremolo = 0.65 + 0.35 * np.sin(2 * np.pi * 11 * t(dur))
-    lecho = lowpass(noise(dur, 4), 900) * 0.3
-    zumbido = sine(70, dur) * 0.18
-    x = barrido * tremolo * 0.55 + lecho + zumbido
-    return pad(env(x, ataque=0.12, release=0.25))
+    """Escáner de retina: motor, carro que va y viene, y lámpara.
+
+    Nada de barridos sintéticos: el carro es ruido filtrado cuya banda
+    se desplaza, que es lo que de verdad suena como un escáner.
+    """
+    dur, pasadas = 1.45, 3
+    ts = t(dur)
+    pos = triangular(dur, pasadas)
+
+    # Carro: la banda de ruido sube y baja con la posición
+    carro = lowpass_var(noise(dur, 11), 600 + 2400 * pos)
+    carro = lowpass(carro, 5000)          # quita el siseo más fino
+    carro = highpass(carro, 350) * 1.8
+
+    # Motor paso a paso: zumbido grave con ondulación
+    motor = lowpass(noise(dur, 12), 190) * 0.55
+    motor *= 1 + 0.4 * np.sin(2 * np.pi * 46 * ts)
+
+    # Lámpara: hilo agudo y constante, apenas audible
+    lampara = np.sin(2 * np.pi * (3050 + 90 * pos) * ts) * 0.07
+
+    # Chasquidos al cambiar de sentido
+    clics = np.zeros(len(ts))
+    for k in range(1, pasadas):
+        i = int(len(ts) * k / pasadas)
+        golpe = decay(noise(0.025, 13 + k), 0.005)
+        clics[i:i + len(golpe)] += highpass(golpe, 1200)[:len(clics) - i] * 0.5
+
+    x = carro * 0.55 + motor + lampara + clics
+    return pad(env(x, ataque=0.09, release=0.22))
 
 
 def sfx_acceso():
@@ -189,37 +238,61 @@ def sfx_acceso():
 
 
 def sfx_escaner():
-    """Pasada de escáner sobre la ficha: ida y vuelta."""
-    dur = 0.55
-    ida = sweep(1500, 380, dur / 2)
-    vuelta = sweep(380, 1500, dur / 2)
-    x = np.concatenate([ida, vuelta]) * 0.5
-    # el redondeo de dur/2 puede dejar una muestra de diferencia
-    n = highpass(lowpass(noise(dur, 5), 3000), 600)[:len(x)] * 0.35
-    return pad(env(x + n[:len(x)], ataque=0.03, release=0.12))
+    """Entrada a la ficha: una sola pasada de carro, breve y discreta."""
+    dur = 0.6
+    ts = t(dur)
+    pos = np.linspace(0, 1, len(ts))          # una pasada, sin volver
+
+    carro = lowpass_var(noise(dur, 14), 500 + 2200 * pos)
+    carro = lowpass(carro, 4600)
+    carro = highpass(carro, 300) * 1.7
+    motor = lowpass(noise(dur, 15), 170) * 0.45
+    motor *= 1 + 0.35 * np.sin(2 * np.pi * 40 * ts)
+
+    # Obturador al final de la pasada
+    obturador = np.zeros(len(ts))
+    golpe = decay(noise(0.03, 16), 0.006)
+    i = len(ts) - len(golpe)
+    obturador[i:] += highpass(golpe, 900) * 0.6
+
+    x = carro * 0.5 + motor + obturador
+    return pad(env(x, ataque=0.05, release=0.14))
 
 
 def sfx_sello():
-    """Golpe de sello: impacto grave y seco."""
-    cuerpo = decay(sine(68, 0.22) + sine(104, 0.22) * 0.5, 0.055)
-    impacto = decay(noise(0.06, 6), 0.012)
-    return pad(mezcla(cuerpo * 0.8, lowpass(impacto, 2500) * 0.6))
+    """Sello contra el papel: madera sobre mesa, nada de retumbe.
+
+    Son dos modos resonantes que se apagan enseguida, más el golpe seco
+    y un poco de roce de papel. Sin cola grave.
+    """
+    dur = 0.18
+    madera = (np.exp(-t(dur) / 0.028) * np.sin(2 * np.pi * 186 * t(dur)) * 0.6
+              + np.exp(-t(dur) / 0.016) * np.sin(2 * np.pi * 437 * t(dur)) * 0.4)
+    impacto = decay(bandpass(noise(0.05, 6), 250, 3000), 0.008)
+    papel = decay(bandpass(noise(0.10, 17), 2000, 6000), 0.03) * 0.10
+    return pad(mezcla(madera * 1.3, impacto * 0.6, papel))
 
 
 def sfx_revelar():
-    """Desclasificar: blip ascendente suave."""
-    x = sweep(420, 980, 0.2) * 0.7 + sine(1960, 0.2) * 0.12
-    return pad(env(x, ataque=0.012, release=0.12))
+    """Desclasificar: roce seco, como retirar una tira de tinta.
+
+    Sin glissando ni nota: eso era lo que lo hacía sonar a videojuego.
+    """
+    roce = decay(bandpass(noise(0.13, 18), 700, 3200), 0.04) * 0.8
+    base = decay(np.sin(2 * np.pi * 190 * t(0.13)), 0.03) * 0.55
+    return pad(mezcla(roce, base))
 
 
 def sfx_alerta():
-    """Aviso: dos tonos alternos repetidos."""
-    def tono(f, d=0.12):
-        return env(square(f, d, 0.4) * 0.5 + sine(f, d) * 0.5,
-                   ataque=0.006, release=0.03)
-    hueco = np.zeros(int(SR * 0.05))
-    seq = [tono(988), hueco, tono(740), hueco, tono(988), hueco, tono(740)]
-    return pad(lowpass(np.concatenate(seq), 4200))
+    """Pregunta en pantalla: un aviso discreto, no una alarma.
+
+    Dos senoides en quinta, ataque suave y nada de onda cuadrada.
+    """
+    dur = 0.55
+    x = (np.sin(2 * np.pi * 523.25 * t(dur)) * 0.55
+         + np.sin(2 * np.pi * 784.0 * t(dur)) * 0.35
+         + np.sin(2 * np.pi * 1046.5 * t(dur)) * 0.10)
+    return pad(env(decay(x, 0.26), ataque=0.03, release=0.2))
 
 
 SONIDOS = {
