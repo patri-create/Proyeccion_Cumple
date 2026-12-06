@@ -1,0 +1,7 @@
+1-baloncesto: Allá por 2006 fue cuando nació nuestra amistad. Nos conocimos en el NILE jugando en el equipo de baloncesto, a pesar de que yo no iba a ese colegio y de que después de ese año estuve algo más desde una temporada sin jugar. Pero volví dos temporadas más tarde y desde entonces no nos hemos separado.
+
+2-pijama: Desde entonces hemos vivido muchas cosas, y aunque algunas de ellas quizá no deberían salir a la luz, voy a compartir este día, en que después de pasar la noche en casa de Cris (si no recuerdo mal, sin dormir), decidimos salir a comprar churros bien temprano pero bien cómodas, en pijama y con las mantas para no pasar frío.
+
+3-gym: El deporte fue algo que nos unió durante muchos muchos años, ya que después del basket nos apuntamos juntas al gimnasio. Pero lo nuestro no era sufrir, sino disfrutar dándolo todo en las clases de zumba🥳
+
+4-oporto: También hemos compartido algunos viajes, como este a Oporto en 2020 (creo). Disfrutamos mucho de su sol y su mar, también de sus cervezas y su vino, pero odiamos todas y cada una de sus cuestas (al menos ayudaron a esculpir estos culos que tenemos, aunque Carol debió subir más cuestas🤪). Lo mejor de todo es que aunque los años han ido pasando, y nuestros caminos no siempre lo han tenido fácil para seguir juntos, Carol siempre ha terminado siendo ese lugar al que volver, y más aún, al que seguiría volviendo siempre.
