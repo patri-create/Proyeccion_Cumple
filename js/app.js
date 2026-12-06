@@ -19,18 +19,13 @@
   const SFX = {
     denied:  './assets/audio/sfx-denegado.mp3',   // "acceso denegado"
     access:  './assets/audio/sfx-acceso.mp3',     // "acceso concedido"
-    // Los tres siguientes no los dispara nada ahora mismo: los cambios de
-    // diapositiva son mudos. Para recuperar alguno, pon data-sfx="scan"
-    // (o "stamp") en su <section>, o CONFIG.navSfx = 'next'.
-    scan:    './assets/audio/sfx-escaner.mp3',    // escáner de la ficha
     beep:    './assets/audio/sfx-beep.mp3',       // pitido de consola
-    stamp:   './assets/audio/sfx-sello.mp3',      // golpe de sello
     reveal:  './assets/audio/sfx-revelar.mp3',    // desclasificar un bloque
     alert:   './assets/audio/sfx-alerta.mp3',     // alerta de misión
     click:   './assets/audio/sfx-click.mp3',      // clic genérico
-    type:    './assets/audio/sfx-tecla.mp3',      // tecleo del terminal
-    next:    './assets/audio/sfx-siguiente.mp3'   // avance de diapositiva
+    type:    './assets/audio/sfx-tecla.mp3'       // tecleo del terminal
   };
+  // No hay efecto de cambio de diapositiva: las transiciones son mudas.
 
   const CONFIG = {
     musicVolume:  0.4,    // volumen de la música de fondo (0–1)

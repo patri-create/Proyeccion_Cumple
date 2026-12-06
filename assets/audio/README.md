@@ -37,16 +37,11 @@ conservando el nombre.
 | `sfx-beep.mp3` | `beep` | Fases del escaneo de retina |
 | `sfx-click.mp3` | `click` | "Iniciar desencriptado" y envío de la respuesta |
 
-**Los cambios de diapositiva son mudos a propósito.** Estos tres quedan
-registrados en `app.js` pero sin disparar; para recuperarlos, pon
-`data-sfx="scan"` (o `"stamp"`) en la `<section>` que quieras, o
-`CONFIG.navSfx = 'next'`:
-
-| Archivo | Nombre |
-|---|---|
-| `sfx-escaner.mp3` | `scan` |
-| `sfx-sello.mp3` | `stamp` |
-| `sfx-siguiente.mp3` | `next` |
+**Los cambios de diapositiva son mudos a propósito**, así que los efectos de
+escáner, sello y avance ya no existen. Sus funciones siguen en
+`tools/generar-sonidos.py`: para recuperar alguno, vuelve a añadirlo al
+diccionario `SONIDOS`, ejecuta el script y regístralo en el objeto `SFX`
+de `app.js`.
 
 ## Dónde conseguir la música
 - pixabay.com/music (uso libre, sin registro)

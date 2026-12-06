@@ -267,15 +267,15 @@ def sfx_alerta():
     return pad(env(decay(x, 0.26), ataque=0.03, release=0.2))
 
 
+# Nota: sfx_siguiente, sfx_escaner y sfx_sello siguen definidos arriba pero
+# ya no se generan: los cambios de diapositiva son mudos. Para recuperar uno,
+# vuelve a añadirlo a este diccionario y regístralo en el objeto SFX de app.js.
 SONIDOS = {
     'sfx-beep':       sfx_beep,
     'sfx-click':      sfx_click,
     'sfx-tecla':      sfx_tecla,
-    'sfx-siguiente':  sfx_siguiente,
     'sfx-denegado':   sfx_denegado,
     'sfx-acceso':     sfx_acceso,
-    'sfx-escaner':    sfx_escaner,
-    'sfx-sello':      sfx_sello,
     'sfx-revelar':    sfx_revelar,
     'sfx-alerta':     sfx_alerta,
 }
