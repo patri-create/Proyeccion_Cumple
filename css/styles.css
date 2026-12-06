@@ -975,6 +975,116 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .folder__lock svg { width: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 
+/* ================= 08 · FICHAS DEL DIRECTORIO ================= */
+.file-card {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: clamp(1rem, 2.6vw, 2rem);
+  align-items: start;
+  margin-top: 1.4rem;
+}
+.file-card__shot { margin: 0; grid-row: span 2; }
+.file-card__report { grid-column: 2; }
+
+/* --- La fotografía, tratada como captura de vigilancia --- */
+.shot {
+  position: relative;
+  border: 1px solid var(--line);
+  background: #06080c;
+  overflow: hidden;
+  line-height: 0;
+}
+.shot img {
+  width: 100%;
+  height: auto;
+  max-height: 58vh;
+  object-fit: cover;
+  filter: grayscale(0.35) contrast(1.08) brightness(0.94);
+}
+/* Barrido tenue por encima, como un monitor de seguridad */
+.shot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0,0,0,0) 0 2px,
+    rgba(0,0,0,0.16) 3px 4px
+  );
+}
+.shot__rec,
+.shot__code {
+  position: absolute;
+  z-index: 2;
+  font-size: 0.56rem;
+  letter-spacing: 0.18em;
+  line-height: 1;
+  color: var(--ink-dim);
+  background: rgba(4, 7, 12, 0.6);
+  padding: 0.35em 0.6em;
+}
+.shot__rec { top: 10px; left: 10px; color: var(--alert); }
+.shot__rec::before {
+  content: "●";
+  margin-right: 0.45em;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+.shot__code { bottom: 10px; right: 10px; }
+
+/* --- Los campos de la ficha --- */
+.file-card__data { margin: 0; }
+.file-card__row {
+  padding: 0 0 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--line-soft);
+}
+.file-card__row:last-child { border-bottom: 0; margin-bottom: 0; }
+.file-card__row dt {
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.4rem;
+}
+.file-card__row dd {
+  margin: 0;
+  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.file-card__row dd.hi { color: var(--accent); font-weight: 700; letter-spacing: 0.12em; }
+
+/* --- El informe, con aire de nota mecanografiada --- */
+.file-card__report {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--accent-2);
+  background: rgba(0, 0, 0, 0.3);
+}
+.report__label {
+  margin: 0 0 0.6rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+}
+.report__text {
+  margin: 0;
+  font-size: clamp(0.8rem, 1.1vw, 0.93rem);
+  line-height: 1.75;
+  color: var(--ink-dim);
+  text-align: justify;
+  hyphens: auto;
+}
+
+@media (max-width: 880px) {
+  .file-card { grid-template-columns: 1fr; }
+  .file-card__shot { grid-row: auto; }
+  .file-card__report { grid-column: 1; }
+  .shot img { max-height: 40vh; }
+}
+
 /* ===================== CONTROLES ===================== */
 .mute-btn {
   position: fixed;

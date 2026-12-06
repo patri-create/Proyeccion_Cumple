@@ -324,11 +324,51 @@
       </div>
     </section>
 
-    <!-- ============ 08 · PRESENTE ============
-         De momento en blanco: el contenido va dentro de slide__content. -->
-    <section class="slide slide--presente">
-      <div class="slide__content slide__content--center">
-        <p class="eyebrow">Directorio: Presente</p>
+    <!-- ============ 08 · PRESENTE · FICHA 01 ============
+         Plantilla de ficha. Para añadir otra, duplica toda la <section>
+         y cambia la foto, los cuatro campos y el código de archivo.
+         Las fotos están en ./assets/img/presente/<Persona>/ -->
+    <section class="slide slide--dossier">
+      <div class="slide__content">
+        <p class="eyebrow">Directorio Presente · Archivo 01</p>
+
+        <div class="file-card">
+          <figure class="file-card__shot">
+            <div class="shot">
+              <img src="./assets/img/presente/Mariluz/1-bolera.jpg" alt="" loading="lazy" />
+              <span class="shot__rec" aria-hidden="true">REC</span>
+              <span class="shot__code" aria-hidden="true">CÁM 04 · 22:14:06</span>
+              <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
+              <span class="corner corner--bl"></span><span class="corner corner--br"></span>
+            </div>
+          </figure>
+
+          <dl class="file-card__data">
+            <div class="file-card__row">
+              <dt>Código de archivo</dt>
+              <dd class="hi">P-ML-001</dd>
+            </div>
+            <div class="file-card__row">
+              <dt>Cómplices identificados</dt>
+              <dd>Mariluz · Toni · un tercer sujeto sin identificar</dd>
+            </div>
+            <div class="file-card__row">
+              <dt>Ubicación interceptada</dt>
+              <dd>Bolera municipal · agosto de 2026</dd>
+            </div>
+          </dl>
+
+          <div class="file-card__report">
+            <p class="report__label">Informe del analista</p>
+            <p class="report__text">
+              Se detecta un patrón reiterado de desabastecimiento: las bolas del
+              número 11 desaparecían de la pista asignada antes de cada tirada.
+              El objetivo y sus cómplices resolvieron la incidencia mediante
+              sustracción sistemática de material de las pistas colindantes.
+              No consta devolución. El establecimiento no presentó denuncia.
+            </p>
+          </div>
+        </div>
       </div>
     </section>
 
