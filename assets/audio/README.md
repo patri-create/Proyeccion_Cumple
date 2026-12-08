@@ -65,3 +65,9 @@ de `app.js`.
 Busca en inglés: *spy*, *suspense loop*, *tension underscore*,
 *cinematic ambient*, *heartbeat*. Que sean pistas largas y sin cambios
 bruscos: se reproducen en bucle.
+
+## Al sustituir un sonido
+
+Si reemplazas un `.mp3` conservando el nombre, el navegador seguirá sirviendo
+el antiguo desde su caché. Sube `CONFIG.audioVersion` en `js/app.js` y se
+descargarán todos de nuevo.

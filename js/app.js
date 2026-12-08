@@ -31,6 +31,10 @@
   // No hay efecto de cambio de diapositiva: las transiciones son mudas.
 
   const CONFIG = {
+    // Los mp3 conservan el nombre cuando se sustituyen, así que el
+    // navegador seguiría sirviendo el viejo desde su caché. Subiendo
+    // este número se fuerza la descarga de los archivos nuevos.
+    audioVersion: 2,
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
     musicDb:      -16,    // la música suena 16 dB por debajo de los efectos
     get musicVolume() {   // ese -6 dB convertido a factor de volumen
@@ -74,11 +78,16 @@
       this.unlocked = true;
     },
 
+    /** Añade la versión a la ruta, para saltarse la caché del navegador. */
+    _url(src) {
+      return src + (src.indexOf('?') === -1 ? '?a=' : '&a=') + CONFIG.audioVersion;
+    },
+
     _loadSfx(name) {
       if (this.sfxCache[name]) return this.sfxCache[name];
       const src = SFX[name];
       if (!src) return null;
-      const a = new Audio(src);
+      const a = new Audio(this._url(src));
       a.preload = 'auto';
       a.volume = CONFIG.sfxVolume;
       this.sfxCache[name] = a;
@@ -124,7 +133,7 @@
       const previous = this.currentAudio;
       this.currentSrc = src;
 
-      const next = new Audio(src);
+      const next = new Audio(this._url(src));
       next.loop = CONFIG.loopMusic;
       next.volume = 0;
       this.currentAudio = next;
