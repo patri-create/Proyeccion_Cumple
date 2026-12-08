@@ -103,10 +103,22 @@
       if (p && p.catch) p.catch(() => {}); // si falta el mp3, se ignora
     },
 
-    /** Música de fondo con fundido. Si ya suena esa pista, no hace nada. */
+    /** Música de fondo con fundido.
+        Mientras no se indique otra pista distinta, la actual sigue sonando
+        en bucle: una diapositiva con el mismo data-music no la reinicia, y
+        si estaba pausada (por cambiar de pestaña) se reanuda donde iba. */
     playMusic(src) {
       if (!src || !this.unlocked) return;
-      if (this.currentSrc === src && this.currentAudio && !this.currentAudio.paused) return;
+
+      if (this.currentSrc === src && this.currentAudio) {
+        const a = this.currentAudio;
+        a.loop = CONFIG.loopMusic;
+        if (a.paused && !this.muted) {
+          const r = a.play();
+          if (r && r.catch) r.catch(() => {});
+        }
+        return;                       // misma pista: nunca se corta
+      }
 
       const previous = this.currentAudio;
       this.currentSrc = src;
@@ -115,6 +127,15 @@
       next.loop = CONFIG.loopMusic;
       next.volume = 0;
       this.currentAudio = next;
+
+      // Red de seguridad: si algún navegador ignora loop, la relanzamos
+      next.addEventListener('ended', () => {
+        if (CONFIG.loopMusic && this.currentAudio === next) {
+          try { next.currentTime = 0; } catch (e) {}
+          const r = next.play();
+          if (r && r.catch) r.catch(() => {});
+        }
+      });
 
       const p = next.play();
       if (p && p.catch) p.catch(() => {});

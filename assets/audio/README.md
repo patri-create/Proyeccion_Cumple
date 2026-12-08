@@ -9,7 +9,12 @@ Si falta algún archivo, simplemente no suena: la presentación no se rompe.
 ## Música de fondo
 `musica-misterio.mp3` suena durante toda la presentación, en bucle y sin
 cortes. Va declarada con `data-music` en la primera diapositiva y las demás
-la heredan.
+la heredan: mientras ninguna indique una pista distinta, la misma sigue
+sonando sin reiniciarse ni cortarse.
+
+Para cambiar de música a partir de cierto punto, basta con poner otro
+`data-music` en la diapositiva donde deba empezar; el cambio se hace con
+fundido de salida y de entrada.
 
 Suena **18 dB por debajo de los efectos**. Eso se controla con `CONFIG.musicDb`
 en `js/app.js`: el volumen se calcula solo a partir del de los efectos, así
