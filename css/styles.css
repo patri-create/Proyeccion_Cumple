@@ -1038,11 +1038,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   overflow: hidden;
   line-height: 0;
 }
+/* contain, no cover: la foto se ve entera aunque sobre fondo a los lados */
 .shot img {
   width: 100%;
   height: auto;
   max-height: 58vh;
-  object-fit: cover;
+  object-fit: contain;
   filter: grayscale(0.35) contrast(1.08) brightness(0.94);
   transition: filter 760ms var(--ease), transform 760ms var(--ease);
 }
@@ -1083,6 +1084,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 100%;
   height: auto;
   max-height: 58vh;
+  object-fit: contain;
   display: block;
   background: #06080c;
   filter: grayscale(0.2) contrast(1.06);

@@ -18,19 +18,19 @@ Campos:
 
 FICHAS = [
 
-    # ───────────────────────────── MARILUZ
+    # ----------------------------- MARILUZ
     dict(archivo='Mariluz/1-bolera.jpg', tipo='foto',
-         complices='Mariluz · Toni · un tercer sujeto sin identificar',
+         complices='Mariluz',
          ubicacion='Bolera municipal · agosto de 2026',
          sello='CÁM 04 · 22:14:06',
          informe='Se detecta un patrón reiterado de desabastecimiento: las bolas del '
                  'número 11 desaparecían de la pista asignada antes de cada tirada. El '
-                 'objetivo y sus cómplices resolvieron la incidencia mediante sustracción '
-                 'sistemática de material de las pistas colindantes. No consta devolución. '
-                 'El establecimiento no presentó denuncia.'),
+                 'objetivo y sus cómplices resolvieron la incidencia mediante '
+                 'sustracción sistemática de material de las pistas colindantes. No '
+                 'consta devolución. El establecimiento no presentó denuncia.'),
 
     dict(archivo='Mariluz/2-futbol.jpg', tipo='foto',
-         complices='Mariluz y una segunda cómplice',
+         complices='Mariluz · Toni',
          ubicacion='Plaza de Cibeles, Madrid · celebración de la selección',
          sello='CÁM 11 · 20:02:41',
          informe='Concentración multitudinaria con presencia confirmada del objetivo. '
@@ -41,27 +41,27 @@ FICHAS = [
                  'colapsado todavía.'),
 
     dict(archivo='Mariluz/3-fichaje.mp4', tipo='video',
-         complices='Mariluz',
+         complices='Toni · Mariluz',
          ubicacion='Centro de trabajo del objetivo',
          sello='TERMINAL MÓVIL · EXFILTRADO',
          metodo='Acceso remoto al terminal de una cómplice · descarga completa',
          informe='Registro del último fichaje de la cómplice Mariluz. El gesto se repite '
                  'durante años en millones de centros de trabajo del bloque occidental, '
                  'pero este queda documentado por su carácter definitivo. Nuestro '
-                 'departamento no ha sabido determinar si se trata de una liberación o de '
-                 'una fuga. Se archiva como ambas cosas.'),
+                 'departamento no ha sabido determinar si se trata de una liberación o '
+                 'de una fuga. Se archiva como ambas cosas.'),
 
     dict(archivo='Mariluz/4-reggaeton.jpg', tipo='foto',
-         complices='Mariluz',
+         complices='Mariluz · Toni',
          ubicacion='Festival Los 40 Urban, Alcorcón · septiembre de 2026',
          sello='CÁM 07 · 23:48:12',
-         informe='El objetivo accede a un recinto musical durante las fiestas locales. La '
-                 'megafonía reproduce material de reguetón anterior a 2012. Se observa en '
-                 'ambos sujetos un conocimiento literal de las letras que supera con '
-                 'holgura el de cualquiera de nuestros agentes sobre el himno nacional. '
-                 'Capacidad de memorización: preocupante.'),
+         informe='El objetivo accede a un recinto musical durante las fiestas locales. '
+                 'La megafonía reproduce material de reguetón anterior a 2012. Se '
+                 'observa en ambos sujetos un conocimiento literal de las letras que '
+                 'supera con holgura el de cualquiera de nuestros agentes sobre el himno '
+                 'nacional. Capacidad de memorización: preocupante.'),
 
-    # ───────────────────────────── LOLA
+    # ----------------------------- LOLA
     dict(archivo='Lola/1-bingo.jpg', tipo='foto',
          complices='Sara',
          ubicacion='Boda de Lola y Juancar · 16 de mayo de 2026',
@@ -76,22 +76,25 @@ FICHAS = [
          ubicacion='Boda de Lola y Juancar · 16 de mayo de 2026',
          sello='CÁM 02 · 20:10:27',
          informe='Documento gráfico de la unión matrimonial de dos miembros del círculo. '
-                 'El objetivo asiste en calidad de testigo afectivo. Ninguno de los '
-                 'presentes muestra señales de coacción. Acto hostil hacia nuestros '
-                 'intereses: ninguno. Nivel de felicidad: por encima de lo razonable.'),
+                 'El objetivo asiste en calidad de testigo afectivo. Durante el acto '
+                 'nuestros observadores registran un intercambio discreto entre el '
+                 'objetivo y una de las cómplices: algo pasó de mano a mano sin que '
+                 'nadie alrededor pareciera advertirlo. No ha podido determinarse si se '
+                 'trataba de información clasificada, de un pañuelo o de un trozo de '
+                 'tarta.'),
 
     dict(archivo='Lola/3-semana-santa.mp4', tipo='video',
-         complices='Lola y familia',
+         complices='Civiles sin interés',
          ubicacion='Sandín · Semana Santa, 20 de abril de 2019',
          sello='CÁM EXTERIOR · INTERVENIDA',
          metodo='Intervención de cámara de seguridad de la vía pública',
-         informe='Material recuperado de una cámara exterior durante las celebraciones de '
-                 'Semana Santa. El objetivo participa en una tradición local cuyo '
+         informe='Material recuperado de una cámara exterior durante las celebraciones '
+                 'de Semana Santa. El objetivo participa en una tradición local cuyo '
                  'significado nuestros analistas no han logrado descifrar pese a siete '
                  'visionados. Se adjunta sin interpretación.'),
 
     dict(archivo='Lola/4-discoteca.jpg', tipo='foto',
-         complices='Lola',
+         complices='Juanki',
          ubicacion='Discoteca de Fuenlabrada · 11 de mayo de 2018',
          sello='CÁM 09 · 02:51:38',
          informe='Reunión nocturna en local de ocio. La hora del registro desaconseja '
@@ -99,7 +102,7 @@ FICHAS = [
                  'hace constar que al día siguiente ambas acudieron a sus obligaciones.'),
 
     dict(archivo='Lola/5-escapada.jpg', tipo='foto',
-         complices='Lola · Manu · Pili',
+         complices='Juanki',
          ubicacion='Escapada de fin de semana · mayo de 2018',
          sello='CÁM 01 · 17:22:04',
          informe='ALERTA DE MANIPULACIÓN. El peritaje de la imagen confirma que el cielo '
@@ -110,16 +113,17 @@ FICHAS = [
                  'cosa.'),
 
     dict(archivo='Lola/6-provenzal.jpg', tipo='foto',
-         complices='Lola',
+         complices='Juanki',
          ubicacion='El Provenzal · 3 de febrero de 2019',
          sello='CÁM 05 · 21:47:19',
-         informe='Encuentro en local de restauración. Sin incidencias. Se incorpora al '
-                 'expediente únicamente para dejar constancia de la frecuencia de estos '
-                 'contactos, que nuestro departamento considera excesiva incluso para '
-                 'los estándares españoles.'),
+         informe='Encuentro en local de restauración. El objetivo aparece con una '
+                 'cerveza en la mano, circunstancia que se repite en un número de '
+                 'registros de este expediente que empieza a resultar llamativo. Nuestro '
+                 'departamento no descarta una dependencia del alcohol susceptible de '
+                 'ser explotada como vía de presión. Se seguirá estudiando.'),
 
     dict(archivo='Lola/7-vogue.jpg', tipo='foto',
-         complices='Lola · Pili · Juanki',
+         complices='Juanki',
          ubicacion='Sala Vogue · carnaval, 3 de marzo de 2019',
          sello='CÁM 03 · 01:16:55',
          informe='Los sujetos acuden disfrazados a una celebración de carnaval. El uso '
@@ -130,26 +134,27 @@ FICHAS = [
     dict(archivo='Lola/8-spiderman.jpg', tipo='foto',
          complices='Juanki (autor del registro) · Pili',
          ubicacion='Vía pública, antes de acceder a la sala · 3 de marzo de 2019',
-         sello='CÁM 03 · 00:41:02',
-         informe='Previo al acceso al local, y tras un periodo de consumo en el interior '
-                 'de un vehículo, el objetivo trepa por una farola. Un cómplice documenta '
-                 'la acción afirmando que se trata de Spider-Man. El informe no entra a '
-                 'valorar la veracidad de la afirmación, pero deja constancia de que la '
-                 'farola aguantó.'),
+         sello='CÁM EXTERIOR · LOCAL CONTIGUO',
+         informe='Registro captado por la cámara de seguridad de un establecimiento '
+                 'contiguo. Previo al acceso al local, y tras un periodo de consumo en '
+                 'el interior de un vehículo, el objetivo trepa por una farola. Un '
+                 'cómplice documenta la acción afirmando que se trata de Spider-Man. El '
+                 'informe no entra a valorar la veracidad de la afirmación, pero deja '
+                 'constancia de que la farola aguantó.'),
 
-    # ───────────────────────────── SARA
+    # ----------------------------- SARA
     dict(archivo='Sara/1-baloncesto.jpg', tipo='foto',
          complices='Sara',
          ubicacion='Colegio NILE · temporada 2006',
          sello='ARCHIVO HISTÓRICO · 2006',
          informe='Origen documentado del vínculo. Ambas coinciden en un equipo de '
                  'baloncesto pese a no compartir centro escolar. El contacto se '
-                 'interrumpe una temporada y se reanuda después sin pérdida de intensidad. '
-                 'Veinte años de continuidad operativa. Ninguna de nuestras redes ha '
-                 'durado tanto.'),
+                 'interrumpe una temporada y se reanuda después sin pérdida de '
+                 'intensidad. Veinte años de continuidad operativa. Ninguna de nuestras '
+                 'redes ha durado tanto.'),
 
     dict(archivo='Sara/2-pijama.jpg', tipo='foto',
-         complices='Sara · Cris',
+         complices='Sara',
          ubicacion='Vía pública, primera hora de la mañana',
          sello='CÁM 06 · 08:12:33',
          informe='Tras una noche sin descanso en domicilio de una tercera, los sujetos '
@@ -160,7 +165,7 @@ FICHAS = [
 
     dict(archivo='Sara/3-gym.jpg', tipo='foto',
          complices='Sara',
-         ubicacion='Gimnasio · clase de zumba',
+         ubicacion='Gimnasio · vestuario',
          sello='CÁM 08 · 19:05:44',
          informe='Finalizada la etapa de baloncesto, ambas mantienen la actividad física '
                  'en un gimnasio. Se descarta el entrenamiento de resistencia bajo '
@@ -174,21 +179,22 @@ FICHAS = [
          sello='CÁM 14 · 13:27:09',
          informe='Desplazamiento internacional del objetivo. Se documenta consumo de '
                  'cerveza y vino local y una hostilidad declarada hacia el desnivel '
-                 'urbano de la ciudad. El informe de la cómplice sostiene que las cuestas '
-                 'tuvieron efectos escultóricos y que el objetivo subió más que ella. '
-                 'Pese a los años y a los caminos separados, la cómplice declara que '
-                 'siempre vuelve. Se adjunta esa declaración sin tachaduras.'),
+                 'urbano de la ciudad. El informe de la cómplice sostiene que las '
+                 'cuestas tuvieron efectos escultóricos y que el objetivo subió más que '
+                 'ella. Pese a los años y a los caminos separados, la cómplice declara '
+                 'que siempre vuelve. Se adjunta esa declaración sin tachaduras.'),
 
     dict(archivo='Sara/5-culo.mp4', tipo='video',
-         complices='Sara y otras dos cómplices',
-         ubicacion='Domicilio particular · material de archivo',
+         complices='Sara y otros sujetos de bajo interés',
+         ubicacion='Indeterminada',
          sello='TERMINAL MÓVIL · EXFILTRADO',
          metodo='Recuperación de archivo borrado en terminal antiguo',
-         informe='Grabación recuperada de un dispositivo obsoleto. La calidad de imagen '
-                 'y la orientación de la cámara dificultan el análisis. Lo que sí consta '
-                 'es la risa continuada de los tres sujetos durante los diez segundos de '
-                 'registro. Valor de inteligencia: nulo. Valor probatorio de que lo '
-                 'estaban pasando bien: absoluto.'),
+         informe='Grabación recuperada de un dispositivo obsoleto. En el segundo cuatro '
+                 'se aprecia cómo un sujeto no identificado agrede al objetivo en la '
+                 'región glútea. La agresión no provoca reacción defensiva alguna, lo '
+                 'que apunta o bien a un entrenamiento excepcional o bien a confianza '
+                 'previa con el agresor. No se descarta que se trate de un elemento '
+                 'terrorista infiltrado en el círculo. Se abre línea de investigación.'),
 
     dict(archivo='Sara/6-bailar.mp4', tipo='video',
          complices='Sara',
@@ -196,28 +202,30 @@ FICHAS = [
          sello='CÁM INTERIOR · INTERVENIDA',
          metodo='Intervención de cámara interior del local',
          informe='Registro nocturno de baja iluminación. El objetivo ejecuta una '
-                 'coreografía no catalogada en ninguno de nuestros manuales. Los intentos '
-                 'de reproducirla en la sede de Moscú se saldaron con dos lumbalgias.'),
+                 'coreografía no catalogada en ninguno de nuestros manuales. Los '
+                 'intentos de reproducirla en la sede de Moscú se saldaron con dos '
+                 'lumbalgias.'),
 
-    # ───────────────────────────── SILVIA
+    # ----------------------------- SILVIA
     dict(archivo='Silvia/1-escapada.jpg', tipo='foto',
          complices='Silvia',
          ubicacion='Escapada tras la jornada laboral · 2018',
          sello='CÁM 10 · 18:40:21',
          informe='Una de las numerosas salidas inmediatamente posteriores al turno de '
-                 'trabajo en el centro comercial. El patrón se repite con tal regularidad '
-                 'que nuestro departamento llegó a interpretarlo como un sistema de '
-                 'contactos encubiertos. Era simplemente que no querían irse a casa.'),
+                 'trabajo en el centro comercial. El patrón se repite con tal '
+                 'regularidad que nuestro departamento llegó a interpretarlo como un '
+                 'sistema de contactos encubiertos. Era simplemente que no querían irse '
+                 'a casa.'),
 
     dict(archivo='Silvia/2-warner.jpg', tipo='foto',
          complices='Silvia',
          ubicacion='Parque Warner · verano de 2018',
          sello='CÁM 12 · 11:58:03',
-         informe='Operación con fallo en la fase de planificación. El objetivo, encargado '
-                 'de adquirir las entradas, las compró para un día distinto del acordado. '
-                 'Pese al error, la misión se ejecutó. Se anota en el expediente como '
-                 'precedente: cuando el objetivo se equivoca, improvisa, y suele salirle '
-                 'bien.'),
+         informe='Operación con fallo en la fase de planificación. El objetivo, '
+                 'encargado de adquirir las entradas, las compró para un día distinto '
+                 'del acordado. Pese al error, la misión se ejecutó. Se anota en el '
+                 'expediente como precedente: cuando el objetivo se equivoca, improvisa, '
+                 'y suele salirle bien.'),
 
     dict(archivo='Silvia/3-boda.jpg', tipo='foto',
          complices='Silvia',
@@ -227,7 +235,7 @@ FICHAS = [
                  'cómplice. La asistencia estaba descontada por todas las partes, '
                  'incluida esta agencia. Hay lealtades que no hace falta verificar.'),
 
-    # ───────────────────────────── TONI
+    # ----------------------------- TONI
     dict(archivo='Toni/1-carros.jpg', tipo='foto',
          complices='Toni',
          ubicacion='Aparcamiento del centro de trabajo · 28 de septiembre de 2025',
@@ -235,7 +243,8 @@ FICHAS = [
          informe='Jornada de baja carga de trabajo. El objetivo se introduce en un carro '
                  'de la compra y un cómplice lo impulsa a lo largo del aparcamiento. Se '
                  'descarta el uso de vehículo no autorizado como técnica de evasión: '
-                 'nuestros analistas coinciden en que lo hacían porque estaban aburridos.'),
+                 'nuestros analistas coinciden en que lo hacían porque estaban '
+                 'aburridos.'),
 
     dict(archivo='Toni/2-pintar.jpg', tipo='foto',
          complices='Toni',
@@ -247,7 +256,7 @@ FICHAS = [
                  'remordimiento. Técnica compatible con nuestros manuales de '
                  'aprovechamiento de la vulnerabilidad del adversario.'),
 
-    # ───────────────────────────── ROBER
+    # ----------------------------- ROBER
     dict(archivo='Rober/1-segovia.jpg', tipo='foto',
          complices='Rober',
          ubicacion='Segovia · sábado de libranza',
@@ -268,15 +277,15 @@ FICHAS = [
                  'retirársela ni en ese estado. Se incorpora al expediente como mejor '
                  'ejemplo documentado de custodia de material sensible.'),
 
-    # ───────────────────────────── SAHILY
+    # ----------------------------- SAHILY
     dict(archivo='Sahily/1-macarrones.jpg', tipo='foto',
          complices='Toni · Sahily',
          ubicacion='Casa con piscina · julio de 2024',
          sello='CÁM 18 · 14:52:36',
-         informe='Los sujetos consumen macarrones en un inmueble alquilado para unos días '
-                 'de verano. La cómplice que aporta el testimonio precisa que no volverán '
-                 'nunca a esa casa. El informe no indaga en los motivos. El informe '
-                 'respeta ciertos silencios.'),
+         informe='Los sujetos consumen macarrones en un inmueble alquilado para unos '
+                 'días de verano. La cómplice que aporta el testimonio precisa que no '
+                 'volverán nunca a esa casa. El informe no indaga en los motivos. El '
+                 'informe respeta ciertos silencios.'),
 
     dict(archivo='Sahily/2-musculo.mp4', tipo='video',
          complices='Sahily · Mariluz',
@@ -289,7 +298,7 @@ FICHAS = [
                  'asignado en fuerza. Se mantiene la puntuación.'),
 
     dict(archivo='Sahily/3-nodespedida.jpg', tipo='foto',
-         complices='Sahily',
+         complices='Sahily · Toni · Jessica',
          ubicacion='Papa Johns · mayo de 2026',
          sello='CÁM 19 · 21:30:08',
          informe='Cena convocada bajo la denominación expresa de "no despedida". El '
@@ -297,27 +306,27 @@ FICHAS = [
                  'estaba celebrando. Técnica de negación emocional que nuestros agentes '
                  'reconocen y que, por experiencia, no funciona.'),
 
-    # ───────────────────────────── JESSICA
+    # ----------------------------- JESSICA
     dict(archivo='Jessica/1-scary-night.jpg', tipo='foto',
-         complices='Jessica · Álvaro · un sujeto identificado solo como "el innombrable"',
+         complices='Jessica',
          ubicacion='Halloween Scary Night · hace tres años',
          sello='CÁM 20 · 03:02:44',
-         informe='Siete horas continuadas de atracciones y pasajes del terror, de 20:00 a '
-                 '03:00. Los sujetos acudieron caracterizados como villanos. Consta '
-                 'preocupación sostenida ante la posibilidad de ser elegidos para dirigir '
-                 'la fila en el pasaje de Batman, precisamente por ir disfrazados de '
-                 'villanos. Nuestros agentes de campo han sufrido crisis de identidad '
-                 'menos elaboradas.'),
+         informe='Siete horas continuadas de atracciones y pasajes del terror, de 20:00 '
+                 'a 03:00. Los sujetos acudieron caracterizados como villanos. Consta '
+                 'preocupación sostenida ante la posibilidad de ser elegidos para '
+                 'dirigir la fila en el pasaje de Batman, precisamente por ir '
+                 'disfrazados de villanos. Nuestros agentes de campo han sufrido crisis '
+                 'de identidad menos elaboradas.'),
 
     dict(archivo='Jessica/2-navidades.jpg', tipo='foto',
-         complices='Jessica · Manu',
+         complices='Jessica',
          ubicacion='Centro de trabajo · campaña de Navidad',
          sello='CÁM 21 · 17:44:51',
          informe='Registro obtenido de forma clandestina y a gran velocidad para evitar '
                  'la detección por parte de la superior jerárquica. El sujeto Manu, '
                  'asignado al papel de Papá Noel, posó después en una segunda toma. Se '
-                 'destaca la capacidad del objetivo para ejecutar operaciones encubiertas '
-                 'en su propio puesto de trabajo.'),
+                 'destaca la capacidad del objetivo para ejecutar operaciones '
+                 'encubiertas en su propio puesto de trabajo.'),
 
     dict(archivo='Jessica/3-cenando.jpg', tipo='foto',
          complices='Jessica · Sahily · Toni',
@@ -333,12 +342,12 @@ FICHAS = [
          ubicacion='Foster y salón recreativo · despedida de Christian',
          sello='CÁM 23 · 23:51:17',
          informe='Cena de despedida tras la aprobación de una oposición por parte del '
-                 'sujeto Christian, con traslado a Baeza por un año. El grupo prolongó la '
-                 'noche en un salón recreativo acumulando puntos hasta obtener un '
+                 'sujeto Christian, con traslado a Baeza por un año. El grupo prolongó '
+                 'la noche en un salón recreativo acumulando puntos hasta obtener un '
                  'llavero del Capitán América, entregado como recordatorio. Nuestra '
                  'agencia despide a sus agentes con un sobre y un formulario.'),
 
-    # ───────────────────────────── GURUPASO
+    # ----------------------------- GURUPASO
     dict(archivo='Gurupaso/1-avion.jpg', tipo='foto',
          complices='Rubén',
          ubicacion='Vuelo a Mánchester, Reino Unido · 2015',
@@ -351,7 +360,7 @@ FICHAS = [
 
     dict(archivo='Gurupaso/2-merienda.jpg', tipo='foto',
          complices='Patri',
-         ubicacion='Domicilio particular · 2010',
+         ubicacion='Centro comercial Loranca · 2010',
          sello='CÁM 25 · 20:58:40',
          informe='Adquisición de merienda a una hora incompatible con el concepto de '
                  'merienda. Los sujetos compraron un surtido de galletas y un pack de '
@@ -381,16 +390,16 @@ FICHAS = [
                  'Nuestro departamento ha descartado que sea una tapadera: es '
                  'sencillamente una tarde.'),
 
-    # ───────────────────────────── FAMILIA
+    # ----------------------------- FAMILIA
     dict(archivo='Familia/1-abuela.jpg', tipo='foto',
          complices='Matriarca del núcleo familiar',
          ubicacion='Domicilio familiar · celebración de cumpleaños',
          sello='CÁM 27 · 18:15:22',
-         informe='El objetivo sostiene una tarta ante una ciudadana de edad muy avanzada, '
-                 'identificada como la matriarca del núcleo. Las velas numéricas confirman '
-                 'una cifra que nuestros analistas verificaron dos veces por incredulidad. '
-                 'Se descarta valor operativo. Se mantiene en el expediente porque el '
-                 'analista firmante tiene abuela.'),
+         informe='El objetivo sostiene una tarta ante una ciudadana de edad muy '
+                 'avanzada, identificada como la matriarca del núcleo. Las velas '
+                 'numéricas confirman una cifra que nuestros analistas verificaron dos '
+                 'veces por incredulidad. Se descarta valor operativo. Se mantiene en el '
+                 'expediente porque el analista firmante tiene abuela.'),
 
     dict(archivo='Familia/2-eko.jpg', tipo='foto',
          complices='Ejemplar canino "Eko"',
@@ -405,57 +414,68 @@ FICHAS = [
          complices='Núcleo familiar al completo (12 sujetos)',
          ubicacion='Congreso de los Diputados, Madrid',
          sello='CÁM 29 · 11:36:48',
-         informe='ATENCIÓN. El núcleo familiar del objetivo se fotografía al completo ante '
-                 'la sede del poder legislativo español, junto a los leones de bronce de '
-                 'la entrada. Doce sujetos. Ninguna medida de discreción. Moscú solicitó '
-                 'ampliación urgente del análisis. Conclusión del analista: es una foto de '
-                 'familia haciendo turismo. Expediente devuelto con esa única línea.'),
+         informe='ATENCIÓN. El núcleo familiar del objetivo se fotografía al completo '
+                 'ante la sede del poder legislativo español, junto a los leones de '
+                 'bronce de la entrada. Doce sujetos. Ninguna medida de discreción. '
+                 'Moscú solicitó ampliación urgente del análisis. Conclusión del '
+                 'analista: es una foto de familia haciendo turismo. Expediente devuelto '
+                 'con esa única línea.'),
 
     dict(archivo='Familia/3-hermano-padre.jpg', tipo='foto',
          complices='Padre y hermano del objetivo',
-         ubicacion='Acto militar oficial · entrega de despachos',
+         ubicacion='Acto militar oficial',
          sello='CÁM 30 · 13:04:55',
-         informe='PRIORIDAD ALTA. El objetivo posa junto a dos miembros de su familia '
-                 'directa, ambos con uniforme del Ejército de Tierra y condecoraciones '
-                 'visibles. Esto sitúa a la inspectora a un grado de separación de la '
-                 'estructura militar española. Es, con diferencia, el hallazgo más '
-                 'relevante de este expediente. Y aun así la foto parece solo una familia '
-                 'orgullosa.'),
+         informe='PRIORIDAD MÁXIMA. El objetivo posa junto a dos familiares directos, '
+                 'ambos con uniforme del Ejército de Tierra y condecoraciones visibles, '
+                 'en el curso de un acto militar oficial. Tres personas de la misma '
+                 'sangre, dos de ellas con mando, reunidas en dependencias militares. '
+                 'Nuestros analistas dan por hecho que la conversación posterior a la '
+                 'fotografía versó sobre operaciones contra la Federación Rusa y, con '
+                 'toda probabilidad, sobre las vías de entrada por el flanco oriental. '
+                 'Es el hallazgo más grave de este expediente.'),
 
     dict(archivo='Familia/4-mundial.jpg', tipo='foto',
          complices='Padre del objetivo',
          ubicacion='Domicilio familiar · retransmisión de la selección',
          sello='CÁM 31 · 21:58:31',
-         informe='Ambos sujetos visten la equipación de la selección española y despliegan '
-                 'una bandera nacional en el interior del domicilio. El fervor patriótico '
-                 'documentado es incompatible con cualquier intento de captación por '
-                 'nuestra parte. Se cierra la línea de aproximación ideológica.'),
+         informe='Ambos sujetos visten la equipación de la selección española y '
+                 'despliegan una bandera nacional de gran formato en el interior del '
+                 'domicilio. El fervor patriótico documentado es absoluto y no admite '
+                 'matices. Nuestro departamento concluye que una familia capaz de '
+                 'desplegar su bandera con esta naturalidad en su propio salón aspira, '
+                 'antes o después, a desplegarla sobre Moscú. Se recomienda vigilancia '
+                 'permanente.'),
 
     dict(archivo='Familia/5-vacaciones.jpg', tipo='foto',
          complices='Núcleo familiar · ejemplar canino',
          ubicacion='Mirador costero · periodo vacacional',
          sello='CÁM 32 · 19:21:40',
-         informe='Desplazamiento vacacional del núcleo familiar a un enclave costero. Seis '
-                 'sujetos y un perro. Se aprecia una coordinación de grupo que nuestras '
-                 'unidades no alcanzan ni con entrenamiento previo.'),
+         informe='Desplazamiento vacacional del núcleo familiar a un enclave costero. '
+                 'Seis sujetos y un perro. Se señala que el padre del objetivo, militar '
+                 'en activo, porta una riñonera cuyo contenido no ha podido '
+                 'establecerse. El volumen es compatible con documentación clasificada, '
+                 'con un dispositivo de comunicaciones cifradas o con las llaves del '
+                 'coche. Se solicita seguimiento de la riñonera.'),
 
     dict(archivo='Familia/6-29-cumpleanos.jpg', tipo='foto',
          complices='Núcleo familiar',
          ubicacion='Domicilio familiar · vigésimo noveno cumpleaños',
          sello='CÁM 33 · 22:03:12',
-         informe='Celebración del año anterior al que nos ocupa. Se documenta un brazo de '
-                 'gitano con vela numérica en lugar de tarta convencional. El objetivo '
-                 'sonríe de forma distinta a como sonríe en los actos públicos. El '
-                 'analista deja constancia de esa diferencia sin saber qué hacer con ella.'),
+         informe='Celebración del año anterior al que nos ocupa. Se documenta un brazo '
+                 'de gitano con vela numérica en lugar de tarta convencional. El '
+                 'objetivo sonríe de forma distinta a como sonríe en los actos públicos. '
+                 'El analista deja constancia de esa diferencia sin saber qué hacer con '
+                 'ella.'),
 
     dict(archivo='Familia/7-hermano-pequeno.jpg', tipo='foto',
          complices='Hermano menor del objetivo',
          ubicacion='Domicilio familiar · archivo histórico',
          sello='ARCHIVO HISTÓRICO · ORIGEN ANALÓGICO',
-         informe='Material analógico anterior a nuestro periodo de vigilancia. El objetivo, '
-                 'de corta edad y con el pelo recogido en dos coletas, sostiene a un recién '
-                 'nacido con una seriedad impropia de la situación. Primera custodia '
-                 'documentada. Primera vez que alguien le confía algo importante.'),
+         informe='Material analógico anterior a nuestro periodo de vigilancia. El '
+                 'objetivo, de corta edad y con el pelo recogido en dos coletas, '
+                 'sostiene a un recién nacido con una seriedad impropia de la situación. '
+                 'Primera custodia documentada. Primera vez que alguien le confía algo '
+                 'importante.'),
 
     dict(archivo='Familia/8-25-cumpleanos.jpg', tipo='foto',
          complices='Núcleo familiar',
@@ -471,36 +491,39 @@ FICHAS = [
          ubicacion='Domicilio familiar',
          sello='CÁM 35 · 20:12:09',
          informe='Segundo ejemplar canino documentado en el entorno del objetivo. El '
-                 'animal es sostenido en brazos en el interior del domicilio. Se confirma '
-                 'un patrón: el objetivo coge en brazos a todo perro que se le pone a '
-                 'tiro, sin distinción de tamaño ni de voluntad del animal.'),
+                 'animal es sostenido en brazos en el interior del domicilio. Se '
+                 'confirma un patrón: el objetivo coge en brazos a todo perro que se le '
+                 'pone a tiro, sin distinción de tamaño ni de voluntad del animal.'),
 
     dict(archivo='Familia/9-hermanos.jpg', tipo='foto',
          complices='Hermanos del objetivo · ejemplar canino "Chester"',
          ubicacion='Domicilio familiar · archivo histórico',
          sello='ARCHIVO HISTÓRICO · ORIGEN ANALÓGICO',
          informe='Los tres hermanos posan con el animal en una imagen de varios años de '
-                 'antigüedad. El contraste con el material reciente permite establecer la '
-                 'continuidad del núcleo a lo largo del tiempo. Nada se ha roto por el '
-                 'camino. Dato anotado con cierta envidia profesional.'),
+                 'antigüedad. El contraste con el material reciente permite establecer '
+                 'la continuidad del núcleo a lo largo del tiempo. Nada se ha roto por '
+                 'el camino. Dato anotado con cierta envidia profesional.'),
 
     dict(archivo='Familia/10-manifestacion.jpg', tipo='foto',
          complices='Tres cómplices sin identificar',
          ubicacion='Concentración en vía pública',
          sello='CÁM 36 · 13:55:30',
          informe='El objetivo aparece en el seno de una concentración multitudinaria, '
-                 'rodeado de banderas. Nuestro servicio solicitó determinar la naturaleza '
-                 'de la convocatoria y la posición del objetivo en ella. El analista de '
-                 'campo responde que había demasiada gente sonriendo como para que fuera '
-                 'algo preocupante.'),
+                 'rodeado de banderas. Nuestro servicio solicitó determinar la '
+                 'naturaleza de la convocatoria y la posición del objetivo en ella. El '
+                 'analista de campo responde que había demasiada gente sonriendo como '
+                 'para que fuera algo preocupante.'),
 
     dict(archivo='Familia/11-llegada-mali.jpg', tipo='foto',
-         complices='Hermano del objetivo (regreso de misión) · padre',
+         complices='Padre del objetivo (regreso de misión)',
          ubicacion='Recepción de unidad desplegada · regreso de Malí',
          sello='CÁM 37 · 10:48:14',
-         informe='Regreso de un familiar directo tras un despliegue internacional en '
-                 'Malí. La imagen recoge el momento exacto del reencuentro. Esta agencia '
-                 'lleva meses buscando el punto débil del objetivo para presionarla. Está '
-                 'aquí. Es esto. Y precisamente por eso el analista firmante recomienda '
-                 'cerrar la línea de investigación.'),
+         informe='Regreso del padre del objetivo tras un despliegue internacional en '
+                 'Malí. La imagen recoge el momento exacto del reencuentro y, con él, la '
+                 'confirmación que esta agencia llevaba meses persiguiendo: la '
+                 'inspectora mantiene acceso directo a un militar recién llegado de zona '
+                 'de operaciones. Lo que se dijeron en ese abrazo no figura en ninguna '
+                 'grabación. Se da por confirmado que el objetivo guarda secretos y que '
+                 'esos secretos van contra Rusia.'),
+
 ]
