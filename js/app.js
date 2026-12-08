@@ -319,6 +319,8 @@
     el._revealTimer = setTimeout(() => {
       el.classList.remove('is-pending');
       el.classList.add('is-revealed');
+      // data-reveal-sfx: efecto que suena justo al aparecer
+      if (el.dataset.revealSfx) AudioManager.playSfx(el.dataset.revealSfx);
     }, wait);
   }
 
