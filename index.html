@@ -7,7 +7,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=7" />
+  <link rel="stylesheet" href="./css/styles.css?v=8" />
 </head>
 <body>
 
@@ -322,6 +322,38 @@
               </button>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 08 · INFORME DE SÍNTESIS ============
+         Se teclea solo. Los tiempos de cada párrafo están en los
+         data-type-delay; data-type-speed son los ms por carácter.
+         Al pulsar sobre la hoja se completa el texto de golpe. -->
+    <section class="slide slide--sintesis">
+      <div class="slide__content">
+        <div class="sintesis" id="sintesis">
+          <header class="sintesis__cab">
+            <span class="sintesis__org">Служба внешней разведки · Dirección de Análisis</span>
+            <span class="sintesis__ref">EXP. ALLSTAR7 · ANEXO DOCUMENTAL</span>
+          </header>
+
+          <p class="sintesis__linea" data-type="A la atención del Director de Operaciones Exteriores." data-type-speed="13"></p>
+
+          <p class="sintesis__linea" data-type="Se eleva a esta Dirección el conjunto de pruebas documentales reunidas sobre el objetivo ALLSTAR7, inspectora en Inteligencia del Reino de España." data-type-delay="900" data-type-speed="13"></p>
+
+          <p class="sintesis__linea" data-type="Del análisis cruzado de los registros se desprende una conclusión que este departamento ya no puede seguir aplazando: el objetivo prepara un ataque contra la Federación Rusa en fecha próxima." data-type-delay="3200" data-type-speed="13"></p>
+
+          <p class="sintesis__linea" data-type="No actúa sola. Dispone de una red de aliados estable, extensa y de una lealtad que nuestros servicios no han logrado quebrar en ningún punto. Militares en activo, personal desplazado en operaciones internacionales y civiles con acceso a infraestructuras sensibles." data-type-delay="6000" data-type-speed="13"></p>
+
+          <p class="sintesis__linea sintesis__linea--grave" data-type="La capacidad combinada de esta red pone en juego el futuro de la Federación." data-type-delay="9800" data-type-speed="16"></p>
+
+          <p class="sintesis__linea" data-type="Se adjuntan a continuación, por orden de interceptación, la totalidad de las pruebas documentales obtenidas." data-type-delay="11600" data-type-speed="13"></p>
+
+          <footer class="sintesis__pie is-pending" data-reveal-after="13400">
+            <span class="sintesis__sello">Máxima prioridad</span>
+            <span class="sintesis__adjunto">Adjuntos: 49 documentos</span>
+          </footer>
         </div>
       </div>
     </section>
@@ -2056,6 +2088,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=7"></script>
+  <script src="./js/app.js?v=8"></script>
 </body>
 </html>

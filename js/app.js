@@ -163,6 +163,9 @@
   function typewriter(el) {
     const text = el.dataset.type || '';
     const delay = parseInt(el.dataset.typeDelay || '0', 10);
+    const speed = parseInt(el.dataset.typeSpeed || CONFIG.typeSpeed, 10);
+    // En textos largos el tecleo suena más espaciado, o cansa
+    const cada = text.length > 120 ? 7 : CONFIG.typeSfxEvery;
     el.textContent = '';
     el.classList.remove('is-typing');
 
@@ -172,11 +175,9 @@
       const tick = () => {
         if (!el.isConnected) return;
         el.textContent = text.slice(0, ++i);
-        if (CONFIG.typeSfxEvery && i % CONFIG.typeSfxEvery === 0) {
-          AudioManager.playSfx('type', 0.35);
-        }
+        if (cada && i % cada === 0) AudioManager.playSfx('type', 0.35);
         if (i < text.length) {
-          el._typeTimer = setTimeout(tick, CONFIG.typeSpeed);
+          el._typeTimer = setTimeout(tick, speed);
         } else {
           el.classList.remove('is-typing');
         }
@@ -605,7 +606,7 @@
      Los elementos interactivos no navegan.               */
   deck.addEventListener('click', (e) => {
     if (!started) return;
-    if (e.target.closest('button, a, input, .redacted, [data-click-sfx]')) return;
+    if (e.target.closest('button, a, input, .redacted, .sintesis, [data-click-sfx]')) return;
     if (e.clientX < window.innerWidth * 0.25) prev();
     else next();
   });
@@ -632,6 +633,25 @@
     }
     next();
   });
+
+  /* ------------- Un clic sobre el informe lo completa -------------
+     Si alguien no quiere esperar a que termine de teclearse. */
+  const sintesis = document.getElementById('sintesis');
+  if (sintesis) {
+    sintesis.addEventListener('click', () => {
+      sintesis.querySelectorAll('[data-type]').forEach((el) => {
+        clearTimeout(el._typeDelay);
+        clearTimeout(el._typeTimer);
+        el.textContent = el.dataset.type;
+        el.classList.remove('is-typing');
+      });
+      sintesis.querySelectorAll('[data-reveal-after]').forEach((el) => {
+        clearTimeout(el._revealTimer);
+        el.classList.remove('is-pending');
+        el.classList.add('is-revealed');
+      });
+    });
+  }
 
   /* ------------- Bloques censurados y pruebas adjuntas ------------- */
   document.addEventListener('click', (e) => {

@@ -975,7 +975,80 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .folder__lock svg { width: 13px; fill: none; stroke: currentColor; stroke-width: 2; }
 
-/* ================= 08 · FICHAS DEL DIRECTORIO ================= */
+/* ================= 08 · INFORME DE SÍNTESIS ================= */
+.sintesis {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: clamp(1.4rem, 3.5vw, 2.6rem);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--alert);
+  background: rgba(0, 0, 0, 0.42);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
+  cursor: pointer;          /* un clic completa el tecleo */
+}
+.sintesis__cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1.4rem;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.sintesis__org { color: var(--alert); }
+.sintesis__ref { color: var(--ink-faint); }
+
+.sintesis__linea {
+  margin: 0 0 1rem;
+  min-height: 1.5em;
+  font-size: clamp(0.82rem, 1.2vw, 1rem);
+  line-height: 1.85;
+  color: var(--ink-dim);
+  white-space: pre-wrap;
+}
+.sintesis__linea:first-of-type { color: var(--ink-faint); }
+.sintesis__linea--grave {
+  color: var(--alert);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.sintesis__linea.is-typing::after {
+  content: "▋";
+  color: var(--accent);
+  animation: blink 0.9s steps(2) infinite;
+}
+
+.sintesis__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-soft);
+}
+.sintesis__sello {
+  padding: 0.35em 1em;
+  border: 2px solid var(--alert);
+  color: var(--alert);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+.sintesis__adjunto {
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ================= 09 · FICHAS DEL DIRECTORIO ================= */
 
 /* --- Contenido protegido: se descifra con un clic ---
    Sirve para cualquier bloque; basta con añadirle la clase
