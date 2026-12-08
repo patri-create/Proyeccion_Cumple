@@ -13,6 +13,7 @@ Hay dos pistas, las dos en bucle:
 |---|---|
 | `musica-misterio.mp3` | Diapositiva 1, hasta el informe de síntesis |
 | `musica-ambiente.mp3` | Diapositiva 9, la primera ficha, hasta el final |
+| `musica-animada.mp3` | Sin usar, guardada por si hace falta |
 
 El cambio se hace con fundido de salida y de entrada. La segunda la pone el
 generador de fichas: está en `MUSICA_FICHAS`, al principio de
