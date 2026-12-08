@@ -36,6 +36,10 @@ SIGLAS = {
     'Silvia': 'SI', 'Toni': 'TO',
 }
 
+# La música cambia al entrar en la primera ficha y sigue hasta el final.
+# Para dejarlo como estaba, pon MUSICA_FICHAS = None.
+MUSICA_FICHAS = './assets/audio/musica-animada.mp3'
+
 CANDADO = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
            '<rect x="5" y="11" width="14" height="10" rx="2" />'
            '<path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>')
@@ -99,9 +103,13 @@ def seccion(f, numero, total):
     if es_video:
         filas.append(fila('Método de obtención', f['metodo'], 'alerta'))
 
+    # La primera ficha arranca la música de las fichas; el resto la hereda
+    musica = (f' data-music="{MUSICA_FICHAS}"'
+              if numero == 1 and MUSICA_FICHAS else '')
+
     return f'''
     <!-- {numero:02d} · {f['archivo']} -->
-    <section class="slide slide--dossier">
+    <section class="slide slide--dossier"{musica}>
       <div class="slide__content">
         <p class="eyebrow">Directorio Presente · Archivo {numero:02d} de {total:02d}</p>
 

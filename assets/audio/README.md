@@ -7,10 +7,19 @@ tienen problemas de licencia. La **música de fondo sigue pendiente**.
 Si falta algún archivo, simplemente no suena: la presentación no se rompe.
 
 ## Música de fondo
-`musica-misterio.mp3` suena durante toda la presentación, en bucle y sin
-cortes. Va declarada con `data-music` en la primera diapositiva y las demás
-la heredan: mientras ninguna indique una pista distinta, la misma sigue
-sonando sin reiniciarse ni cortarse.
+Hay dos pistas, las dos en bucle:
+
+| Archivo | Desde dónde suena |
+|---|---|
+| `musica-misterio.mp3` | Diapositiva 1, hasta el informe de síntesis |
+| `musica-animada.mp3` | Diapositiva 9, la primera ficha, hasta el final |
+
+El cambio se hace con fundido de salida y de entrada. La segunda la pone el
+generador de fichas: está en `MUSICA_FICHAS`, al principio de
+`tools/generar-fichas.py`, para que no se pierda al regenerar las fichas.
+Cada pista va declarada con `data-music` en la diapositiva donde empieza y
+las siguientes la heredan: mientras ninguna indique otra distinta, la misma
+sigue sonando sin reiniciarse ni cortarse.
 
 Para cambiar de música a partir de cierto punto, basta con poner otro
 `data-music` en la diapositiva donde deba empezar; el cambio se hace con
