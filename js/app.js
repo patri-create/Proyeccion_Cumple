@@ -311,6 +311,11 @@
     else if (!options.silent && CONFIG.navSfx) AudioManager.playSfx(CONFIG.navSfx);
 
     runSlideEffects(slides[index]);
+
+    // La URL refleja la diapositiva: al recargar, vuelves a la misma
+    if (started && window.history && history.replaceState) {
+      history.replaceState(null, '', '#' + (index + 1));
+    }
   }
 
   /** Diapositivas con data-lock no dejan avanzar hasta desbloquearse. */
@@ -324,6 +329,32 @@
     void slide.offsetWidth;            // reinicia la animación
     slide.classList.add('is-blocked');
     setTimeout(() => slide.classList.remove('is-blocked'), 500);
+  }
+
+  /* ---------------- Salto directo a una diapositiva ----------------
+     Pensado para montar y ensayar: se salta la portada, la conexión y
+     los bloqueos. Por URL (…/#5), con las teclas 1 a 9 o desde la
+     consola con Presentacion.irA(5). */
+  function irA(numero) {
+    const idx = Math.max(0, Math.min(slides.length - 1, Number(numero) - 1));
+    if (Number.isNaN(idx)) return;
+
+    if (!started) {
+      started = true;
+      intro.classList.add('is-hidden');
+      intro.style.display = 'none';
+      deck.hidden = false;
+      [muteBtn, hud, progress, frame, prevBtn, nextBtn].forEach((el) => { el.hidden = false; });
+    }
+    // Al saltar se dan por superados los candados
+    slides.forEach((s) => s.classList.add('is-unlocked'));
+    goTo(idx, { force: true, silent: true });
+  }
+
+  /** Lee el número de diapositiva de la URL (#5). */
+  function slideDeLaUrl() {
+    const m = (location.hash || '').match(/^#(\d+)$/);
+    return m ? Number(m[1]) : null;
   }
 
   function next() {
@@ -558,6 +589,9 @@
       case 'F':    toggleFullscreen(); break;
       case 'r':
       case 'R':    restart(); break;
+      default:
+        // Teclas 1 a 9: salto directo a esa diapositiva
+        if (/^[1-9]$/.test(e.key)) { e.preventDefault(); irA(e.key); }
     }
   });
 
@@ -724,6 +758,17 @@
     else if (!AudioManager.muted) { const p = a.play(); if (p && p.catch) p.catch(() => {}); }
   });
 
-  // Para depurar desde la consola: Presentacion.goTo(4)
-  window.Presentacion = { goTo, next, prev, restart, AudioManager, CONFIG, SFX };
+  /* Si la URL trae número (…/#5), abre directamente esa diapositiva.
+     Ojo: al no haber ningún clic previo, el navegador mantiene el audio
+     bloqueado hasta que pulses algo. */
+  if (slideDeLaUrl()) irA(slideDeLaUrl());
+
+  // Y responde si cambias el número a mano en la barra de direcciones
+  window.addEventListener('hashchange', () => {
+    const n = slideDeLaUrl();
+    if (n && n - 1 !== index) irA(n);
+  });
+
+  // Desde la consola: Presentacion.irA(5)
+  window.Presentacion = { goTo, irA, next, prev, restart, AudioManager, CONFIG, SFX };
 })();
