@@ -11,7 +11,7 @@ Si falta algún archivo, simplemente no suena: la presentación no se rompe.
 cortes. Va declarada con `data-music` en la primera diapositiva y las demás
 la heredan.
 
-Suena **6 dB por debajo de los efectos**. Eso se controla con `CONFIG.musicDb`
+Suena **18 dB por debajo de los efectos**. Eso se controla con `CONFIG.musicDb`
 en `js/app.js`: el volumen se calcula solo a partir del de los efectos, así
 que si subes `sfxVolume` la música lo sigue manteniendo esa diferencia.
 
@@ -27,12 +27,12 @@ conservando el nombre.
 | Archivo | Nombre | Dónde suena |
 |---|---|---|
 | `sfx-retina.mp3` | `retina` | Escáner de retina (unos 9 s, marca la duración del escaneo) |
-| `sfx-descifrar.mp3` | `descifrar` | Informe de síntesis, al entrar en la diapositiva |
+| `sfx-descifrar.mp3` | `descifrar` | Informe de síntesis y, en las fichas, al descifrar una foto o un informe |
 | `sfx-tecla.mp3` | `type` | Cada línea que sale por una terminal, en ráfaga |
 | `sfx-denegado.mp3` | `denied` | Enlace rechazado y al intentar avanzar sin autenticarse |
 | `sfx-acceso.mp3` | `access` | "Acceso al archivo concedido" de la terminal |
 | `sfx-alerta.mp3` | `alert` | Pregunta de seguridad |
-| `sfx-revelar.mp3` | `reveal` | Al descifrar una foto, un informe o un directorio |
+| `sfx-revelar.mp3` | `reveal` | Bloques censurados, prueba adjunta y carpetas del escritorio |
 | `sfx-click.mp3` | `click` | "Iniciar desencriptado" y envío de la respuesta |
 | `sfx-beep.mp3` | `beep` | Sin uso actualmente |
 

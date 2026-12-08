@@ -31,7 +31,7 @@
 
   const CONFIG = {
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
-    musicDb:      -6,     // la música suena 6 dB por debajo de los efectos
+    musicDb:      -18,    // la música suena 18 dB por debajo de los efectos
     get musicVolume() {   // ese -6 dB convertido a factor de volumen
       return this.sfxVolume * Math.pow(10, this.musicDb / 20);
     },
@@ -40,6 +40,9 @@
     retinaScanMs: 8300,   // duración del escaneo, ajustada al sonido
     typeSpeed:    26,     // ms por carácter en el terminal
     typeSfxEvery: 3,      // suena 'type' cada N caracteres (0 = desactivado)
+    // Efectos largos que no deben solaparse consigo mismos: si suenan
+    // otra vez, la instancia anterior se corta en vez de acumularse.
+    sfxExclusivos: ['descifrar', 'retina'],
     loopMusic:    true
   };
 
@@ -53,6 +56,7 @@
     currentSrc: null,
     currentAudio: null,
     sfxCache: Object.create(null),
+    _sonando: Object.create(null),   // efectos largos en curso
     _fadeTimers: new WeakMap(),
 
     /** Se llama dentro del primer gesto real del usuario. */
@@ -87,6 +91,14 @@
       if (!base) return;
       const node = base.cloneNode(true);
       node.volume = Math.max(0, Math.min(1, CONFIG.sfxVolume * (volumeScale || 1)));
+
+      // Los efectos largos se cortan antes de volver a sonar
+      if (CONFIG.sfxExclusivos.indexOf(name) !== -1) {
+        const previo = this._sonando[name];
+        if (previo) { previo.pause(); try { previo.currentTime = 0; } catch (e) {} }
+        this._sonando[name] = node;
+      }
+
       const p = node.play();
       if (p && p.catch) p.catch(() => {}); // si falta el mp3, se ignora
     },

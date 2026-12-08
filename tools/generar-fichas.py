@@ -107,7 +107,7 @@ def seccion(f, numero, total):
 
         <div class="file-card">
           <figure class="file-card__shot">
-            <div class="{clase_shot}" data-click-sfx="reveal" tabindex="0" role="button"
+            <div class="{clase_shot}" data-click-sfx="descifrar" tabindex="0" role="button"
                  aria-label="Descifrar {'vídeo' if es_video else 'fotografía'}">
 {medio}
               <span class="shot__code" aria-hidden="true">{html.escape(f['sello'])}</span>
@@ -121,7 +121,7 @@ def seccion(f, numero, total):
 {chr(10).join(filas)}
           </dl>
 
-          <div class="file-card__report protegido" data-click-sfx="reveal" tabindex="0" role="button"
+          <div class="file-card__report protegido" data-click-sfx="descifrar" tabindex="0" role="button"
                aria-label="Descifrar informe del analista">
             {cover('Informe protegido · Nivel 2')}
             <p class="report__label">Informe del analista</p>
