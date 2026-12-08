@@ -254,6 +254,11 @@
       el.classList.remove('is-revealed');
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
+    // Al salir de una ficha, el vídeo se para y vuelve al principio
+    slide.querySelectorAll('video').forEach((v) => {
+      v.pause();
+      try { v.currentTime = 0; } catch (e) {}
+    });
   }
 
   /* =================================================================
@@ -633,6 +638,9 @@
     const block = e.target.closest('.redacted, .evidence, .protegido');
     if (block && !block.classList.contains('is-open')) {
       block.classList.add('is-open');
+      // Si lo descifrado es un vídeo, empieza a reproducirse
+      const v = block.querySelector('video');
+      if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     }
     const sfxEl = e.target.closest('[data-click-sfx]');
     if (sfxEl) AudioManager.playSfx(sfxEl.dataset.clickSfx);

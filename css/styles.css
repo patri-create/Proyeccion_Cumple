@@ -1077,6 +1077,40 @@ button { font: inherit; color: inherit; cursor: pointer; }
   padding: 0.35em 0.6em;
 }
 .shot__rec { top: 10px; left: 10px; color: var(--alert); }
+
+/* --- Vídeos: material robado, no grabado por nosotros --- */
+.shot--video video {
+  width: 100%;
+  height: auto;
+  max-height: 58vh;
+  display: block;
+  background: #06080c;
+  filter: grayscale(0.2) contrast(1.06);
+  transition: filter 760ms var(--ease), transform 760ms var(--ease);
+}
+.shot--video.protegido:not(.is-open) video {
+  filter: blur(11px) grayscale(1) brightness(0.62);
+  transform: scale(1.05);
+}
+/* Interferencia que recorre la imagen: la señal no es limpia */
+.shot--video.is-open::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0;
+  height: 14%;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent, rgba(16,238,200,0.09), transparent);
+  animation: interferencia 5.5s linear infinite;
+  pointer-events: none;
+}
+@keyframes interferencia {
+  from { top: -14%; }
+  to   { top: 100%; }
+}
+.shot--video .shot__rec { color: var(--accent-2); }
+
+/* El método de obtención se destaca en ámbar */
+.file-card__row dd.alerta { color: var(--accent-2); }
 .shot__rec::before {
   content: "●";
   margin-right: 0.45em;
