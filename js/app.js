@@ -833,6 +833,23 @@
     else if (!AudioManager.muted) { const p = a.play(); if (p && p.catch) p.catch(() => {}); }
   });
 
+  /* El navegador no deja sonar nada hasta que el usuario interactúa.
+     Normalmente eso pasa al pulsar "Iniciar desencriptado", pero si se
+     entra por URL (…/#12) o se recarga, ese botón no llega a pulsarse.
+     Así que el primer gesto, sea cual sea, desbloquea el audio. */
+  ['pointerdown', 'keydown', 'touchstart'].forEach((evento) => {
+    document.addEventListener(evento, function abrir() {
+      AudioManager.unlock();
+      // Si ya estábamos dentro, arranca la música que toque
+      if (started) {
+        const m = musicFor(index);
+        if (m) AudioManager.playMusic(m);
+      }
+      ['pointerdown', 'keydown', 'touchstart'].forEach((e2) =>
+        document.removeEventListener(e2, abrir, true));
+    }, true);
+  });
+
   /* Si la URL trae número (…/#5), abre directamente esa diapositiva.
      Ojo: al no haber ningún clic previo, el navegador mantiene el audio
      bloqueado hasta que pulses algo. */
