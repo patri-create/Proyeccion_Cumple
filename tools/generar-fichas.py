@@ -38,7 +38,7 @@ SIGLAS = {
 
 # La música cambia al entrar en la primera ficha y sigue hasta el final.
 # Para dejarlo como estaba, pon MUSICA_FICHAS = None.
-MUSICA_FICHAS = './assets/audio/musica-animada.mp3'
+MUSICA_FICHAS = './assets/audio/musica-ambiente.mp3'
 
 CANDADO = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
            '<rect x="5" y="11" width="14" height="10" rx="2" />'
