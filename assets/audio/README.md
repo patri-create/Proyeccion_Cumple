@@ -7,16 +7,13 @@ tienen problemas de licencia. La **música de fondo sigue pendiente**.
 Si falta algún archivo, simplemente no suena: la presentación no se rompe.
 
 ## Música de fondo
-Se asigna en `index.html`, atributo `data-music` de cada `<section class="slide">`.
-Una diapositiva sin `data-music` hereda la música de la anterior sin cortes.
+`musica-misterio.mp3` suena durante toda la presentación, en bucle y sin
+cortes. Va declarada con `data-music` en la primera diapositiva y las demás
+la heredan.
 
-| Archivo | Diapositivas |
-|---|---|
-| `musica-intro.mp3` | 01 Acceso denegado · 02 Acceso concedido · 03 Perfil |
-| `musica-tension.mp3` | 04 Capacidades |
-| `musica-misterio.mp3` | 05 Documento censurado |
-
-(La numeración es la del *deck*; la portada de inicio no cuenta como diapositiva.)
+Suena **6 dB por debajo de los efectos**. Eso se controla con `CONFIG.musicDb`
+en `js/app.js`: el volumen se calcula solo a partir del de los efectos, así
+que si subes `sfxVolume` la música lo sigue manteniendo esa diferencia.
 
 ## Efectos (SFX) — ya incluidos
 Se registran en `js/app.js`, objeto `SFX`. Se disparan con `data-sfx` (al entrar
@@ -29,13 +26,15 @@ conservando el nombre.
 
 | Archivo | Nombre | Dónde suena |
 |---|---|---|
+| `sfx-retina.mp3` | `retina` | Escáner de retina (unos 9 s, marca la duración del escaneo) |
+| `sfx-descifrar.mp3` | `descifrar` | Informe de síntesis, al entrar en la diapositiva |
 | `sfx-tecla.mp3` | `type` | Cada línea que sale por una terminal, en ráfaga |
 | `sfx-denegado.mp3` | `denied` | Enlace rechazado y al intentar avanzar sin autenticarse |
 | `sfx-acceso.mp3` | `access` | "Acceso al archivo concedido" de la terminal |
 | `sfx-alerta.mp3` | `alert` | Pregunta de seguridad |
-| `sfx-revelar.mp3` | `reveal` | Al desclasificar un bloque, la prueba adjunta o abrir un directorio |
-| `sfx-beep.mp3` | `beep` | Fases del escaneo de retina |
+| `sfx-revelar.mp3` | `reveal` | Al descifrar una foto, un informe o un directorio |
 | `sfx-click.mp3` | `click` | "Iniciar desencriptado" y envío de la respuesta |
+| `sfx-beep.mp3` | `beep` | Sin uso actualmente |
 
 **Los cambios de diapositiva son mudos a propósito**, así que los efectos de
 escáner, sello y avance ya no existen. Sus funciones siguen en

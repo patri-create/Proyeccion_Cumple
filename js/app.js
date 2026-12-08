@@ -17,6 +17,8 @@
               HTML como data-sfx (al entrar) o data-click-sfx (al pulsar).
      ================================================================= */
   const SFX = {
+    retina:    './assets/audio/sfx-retina.mp3',     // escáner de retina (≈9 s)
+    descifrar: './assets/audio/sfx-descifrar.mp3',  // informe que se descifra (10 s)
     denied:  './assets/audio/sfx-denegado.mp3',   // "acceso denegado"
     access:  './assets/audio/sfx-acceso.mp3',     // "acceso concedido"
     beep:    './assets/audio/sfx-beep.mp3',       // pitido de consola
@@ -28,11 +30,14 @@
   // No hay efecto de cambio de diapositiva: las transiciones son mudas.
 
   const CONFIG = {
-    musicVolume:  0.4,    // volumen de la música de fondo (0–1)
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
+    musicDb:      -6,     // la música suena 6 dB por debajo de los efectos
+    get musicVolume() {   // ese -6 dB convertido a factor de volumen
+      return this.sfxVolume * Math.pow(10, this.musicDb / 20);
+    },
     fadeDuration: 1600,   // ms del fundido entre canciones
     navSfx:       null,   // efecto al cambiar de slide (null = sin sonido)
-    retinaScanMs: 3200,   // duración del escaneo de retina
+    retinaScanMs: 8300,   // duración del escaneo, ajustada al sonido
     typeSpeed:    26,     // ms por carácter en el terminal
     typeSfxEvery: 3,      // suena 'type' cada N caracteres (0 = desactivado)
     loopMusic:    true
@@ -279,6 +284,8 @@
     slide.querySelectorAll('[data-type]').forEach(typewriter);
     slide.querySelectorAll('[data-count]').forEach(countUp);
     slide.querySelectorAll('.countdown').forEach(countdown);
+    // El informe de síntesis trae su propio sonido de descifrado
+    if (slide.querySelector('[data-decrypt]')) AudioManager.playSfx('descifrar');
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
@@ -783,8 +790,8 @@
         if (p !== phase) {
           phase = p;
           statusEl.textContent = phases[p];
+          // sin pitidos: durante el escaneo suena el propio sfx-retina
           if (p === phases.length - 1) statusEl.classList.add('is-ok');
-          else AudioManager.playSfx('beep', 0.35);
         }
 
         if (t < 1) requestAnimationFrame(tick);

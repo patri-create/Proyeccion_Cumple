@@ -7,7 +7,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=13" />
+  <link rel="stylesheet" href="./css/styles.css?v=14" />
 </head>
 <body>
 
@@ -18,7 +18,8 @@
         Están todos envueltos en <span class="ph">...</span> para que los
         veas resaltados en pantalla. Al sustituir el texto puedes dejar
         el <span class="ph"> o quitarlo: es solo un realce visual.
-     2. Música: atributo data-music de cada <section class="slide">.
+     2. Música: una sola pista, declarada con data-music en la primera
+        diapositiva; las demás la heredan y suena sin cortes.
      3. Efectos: atributo data-click-sfx (al pulsar un elemento).
         Los cambios de diapositiva son mudos a propósito.
      4. Foto del agente: busca "FOTO DEL AGENTE" más abajo.
@@ -64,7 +65,7 @@
     <!-- ============ 01 · ACCESO DENEGADO ============
          data-lock impide avanzar hasta escanear la retina.
          Quita el atributo si prefieres poder saltarla. -->
-    <section class="slide slide--denied" data-music="./assets/audio/musica-intro.mp3" data-lock>
+    <section class="slide slide--denied" data-music="./assets/audio/musica-misterio.mp3" data-lock>
       <div class="slide__content slide__content--center">
         <div class="denied__sigil" aria-hidden="true">
           <svg viewBox="0 0 100 100">
@@ -80,7 +81,7 @@
 
         <!-- Botón de escaneo: al pulsarlo corre la animación y pasa a la
              diapositiva siguiente (Acceso concedido). -->
-        <button id="retinaBtn" class="btn-retina" type="button">
+        <button id="retinaBtn" class="btn-retina" type="button" data-click-sfx="retina">
           <span class="btn-retina__eye" aria-hidden="true">
             <svg viewBox="0 0 48 28">
               <path d="M2 14s8-11 22-11 22 11 22 11-8 11-22 11S2 14 2 14z" />
@@ -146,7 +147,7 @@
     </section>
 
     <!-- ============ 04 · CAPACIDADES ============ -->
-    <section class="slide slide--skills" data-music="./assets/audio/musica-tension.mp3">
+    <section class="slide slide--skills">
       <div class="slide__content">
         <p class="eyebrow">Sección 03 — Evaluación de capacidades</p>
         <h2 class="headline">Perfil <em>táctico</em></h2>
@@ -183,7 +184,7 @@
     </section>
 
     <!-- ============ 05 · DOCUMENTO CENSURADO ============ -->
-    <section class="slide slide--redacted" data-music="./assets/audio/musica-misterio.mp3">
+    <section class="slide slide--redacted">
       <div class="slide__content">
         <p class="eyebrow">Sección 04 — Informe parcialmente censurado</p>
         <h2 class="headline">Lo que <em>no</em> consta en acta</h2>
@@ -236,7 +237,7 @@
          Registro de conexión + pregunta de seguridad. Vale cualquier
          respuesta. Los pasos y la pregunta están en js/app.js
          (CONSOLE_STEPS, CONSOLE_QUESTION y CONSOLE_ANSWER_STEPS). -->
-    <section class="slide slide--terminal" data-music="./assets/audio/musica-tension.mp3" data-lock>
+    <section class="slide slide--terminal" data-lock>
       <div class="slide__content">
         <p class="eyebrow">Sección 05 — Enlace con el archivo central</p>
         <div class="console">
@@ -1782,6 +1783,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=13"></script>
+  <script src="./js/app.js?v=14"></script>
 </body>
 </html>
