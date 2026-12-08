@@ -18,7 +18,8 @@
      ================================================================= */
   const SFX = {
     retina:    './assets/audio/sfx-retina.mp3',     // escáner de retina (≈9 s)
-    descifrar: './assets/audio/sfx-descifrar.mp3',  // informe que se descifra (10 s)
+    documento: './assets/audio/sfx-descifrar-documento.mp3',  // informe de síntesis (8 s)
+    descifrar: './assets/audio/sfx-descifrar.mp3',  // descifrar una foto o un informe
     denied:  './assets/audio/sfx-denegado.mp3',   // "acceso denegado"
     access:  './assets/audio/sfx-acceso.mp3',     // "acceso concedido"
     beep:    './assets/audio/sfx-beep.mp3',       // pitido de consola
@@ -31,7 +32,7 @@
 
   const CONFIG = {
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
-    musicDb:      -18,    // la música suena 18 dB por debajo de los efectos
+    musicDb:      -16,    // la música suena 16 dB por debajo de los efectos
     get musicVolume() {   // ese -6 dB convertido a factor de volumen
       return this.sfxVolume * Math.pow(10, this.musicDb / 20);
     },
@@ -42,7 +43,7 @@
     typeSfxEvery: 3,      // suena 'type' cada N caracteres (0 = desactivado)
     // Efectos largos que no deben solaparse consigo mismos: si suenan
     // otra vez, la instancia anterior se corta en vez de acumularse.
-    sfxExclusivos: ['descifrar', 'retina'],
+    sfxExclusivos: ['documento', 'retina'],
     loopMusic:    true
   };
 
@@ -318,7 +319,7 @@
     slide.querySelectorAll('[data-count]').forEach(countUp);
     slide.querySelectorAll('.countdown').forEach(countdown);
     // El informe de síntesis trae su propio sonido de descifrado
-    if (slide.querySelector('[data-decrypt]')) AudioManager.playSfx('descifrar');
+    if (slide.querySelector('[data-decrypt]')) AudioManager.playSfx('documento');
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
