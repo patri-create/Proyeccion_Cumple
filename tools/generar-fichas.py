@@ -30,8 +30,9 @@ FIN = '    <!-- FICHAS:FIN -->'
 
 # Iniciales para el código de archivo
 SIGLAS = {
-    'Familia': 'FA', 'Gurupaso': 'GU', 'Jessica': 'JE', 'Lola': 'LO',
+    'Familia': 'FA', 'Gurupaso': 'GU', 'Jessica': 'JE',
     'Mariluz': 'ML', 'Rober': 'RO', 'Sahily': 'SH', 'Sara': 'SR',
+    'Juanki': 'JU',
     'Silvia': 'SI', 'Toni': 'TO',
 }
 

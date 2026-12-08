@@ -29,17 +29,6 @@ FICHAS = [
                  'sustracción sistemática de material de las pistas colindantes. No '
                  'consta devolución. El establecimiento no presentó denuncia.'),
 
-    dict(archivo='Mariluz/2-futbol.jpg', tipo='foto',
-         complices='Mariluz · Toni',
-         ubicacion='Plaza de Cibeles, Madrid · celebración de la selección',
-         sello='CÁM 11 · 20:02:41',
-         informe='Concentración multitudinaria con presencia confirmada del objetivo. '
-                 'Nuestros analistas señalan una anomalía: de los tres sujetos, dos '
-                 'declaran lealtad al F. C. Barcelona y el objetivo al Real Madrid. '
-                 'Convivencia sostenida durante toda la jornada. Se eleva a Moscú la '
-                 'pregunta de cómo una célula con semejante fractura interna no ha '
-                 'colapsado todavía.'),
-
     dict(archivo='Mariluz/3-fichaje.mp4', tipo='video',
          complices='Toni · Mariluz',
          ubicacion='Centro de trabajo del objetivo',
@@ -61,17 +50,8 @@ FICHAS = [
                  'supera con holgura el de cualquiera de nuestros agentes sobre el himno '
                  'nacional. Capacidad de memorización: preocupante.'),
 
-    # ----------------------------- LOLA
-    dict(archivo='Lola/1-bingo.jpg', tipo='foto',
-         complices='Sara',
-         ubicacion='Boda de Lola y Juancar · 16 de mayo de 2026',
-         sello='CÁM 02 · 19:33:50',
-         informe='Durante el convite se celebra un bingo musical. El objetivo participa '
-                 'con una intensidad que no corresponde al premio en juego. Se descarta '
-                 'que el cartón contuviera instrucciones cifradas, aunque el analista '
-                 'firmante lo comprobó dos veces.'),
-
-    dict(archivo='Lola/2-boda.jpg', tipo='foto',
+    # ----------------------------- JUANKI
+    dict(archivo='Juanki/2-boda.jpg', tipo='foto',
          complices='Sara · Juancar · Lola',
          ubicacion='Boda de Lola y Juancar · 16 de mayo de 2026',
          sello='CÁM 02 · 20:10:27',
@@ -83,7 +63,7 @@ FICHAS = [
                  'trataba de información clasificada, de un pañuelo o de un trozo de '
                  'tarta.'),
 
-    dict(archivo='Lola/3-semana-santa.mp4', tipo='video',
+    dict(archivo='Juanki/3-semana-santa.mp4', tipo='video',
          complices='Civiles sin interés',
          ubicacion='Sandín · Semana Santa, 20 de abril de 2019',
          sello='CÁM EXTERIOR · INTERVENIDA',
@@ -93,15 +73,7 @@ FICHAS = [
                  'significado nuestros analistas no han logrado descifrar pese a siete '
                  'visionados. Se adjunta sin interpretación.'),
 
-    dict(archivo='Lola/4-discoteca.jpg', tipo='foto',
-         complices='Juanki',
-         ubicacion='Discoteca de Fuenlabrada · 11 de mayo de 2018',
-         sello='CÁM 09 · 02:51:38',
-         informe='Reunión nocturna en local de ocio. La hora del registro desaconseja '
-                 'cualquier conclusión sobre la capacidad operativa de los sujetos. Se '
-                 'hace constar que al día siguiente ambas acudieron a sus obligaciones.'),
-
-    dict(archivo='Lola/5-escapada.jpg', tipo='foto',
+    dict(archivo='Juanki/5-escapada.jpg', tipo='foto',
          complices='Juanki',
          ubicacion='Escapada de fin de semana · mayo de 2018',
          sello='CÁM 01 · 17:22:04',
@@ -112,17 +84,7 @@ FICHAS = [
                  'atmosférico con esta soltura, debemos asumir que falsifica cualquier '
                  'cosa.'),
 
-    dict(archivo='Lola/6-provenzal.jpg', tipo='foto',
-         complices='Juanki',
-         ubicacion='El Provenzal · 3 de febrero de 2019',
-         sello='CÁM 05 · 21:47:19',
-         informe='Encuentro en local de restauración. El objetivo aparece con una '
-                 'cerveza en la mano, circunstancia que se repite en un número de '
-                 'registros de este expediente que empieza a resultar llamativo. Nuestro '
-                 'departamento no descarta una dependencia del alcohol susceptible de '
-                 'ser explotada como vía de presión. Se seguirá estudiando.'),
-
-    dict(archivo='Lola/7-vogue.jpg', tipo='foto',
+    dict(archivo='Juanki/7-vogue.jpg', tipo='foto',
          complices='Juanki',
          ubicacion='Sala Vogue · carnaval, 3 de marzo de 2019',
          sello='CÁM 03 · 01:16:55',
@@ -131,7 +93,7 @@ FICHAS = [
                  'de todos y sin que nadie lo considere sospechoso, es exactamente el '
                  'tipo de cobertura que llevamos décadas intentando perfeccionar.'),
 
-    dict(archivo='Lola/8-spiderman.jpg', tipo='foto',
+    dict(archivo='Juanki/8-spiderman.jpg', tipo='foto',
          complices='Juanki (autor del registro) · Pili',
          ubicacion='Vía pública, antes de acceder a la sala · 3 de marzo de 2019',
          sello='CÁM EXTERIOR · LOCAL CONTIGUO',
@@ -172,17 +134,6 @@ FICHAS = [
                  'sufrimiento, habitual en nuestra escuela, en favor de clases de zumba. '
                  'Rendimiento: alto. Sufrimiento: ninguno. Moscú no entiende el método, '
                  'pero no puede discutir los resultados.'),
-
-    dict(archivo='Sara/4-oporto.jpg', tipo='foto',
-         complices='Sara',
-         ubicacion='Oporto, Portugal · 2020',
-         sello='CÁM 14 · 13:27:09',
-         informe='Desplazamiento internacional del objetivo. Se documenta consumo de '
-                 'cerveza y vino local y una hostilidad declarada hacia el desnivel '
-                 'urbano de la ciudad. El informe de la cómplice sostiene que las '
-                 'cuestas tuvieron efectos escultóricos y que el objetivo subió más que '
-                 'ella. Pese a los años y a los caminos separados, la cómplice declara '
-                 'que siempre vuelve. Se adjunta esa declaración sin tachaduras.'),
 
     dict(archivo='Sara/5-culo.mp4', tipo='video',
          complices='Sara y otros sujetos de bajo interés',
@@ -318,16 +269,6 @@ FICHAS = [
                  'disfrazados de villanos. Nuestros agentes de campo han sufrido crisis '
                  'de identidad menos elaboradas.'),
 
-    dict(archivo='Jessica/2-navidades.jpg', tipo='foto',
-         complices='Jessica',
-         ubicacion='Centro de trabajo · campaña de Navidad',
-         sello='CÁM 21 · 17:44:51',
-         informe='Registro obtenido de forma clandestina y a gran velocidad para evitar '
-                 'la detección por parte de la superior jerárquica. El sujeto Manu, '
-                 'asignado al papel de Papá Noel, posó después en una segunda toma. Se '
-                 'destaca la capacidad del objetivo para ejecutar operaciones '
-                 'encubiertas en su propio puesto de trabajo.'),
-
     dict(archivo='Jessica/3-cenando.jpg', tipo='foto',
          complices='Jessica · Sahily · Toni',
          ubicacion='Cumpleaños de Toni, después del turno',
@@ -434,18 +375,6 @@ FICHAS = [
                  'toda probabilidad, sobre las vías de entrada por el flanco oriental. '
                  'Es el hallazgo más grave de este expediente.'),
 
-    dict(archivo='Familia/4-mundial.jpg', tipo='foto',
-         complices='Padre del objetivo',
-         ubicacion='Domicilio familiar · retransmisión de la selección',
-         sello='CÁM 31 · 21:58:31',
-         informe='Ambos sujetos visten la equipación de la selección española y '
-                 'despliegan una bandera nacional de gran formato en el interior del '
-                 'domicilio. El fervor patriótico documentado es absoluto y no admite '
-                 'matices. Nuestro departamento concluye que una familia capaz de '
-                 'desplegar su bandera con esta naturalidad en su propio salón aspira, '
-                 'antes o después, a desplegarla sobre Moscú. Se recomienda vigilancia '
-                 'permanente.'),
-
     dict(archivo='Familia/5-vacaciones.jpg', tipo='foto',
          complices='Núcleo familiar · ejemplar canino',
          ubicacion='Mirador costero · periodo vacacional',
@@ -457,16 +386,6 @@ FICHAS = [
                  'con un dispositivo de comunicaciones cifradas o con las llaves del '
                  'coche. Se solicita seguimiento de la riñonera.'),
 
-    dict(archivo='Familia/6-29-cumpleanos.jpg', tipo='foto',
-         complices='Núcleo familiar',
-         ubicacion='Domicilio familiar · vigésimo noveno cumpleaños',
-         sello='CÁM 33 · 22:03:12',
-         informe='Celebración del año anterior al que nos ocupa. Se documenta un brazo '
-                 'de gitano con vela numérica en lugar de tarta convencional. El '
-                 'objetivo sonríe de forma distinta a como sonríe en los actos públicos. '
-                 'El analista deja constancia de esa diferencia sin saber qué hacer con '
-                 'ella.'),
-
     dict(archivo='Familia/7-hermano-pequeno.jpg', tipo='foto',
          complices='Hermano menor del objetivo',
          ubicacion='Domicilio familiar · archivo histórico',
@@ -476,15 +395,6 @@ FICHAS = [
                  'sostiene a un recién nacido con una seriedad impropia de la situación. '
                  'Primera custodia documentada. Primera vez que alguien le confía algo '
                  'importante.'),
-
-    dict(archivo='Familia/8-25-cumpleanos.jpg', tipo='foto',
-         complices='Núcleo familiar',
-         ubicacion='Domicilio familiar · vigésimo quinto cumpleaños',
-         sello='CÁM 34 · 21:40:27',
-         informe='Celebración del vigésimo quinto aniversario. Tarta de chocolate con '
-                 'velas numéricas. Nuestro departamento dispone de registros de cinco '
-                 'cumpleaños consecutivos del objetivo. En todos ellos aparece rodeada. '
-                 'No hemos encontrado ni uno solo en que esté sola.'),
 
     dict(archivo='Familia/9-chester.jpg', tipo='foto',
          complices='Ejemplar canino "Chester"',
