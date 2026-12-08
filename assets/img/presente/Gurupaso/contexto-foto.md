@@ -1,0 +1,5 @@
+1-avion: 2015, fue el primer viaje en avión de la cumpleañera, estaba nerviosa y Rubén estuvo ahí para tranquilizarla. Se dirigían a Manchester, Inglaterra, a pasar unos días con su amiga Patri que se encontraba allí.
+
+2-merienda: 2010, como de habitual, Carol y Patri fueron a por merienda, a casi la hora de cenar, y compraron un surtido de galletas con un paquete de 4 bricks de leche, porque no sabían que se podía comprar por separado. Tenían bol o cucharas? nunca lo sabremos
+
+3-trasnochaso: 2014, ese día pasamos la noche despiertos (Rubén, Carol y Patri), viendo películas de miedo, y algo muy extraño pasó en mitad de la noche, oímos un ruido fuerte y fuimos a mirar por la terraza y el edificio estaba chorreando agua, pero no llovía. Nunca supimos qué pasó. También nos metíamos a Omegle a hablar con desconocidos.

@@ -1048,8 +1048,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 /* Cifrada: borrosa y sin color hasta que se descifra */
 .shot.protegido:not(.is-open) img {
-  filter: blur(20px) grayscale(1) brightness(0.55);
-  transform: scale(1.08);          /* tapa los bordes del desenfoque */
+  filter: blur(11px) grayscale(1) brightness(0.62);
+  transform: scale(1.05);          /* tapa los bordes del desenfoque */
 }
 .shot.protegido:not(.is-open) .shot__rec,
 .shot.protegido:not(.is-open) .shot__code { opacity: 0; }
@@ -1131,7 +1131,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: filter 620ms var(--ease);
 }
 /* Protegido: el texto se lee emborronado bajo el velo */
-.file-card__report.protegido:not(.is-open) .report__text { filter: blur(5px); }
+.file-card__report.protegido:not(.is-open) .report__text { filter: blur(3px); }
 .file-card__report.protegido:not(.is-open) .report__label { opacity: 0.25; }
 .file-card__report.protegido { min-height: 9rem; }
 
