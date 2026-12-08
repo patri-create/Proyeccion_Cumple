@@ -190,6 +190,47 @@
     el._typeDelay = setTimeout(run, delay);
   }
 
+  /** Descifrado: el texto arranca como ruido y se va resolviendo.
+      Se usa en el informe de síntesis (data-decrypt). */
+  const RUIDO = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЫЭЮЯ0123456789#%&@$*/\\<>[]{}=+-';
+  function descifrar(el) {
+    const texto = el.dataset.decrypt || '';
+    const espera = parseInt(el.dataset.decryptDelay || '0', 10);
+    const porTick = 2;            // caracteres que se resuelven en cada paso
+    const intervalo = 28;         // ms entre pasos
+
+    clearTimeout(el._decDelay);
+    clearInterval(el._decTimer);
+    el.classList.add('is-cifrado');
+    el.textContent = '';
+
+    const azar = () => RUIDO[Math.floor(Math.random() * RUIDO.length)];
+    const pinta = (resueltos) => {
+      let salida = texto.slice(0, resueltos);
+      for (let i = resueltos; i < texto.length; i++) {
+        salida += texto[i] === ' ' ? ' ' : azar();
+      }
+      el.textContent = salida;
+    };
+
+    el._decDelay = setTimeout(() => {
+      let resueltos = 0;
+      let paso = 0;
+      pinta(0);
+      el._decTimer = setInterval(() => {
+        resueltos += porTick;
+        paso++;
+        pinta(Math.min(resueltos, texto.length));
+        if (paso % 9 === 0) AudioManager.playSfx('type', 0.3);
+        if (resueltos >= texto.length) {
+          clearInterval(el._decTimer);
+          el.classList.remove('is-cifrado');
+          el.textContent = texto;
+        }
+      }, intervalo);
+    }, espera);
+  }
+
   /** Cuenta de 0 hasta data-count. */
   function countUp(el) {
     const target = parseInt(el.dataset.count || '0', 10);
@@ -238,6 +279,7 @@
     slide.querySelectorAll('[data-type]').forEach(typewriter);
     slide.querySelectorAll('[data-count]').forEach(countUp);
     slide.querySelectorAll('.countdown').forEach(countdown);
+    slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
   }
@@ -248,6 +290,11 @@
     slide.querySelectorAll('[data-type]').forEach((el) => {
       clearTimeout(el._typeDelay);
       clearTimeout(el._typeTimer);
+    });
+    slide.querySelectorAll('[data-decrypt]').forEach((el) => {
+      clearTimeout(el._decDelay);
+      clearInterval(el._decTimer);
+      el.textContent = '';
     });
     slide.querySelectorAll('[data-reveal-after]').forEach((el) => {
       clearTimeout(el._revealTimer);
@@ -639,11 +686,11 @@
   const sintesis = document.getElementById('sintesis');
   if (sintesis) {
     sintesis.addEventListener('click', () => {
-      sintesis.querySelectorAll('[data-type]').forEach((el) => {
-        clearTimeout(el._typeDelay);
-        clearTimeout(el._typeTimer);
-        el.textContent = el.dataset.type;
-        el.classList.remove('is-typing');
+      sintesis.querySelectorAll('[data-decrypt]').forEach((el) => {
+        clearTimeout(el._decDelay);
+        clearInterval(el._decTimer);
+        el.textContent = el.dataset.decrypt;
+        el.classList.remove('is-cifrado');
       });
       sintesis.querySelectorAll('[data-reveal-after]').forEach((el) => {
         clearTimeout(el._revealTimer);

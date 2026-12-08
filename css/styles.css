@@ -1015,11 +1015,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
   letter-spacing: 0.03em;
 }
-.sintesis__linea.is-typing::after {
-  content: "▋";
+/* Mientras se descifra, el ruido se ve en cian y más apagado */
+.sintesis__linea.is-cifrado {
   color: var(--accent);
-  animation: blink 0.9s steps(2) infinite;
+  opacity: 0.55;
+  word-break: break-all;
 }
+.sintesis__linea.is-cifrado.sintesis__linea--grave { color: var(--accent); }
 
 .sintesis__pie {
   display: flex;

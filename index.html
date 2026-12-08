@@ -7,7 +7,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=8" />
+  <link rel="stylesheet" href="./css/styles.css?v=9" />
 </head>
 <body>
 
@@ -338,19 +338,19 @@
             <span class="sintesis__ref">EXP. ALLSTAR7 · ANEXO DOCUMENTAL</span>
           </header>
 
-          <p class="sintesis__linea" data-type="A la atención del Director de Operaciones Exteriores." data-type-speed="13"></p>
+          <!-- data-decrypt: el texto se descifra en lugar de teclearse.
+               data-decrypt-delay es cuándo empieza cada párrafo. -->
+          <p class="sintesis__linea" data-decrypt="A la atención del Director de Operaciones Exteriores."></p>
 
-          <p class="sintesis__linea" data-type="Se eleva a esta Dirección el conjunto de pruebas documentales reunidas sobre el objetivo ALLSTAR7, inspectora en Inteligencia del Reino de España." data-type-delay="900" data-type-speed="13"></p>
+          <p class="sintesis__linea" data-decrypt="Esta Dirección considera probado que el objetivo ALLSTAR7 prepara un ataque contra la Federación." data-decrypt-delay="1100"></p>
 
-          <p class="sintesis__linea" data-type="Del análisis cruzado de los registros se desprende una conclusión que este departamento ya no puede seguir aplazando: el objetivo prepara un ataque contra la Federación Rusa en fecha próxima." data-type-delay="3200" data-type-speed="13"></p>
+          <p class="sintesis__linea" data-decrypt="No actúa sola. Su red de aliados está coordinada y responde como una sola unidad." data-decrypt-delay="3000"></p>
 
-          <p class="sintesis__linea" data-type="No actúa sola. Dispone de una red de aliados estable, extensa y de una lealtad que nuestros servicios no han logrado quebrar en ningún punto. Militares en activo, personal desplazado en operaciones internacionales y civiles con acceso a infraestructuras sensibles." data-type-delay="6000" data-type-speed="13"></p>
+          <p class="sintesis__linea" data-decrypt="Se han ensayado nueve aproximaciones para quebrarla. Dos cómplices cedieron. Ninguno de los dos sabía nada que nos sirviera." data-decrypt-delay="4800"></p>
 
-          <p class="sintesis__linea sintesis__linea--grave" data-type="La capacidad combinada de esta red pone en juego el futuro de la Federación." data-type-delay="9800" data-type-speed="16"></p>
+          <p class="sintesis__linea sintesis__linea--grave" data-decrypt="El resto sigue en pie." data-decrypt-delay="7000"></p>
 
-          <p class="sintesis__linea" data-type="Se adjuntan a continuación, por orden de interceptación, la totalidad de las pruebas documentales obtenidas." data-type-delay="11600" data-type-speed="13"></p>
-
-          <footer class="sintesis__pie is-pending" data-reveal-after="13400">
+          <footer class="sintesis__pie is-pending" data-reveal-after="8200">
             <span class="sintesis__sello">Máxima prioridad</span>
             <span class="sintesis__adjunto">Adjuntos: 49 documentos</span>
           </footer>
@@ -2088,6 +2088,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=8"></script>
+  <script src="./js/app.js?v=9"></script>
 </body>
 </html>
