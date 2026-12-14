@@ -69,6 +69,12 @@ bruscos: se reproducen en bucle.
 
 ## Al sustituir un sonido
 
-Si reemplazas un `.mp3` conservando el nombre, el navegador seguirá sirviendo
-el antiguo desde su caché. Sube `CONFIG.audioVersion` en `js/app.js` y se
+Si reemplazas un `.mp3` conservando el nombre, el navegador puede seguir
+sirviendo el antiguo desde su caché.
+
+Mientras trabajas, levanta la presentación con `python3 tools/servidor.py`
+en lugar de `python3 -m http.server`: ese servidor pide al navegador que no
+guarde nada, así que basta con recargar.
+
+Para la versión publicada, sube `CONFIG.audioVersion` en `js/app.js` y se
 descargarán todos de nuevo.
