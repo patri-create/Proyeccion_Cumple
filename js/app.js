@@ -180,6 +180,14 @@
       this._fadeTimers.set(audio, requestAnimationFrame(step));
     },
 
+    /** Baja la música mientras suena un vídeo, para que se oiga. */
+    duckMusic(agachar) {
+      if (!this.currentAudio) return;
+      const destino = this.muted ? 0
+        : (agachar ? CONFIG.musicVolume * 0.25 : CONFIG.musicVolume);
+      this._fade(this.currentAudio, destino, 400);
+    },
+
     toggleMute() {
       this.muted = !this.muted;
       if (this.currentAudio) {
@@ -354,11 +362,16 @@
       el.classList.remove('is-revealed');
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
+    // El perfil táctico vuelve a empezar de cero
+    slide.querySelectorAll('.skills--paso .skill').forEach((s) => s.classList.remove('is-visible'));
+    const pista = slide.querySelector('.skills__pista');
+    if (pista) pista.classList.remove('is-done');
     // Al salir de una ficha, el vídeo se para y vuelve al principio
     slide.querySelectorAll('video').forEach((v) => {
       v.pause();
       try { v.currentTime = 0; } catch (e) {}
     });
+    AudioManager.duckMusic(false);   // la música recupera su volumen
   }
 
   /* =================================================================
@@ -462,8 +475,31 @@
     return m ? Number(m[1]) : null;
   }
 
+  /* --------- Perfil táctico: una capacidad por cada pulsación ---------
+     Mientras queden habilidades por mostrar, avanzar las revela en vez
+     de pasar de diapositiva. */
+  function revelarCapacidad(slide) {
+    const lista = slide.querySelector('.skills--paso');
+    if (!lista) return false;
+    const siguiente = lista.querySelector('.skill:not(.is-visible)');
+    if (siguiente) {
+      siguiente.classList.add('is-visible');
+      AudioManager.playSfx('beep', 0.45);
+      return true;                       // quedaba al menos una
+    }
+    const pista = slide.querySelector('.skills__pista');
+    if (pista && !pista.classList.contains('is-done')) {
+      pista.classList.add('is-done');
+      const nota = slide.querySelector('.note');
+      if (nota) { nota.classList.remove('is-pending'); nota.classList.add('is-revealed'); }
+      return true;                       // un paso más para la coletilla
+    }
+    return false;                        // ya está todo: se puede avanzar
+  }
+
   function next() {
     const current = slides[index];
+    if (revelarCapacidad(current)) return;
     if (isLocked(current)) { denyAdvance(current); return; }
     if (index < slides.length - 1) goTo(index + 1);
   }
@@ -733,6 +769,16 @@
     next();
   });
 
+  /* ------------- Vídeos: la música se aparta cuando suenan ------------- */
+  document.addEventListener('play', (e) => {
+    if (e.target.tagName === 'VIDEO') AudioManager.duckMusic(true);
+  }, true);
+  ['pause', 'ended'].forEach((evento) => {
+    document.addEventListener(evento, (e) => {
+      if (e.target.tagName === 'VIDEO') AudioManager.duckMusic(false);
+    }, true);
+  });
+
   /* ------------- Un clic sobre el informe lo completa -------------
      Si alguien no quiere esperar a que termine de teclearse. */
   const sintesis = document.getElementById('sintesis');
@@ -757,9 +803,13 @@
     const block = e.target.closest('.redacted, .evidence, .protegido');
     if (block && !block.classList.contains('is-open')) {
       block.classList.add('is-open');
-      // Si lo descifrado es un vídeo, empieza a reproducirse
+      // Si lo descifrado es un vídeo, empieza a reproducirse con sonido
       const v = block.querySelector('video');
-      if (v) { const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      if (v) {
+        v.muted = false;
+        const p = v.play();
+        if (p && p.catch) p.catch(() => {});
+      }
     }
     const sfxEl = e.target.closest('[data-click-sfx]');
     if (sfxEl) AudioManager.playSfx(sfxEl.dataset.clickSfx);

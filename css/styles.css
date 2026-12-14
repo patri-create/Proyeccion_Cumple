@@ -602,6 +602,27 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ================= 04 · CAPACIDADES ================= */
 .skills { list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 1.15rem; }
+
+/* Evaluación por pasos: cada habilidad entra con un clic */
+.skills--paso .skill {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease), transform 520ms var(--ease);
+}
+.skills--paso .skill.is-visible { opacity: 1; transform: none; }
+/* Mientras no sea visible, la barra se queda a cero */
+.skills--paso .skill:not(.is-visible) .skill__fill { width: 0 !important; }
+.skills--paso .skill.is-visible .skill__fill { width: calc(var(--val) * 1%); }
+
+.skills__pista {
+  margin: 1.6rem 0 0;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent-2);
+  animation: blink 2s steps(2) infinite;
+}
+.skills__pista.is-done { display: none; }
 .skill {
   display: grid;
   grid-template-columns: minmax(130px, 30%) 1fr auto;

@@ -87,7 +87,8 @@ def seccion(f, numero, total):
     ruta = './assets/img/presente/' + f['archivo']
 
     if es_video:
-        medio = (f'              <video src="{ruta}" playsinline muted loop preload="metadata"></video>\n'
+        # Con sonido y en bucle. Los controles permiten pausar y reanudar.
+        medio = (f'              <video src="{ruta}" playsinline loop controls preload="metadata"></video>\n'
                  f'              <span class="shot__rec" aria-hidden="true">SEÑAL</span>')
         etiqueta = 'Material interceptado · cifrado'
         clase_shot = 'shot shot--video protegido'

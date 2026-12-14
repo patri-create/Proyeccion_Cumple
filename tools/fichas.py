@@ -129,23 +129,25 @@ FICHAS = [
          complices='Sara',
          ubicacion='Gimnasio · vestuario',
          sello='CÁM 08 · 19:05:44',
-         informe='Finalizada la etapa de baloncesto, ambas mantienen la actividad física '
-                 'en un gimnasio. Se descarta el entrenamiento de resistencia bajo '
-                 'sufrimiento, habitual en nuestra escuela, en favor de clases de zumba. '
-                 'Rendimiento: alto. Sufrimiento: ninguno. Moscú no entiende el método, '
-                 'pero no puede discutir los resultados.'),
+         informe='Programa de acondicionamiento físico sostenido durante años. Tras el '
+                 'abandono del baloncesto, el objetivo mantiene la preparación en un '
+                 'gimnasio mediante clases de alta intensidad. Nuestro departamento '
+                 'descarta la coartada recreativa: nadie entrena con esa constancia sin '
+                 'un objetivo. Cruzado con el resto del expediente, la conclusión es '
+                 'evidente. El objetivo se está poniendo en forma para el ataque.'),
 
     dict(archivo='Sara/5-culo.mp4', tipo='video',
          complices='Sara y otros sujetos de bajo interés',
          ubicacion='Indeterminada',
          sello='TERMINAL MÓVIL · EXFILTRADO',
          metodo='Recuperación de archivo borrado en terminal antiguo',
-         informe='Grabación recuperada de un dispositivo obsoleto. En el segundo cuatro '
-                 'se aprecia cómo un sujeto no identificado agrede al objetivo en la '
-                 'región glútea. La agresión no provoca reacción defensiva alguna, lo '
-                 'que apunta o bien a un entrenamiento excepcional o bien a confianza '
-                 'previa con el agresor. No se descarta que se trate de un elemento '
-                 'terrorista infiltrado en el círculo. Se abre línea de investigación.'),
+         informe='Grabación recuperada de un dispositivo obsoleto. Se documenta un '
+                 'ataque por sorpresa dirigido a la región glútea del objetivo. La '
+                 'respuesta es nula: ni sobresalto, ni giro defensivo, ni interrupción '
+                 'de la risa. Nuestra escuela tarda dieciocho meses en formar a un '
+                 'agente para encajar una agresión sin inmutarse. El objetivo lo hace de '
+                 'serie y encima se lo pasa bien. Se adjunta al programa de instrucción '
+                 'como material didáctico.'),
 
     dict(archivo='Sara/6-bailar.mp4', tipo='video',
          complices='Sara',
@@ -191,11 +193,14 @@ FICHAS = [
          complices='Toni',
          ubicacion='Aparcamiento del centro de trabajo · 28 de septiembre de 2025',
          sello='CÁM 15 · 16:33:47',
-         informe='Jornada de baja carga de trabajo. El objetivo se introduce en un carro '
-                 'de la compra y un cómplice lo impulsa a lo largo del aparcamiento. Se '
-                 'descarta el uso de vehículo no autorizado como técnica de evasión: '
-                 'nuestros analistas coinciden en que lo hacían porque estaban '
-                 'aburridos.'),
+         informe='Jornada de baja carga de trabajo en el centro comercial. El objetivo '
+                 'se introduce en un carro de la compra y un cómplice lo impulsa a lo '
+                 'largo del aparcamiento. Nuestros analistas identifican un '
+                 'entrenamiento de conducción evasiva con vehículo no homologado: sin '
+                 'motor, sin frenos y sin matrícula, es decir, indetectable por '
+                 'cualquier control fronterizo. Se recomienda revisar la seguridad '
+                 'perimetral de nuestras instalaciones ante la eventualidad de una '
+                 'aproximación en carro.'),
 
     dict(archivo='Toni/2-pintar.jpg', tipo='foto',
          complices='Toni',
@@ -233,10 +238,11 @@ FICHAS = [
          complices='Toni · Sahily',
          ubicacion='Casa con piscina · julio de 2024',
          sello='CÁM 18 · 14:52:36',
-         informe='Los sujetos consumen macarrones en un inmueble alquilado para unos '
-                 'días de verano. La cómplice que aporta el testimonio precisa que no '
-                 'volverán nunca a esa casa. El informe no indaga en los motivos. El '
-                 'informe respeta ciertos silencios.'),
+         informe='Los sujetos consumen macarrones en un inmueble alquilado durante un '
+                 'periodo vacacional. La vigilancia confirma que ninguno de los tres ha '
+                 'vuelto a ese domicilio desde entonces. Un emplazamiento utilizado una '
+                 'sola vez y abandonado sin regreso responde al manual clásico del piso '
+                 'franco. Lo que ocurrió allí no ha podido establecerse.'),
 
     dict(archivo='Sahily/2-musculo.mp4', tipo='video',
          complices='Sahily · Mariluz',
@@ -252,41 +258,49 @@ FICHAS = [
          complices='Sahily · Toni · Jessica',
          ubicacion='Papa Johns · mayo de 2026',
          sello='CÁM 19 · 21:30:08',
-         informe='Cena convocada bajo la denominación expresa de "no despedida". El '
-                 'análisis semántico sugiere una negación deliberada del hecho que se '
-                 'estaba celebrando. Técnica de negación emocional que nuestros agentes '
-                 'reconocen y que, por experiencia, no funciona.'),
+         informe='Reunión convocada bajo la denominación expresa de "cena de no '
+                 'despedida". El departamento de criptoanálisis ha dedicado once días a '
+                 'este enunciado. Una negación tan deliberada no puede ser casual: o '
+                 'bien designa lo contrario de lo que enuncia, o bien funciona como '
+                 'contraseña de acceso al encuentro. Se mantiene abierta la línea. '
+                 'Mientras tanto, se da por hecho que la pizza era una tapadera.'),
 
     # ----------------------------- JESSICA
     dict(archivo='Jessica/1-scary-night.jpg', tipo='foto',
          complices='Jessica',
          ubicacion='Halloween Scary Night · hace tres años',
          sello='CÁM 20 · 03:02:44',
-         informe='Siete horas continuadas de atracciones y pasajes del terror, de 20:00 '
-                 'a 03:00. Los sujetos acudieron caracterizados como villanos. Consta '
-                 'preocupación sostenida ante la posibilidad de ser elegidos para '
-                 'dirigir la fila en el pasaje de Batman, precisamente por ir '
-                 'disfrazados de villanos. Nuestros agentes de campo han sufrido crisis '
-                 'de identidad menos elaboradas.'),
+         informe='Los sujetos acuden caracterizados como Harley Quinn a un evento '
+                 'nocturno de siete horas. La elección no es inocente: adoptan la '
+                 'identidad de una figura célebre por su imprevisibilidad y por su '
+                 'absoluta falta de respeto a la cadena de mando. Dos agentes del '
+                 'objetivo capaces de sostener esa personalidad durante una noche '
+                 'entera, en público y sin fisuras, son dos agentes capaces de entrar en '
+                 'Moscú vestidas de cualquier cosa.'),
 
     dict(archivo='Jessica/3-cenando.jpg', tipo='foto',
          complices='Jessica · Sahily · Toni',
          ubicacion='Cumpleaños de Toni, después del turno',
          sello='CÁM 22 · 22:19:05',
-         informe='Imagen provocada deliberadamente por dos cómplices con el único fin de '
-                 'disponer de más material gráfico que enviar. Esta agencia reconoce la '
-                 'maniobra: es exactamente lo que hacemos nosotros, pero con peor '
-                 'intención.'),
+         informe='Cena de grupo tras la jornada laboral, con motivo del cumpleaños de '
+                 'uno de los cómplices. Se observa que el objetivo celebra '
+                 'sistemáticamente los cumpleaños de toda su red, uno por uno, a lo '
+                 'largo del año. Nuestro departamento ha tardado en entenderlo: no son '
+                 'celebraciones, son revisiones periódicas del estado de la unidad. Doce '
+                 'reuniones al año, una por miembro, con coartada social perfecta. Ni '
+                 'nuestras células operan con esa disciplina.'),
 
     dict(archivo='Jessica/4-despedida.jpg', tipo='foto',
          complices='Jessica · Christian',
          ubicacion='Foster y salón recreativo · despedida de Christian',
          sello='CÁM 23 · 23:51:17',
-         informe='Cena de despedida tras la aprobación de una oposición por parte del '
-                 'sujeto Christian, con traslado a Baeza por un año. El grupo prolongó '
-                 'la noche en un salón recreativo acumulando puntos hasta obtener un '
-                 'llavero del Capitán América, entregado como recordatorio. Nuestra '
-                 'agencia despide a sus agentes con un sobre y un formulario.'),
+         informe='Cena de despedida a un cómplice trasladado a Baeza por un año tras '
+                 'aprobar una oposición. El grupo prolongó la noche en un salón '
+                 'recreativo acumulando puntos hasta obtener un llavero del Capitán '
+                 'América, entregado como recordatorio. El Comité de Recursos Humanos de '
+                 'esta agencia ha elevado la propuesta de incorporar un obsequio '
+                 'equivalente a la cesta de Navidad de nuestros empleados. La propuesta '
+                 'está en estudio.'),
 
     # ----------------------------- GURUPASO
     dict(archivo='Gurupaso/1-avion.jpg', tipo='foto',
@@ -295,9 +309,11 @@ FICHAS = [
          sello='CÁM 24 · 07:33:26',
          informe='Primer desplazamiento aéreo documentado del objetivo. Se registran '
                  'signos de nerviosismo previos al despegue, mitigados por la presencia '
-                 'del cómplice Rubén. Destino: Mánchester, para reunirse con una tercera '
-                 'persona desplazada allí. Esa tercera persona es la autora material de '
-                 'este expediente.'),
+                 'del cómplice Rubén. Destino: Mánchester, Reino Unido, donde se '
+                 'encontraba desplegada una tercera persona del círculo. Un miembro de '
+                 'la red situado en suelo extranjero y dos más viajando a su encuentro '
+                 'no es una visita: es una reunión operativa. Se da por hecho el '
+                 'intercambio de información.'),
 
     dict(archivo='Gurupaso/2-merienda.jpg', tipo='foto',
          complices='Patri',
@@ -326,10 +342,13 @@ FICHAS = [
          sello='CÁM EXTERIOR · INTERVENIDA',
          metodo='Cámara de vigilancia urbana · grabación continua',
          informe='Tres sujetos sentados en un banco público ingieren confitería de '
-                 'pequeño formato mientras manipulan un terminal móvil. La reunión se '
-                 'celebra a plena luz y sin medidas de contravigilancia de ningún tipo. '
-                 'Nuestro departamento ha descartado que sea una tapadera: es '
-                 'sencillamente una tarde.'),
+                 'pequeño formato. El análisis de la grabación descarta el consumo '
+                 'recreativo: la ingesta es metódica, pieza a pieza, con pausas '
+                 'regulares entre unidades. Nuestros especialistas lo identifican como '
+                 'un protocolo de mitridatismo, la ingestión progresiva de sustancias '
+                 'para habituar el organismo. Se concluye que estaban probando venenos '
+                 'para preparar el cuerpo ante un eventual secuestro. Los tres '
+                 'sobrevivieron.'),
 
     # ----------------------------- FAMILIA
     dict(archivo='Familia/1-abuela.jpg', tipo='foto',
@@ -337,10 +356,11 @@ FICHAS = [
          ubicacion='Domicilio familiar · celebración de cumpleaños',
          sello='CÁM 27 · 18:15:22',
          informe='El objetivo sostiene una tarta ante una ciudadana de edad muy '
-                 'avanzada, identificada como la matriarca del núcleo. Las velas '
-                 'numéricas confirman una cifra que nuestros analistas verificaron dos '
-                 'veces por incredulidad. Se descarta valor operativo. Se mantiene en el '
-                 'expediente porque el analista firmante tiene abuela.'),
+                 'avanzada, identificada como la matriarca del núcleo. El cotejo con '
+                 'nuestros archivos históricos ha devuelto una coincidencia que nadie '
+                 'esperaba: esta misma mujer fue vista en territorio ruso hace décadas. '
+                 'No consta el motivo de aquel viaje ni quién lo autorizó. La línea de '
+                 'sucesión del objetivo pasa por alguien que ya estuvo dentro.'),
 
     dict(archivo='Familia/2-eko.jpg', tipo='foto',
          complices='Ejemplar canino "Eko"',
@@ -357,10 +377,11 @@ FICHAS = [
          sello='CÁM 29 · 11:36:48',
          informe='ATENCIÓN. El núcleo familiar del objetivo se fotografía al completo '
                  'ante la sede del poder legislativo español, junto a los leones de '
-                 'bronce de la entrada. Doce sujetos. Ninguna medida de discreción. '
-                 'Moscú solicitó ampliación urgente del análisis. Conclusión del '
-                 'analista: es una foto de familia haciendo turismo. Expediente devuelto '
-                 'con esa única línea.'),
+                 'bronce de la entrada. Doce sujetos. Ninguna medida de discreción, lo '
+                 'que en nuestra experiencia solo significa dos cosas: o son '
+                 'inofensivos, o están tan seguros de su cobertura que ya no se '
+                 'molestan. Se descarta la primera. Se abre expediente de investigación '
+                 'sobre los doce.'),
 
     dict(archivo='Familia/3-hermano-padre.jpg', tipo='foto',
          complices='Padre y hermano del objetivo',
@@ -415,14 +436,16 @@ FICHAS = [
                  'el camino. Dato anotado con cierta envidia profesional.'),
 
     dict(archivo='Familia/10-manifestacion.jpg', tipo='foto',
-         complices='Tres cómplices sin identificar',
+         complices='Patri · madre del sujeto',
          ubicacion='Concentración en vía pública',
          sello='CÁM 36 · 13:55:30',
-         informe='El objetivo aparece en el seno de una concentración multitudinaria, '
-                 'rodeado de banderas. Nuestro servicio solicitó determinar la '
-                 'naturaleza de la convocatoria y la posición del objetivo en ella. El '
-                 'analista de campo responde que había demasiada gente sonriendo como '
-                 'para que fuera algo preocupante.'),
+         informe='El objetivo participa en una concentración celebrada en territorio '
+                 'español a raíz de los sucesos de Ceuta. Aparece rodeado de banderas '
+                 'nacionales y acompañado de dos cómplices, una de ellas familiar '
+                 'directo. Se considera probable que en el curso de la convocatoria se '
+                 'establecieran contactos con elementos nacionalistas. El analista de '
+                 'campo concluye, sin margen de duda, que este sujeto moriría por su '
+                 'país. Es exactamente el perfil que no nos conviene tener enfrente.'),
 
     dict(archivo='Familia/11-llegada-mali.jpg', tipo='foto',
          complices='Padre del objetivo (regreso de misión)',
