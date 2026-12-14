@@ -286,9 +286,9 @@ FICHAS = [
                  'uno de los cómplices. Se observa que el objetivo celebra '
                  'sistemáticamente los cumpleaños de toda su red, uno por uno, a lo '
                  'largo del año. Nuestro departamento ha tardado en entenderlo: no son '
-                 'celebraciones, son revisiones periódicas del estado de la unidad. Doce '
-                 'reuniones al año, una por miembro, con coartada social perfecta. Ni '
-                 'nuestras células operan con esa disciplina.'),
+                 'celebraciones, son revisiones periódicas del estado de la unidad, con '
+                 'coartada social perfecta. Ni nuestras células operan con esa '
+                 'disciplina.'),
 
     dict(archivo='Jessica/4-despedida.jpg', tipo='foto',
          complices='Jessica · Christian',
@@ -377,11 +377,11 @@ FICHAS = [
          sello='CÁM 29 · 11:36:48',
          informe='ATENCIÓN. El núcleo familiar del objetivo se fotografía al completo '
                  'ante la sede del poder legislativo español, junto a los leones de '
-                 'bronce de la entrada. Doce sujetos. Ninguna medida de discreción, lo '
+                 'bronce de la entrada. Trece sujetos. Ninguna medida de discreción, lo '
                  'que en nuestra experiencia solo significa dos cosas: o son '
                  'inofensivos, o están tan seguros de su cobertura que ya no se '
                  'molestan. Se descarta la primera. Se abre expediente de investigación '
-                 'sobre los doce.'),
+                 'sobre los trece.'),
 
     dict(archivo='Familia/3-hermano-padre.jpg', tipo='foto',
          complices='Padre y hermano del objetivo',

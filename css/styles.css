@@ -1096,6 +1096,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   transition: opacity 520ms var(--ease), background 300ms;
 }
 .protegido .cover svg { width: 22px; fill: none; stroke: var(--alert); stroke-width: 2; }
+
+/* Los vídeos se anuncian como tales aunque estén cifrados */
+.cover__play {
+  width: 46px !important;
+  stroke: var(--accent) !important;
+  stroke-width: 1.6 !important;
+}
+.cover__play path { fill: var(--accent); stroke: none; }
+.cover__tipo {
+  padding: 0.25em 0.85em;
+  border: 1px solid var(--accent);
+  font-size: 0.56rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
 .cover__label {
   font-size: 0.72rem;
   letter-spacing: 0.3em;

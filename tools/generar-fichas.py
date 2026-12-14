@@ -44,6 +44,11 @@ CANDADO = ('<svg viewBox="0 0 24 24" aria-hidden="true">'
            '<rect x="5" y="11" width="14" height="10" rx="2" />'
            '<path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>')
 
+# Para los vídeos, el velo lleva un play con candado en lugar del candado solo
+PLAY = ('<svg viewBox="0 0 24 24" aria-hidden="true" class="cover__play">'
+        '<circle cx="12" cy="12" r="10" />'
+        '<path d="M10 8.5l6 3.5-6 3.5z" /></svg>')
+
 
 def mezclar(fichas):
     """Baraja repartiendo: nunca dos fichas seguidas de la misma persona
@@ -68,8 +73,10 @@ def mezclar(fichas):
     return salida
 
 
-def cover(etiqueta):
-    return (f'<span class="cover">{CANDADO}'
+def cover(etiqueta, es_video=False):
+    icono = PLAY if es_video else CANDADO
+    marca = ('<span class="cover__tipo">Vídeo</span>' if es_video else '')
+    return (f'<span class="cover">{icono}{marca}'
             f'<span class="cover__label">Descifrar</span>'
             f'<span class="cover__hint">{html.escape(etiqueta)}</span></span>')
 
@@ -90,7 +97,7 @@ def seccion(f, numero, total):
         # Con sonido y en bucle. Los controles permiten pausar y reanudar.
         medio = (f'              <video src="{ruta}" playsinline loop controls preload="metadata"></video>\n'
                  f'              <span class="shot__rec" aria-hidden="true">SEÑAL</span>')
-        etiqueta = 'Material interceptado · cifrado'
+        etiqueta = 'Vídeo interceptado · cifrado'
         clase_shot = 'shot shot--video protegido'
     else:
         medio = (f'              <img src="{ruta}" alt="" loading="lazy" />\n'
@@ -122,7 +129,7 @@ def seccion(f, numero, total):
               <span class="shot__code" aria-hidden="true">{html.escape(f['sello'])}</span>
               <span class="corner corner--tl"></span><span class="corner corner--tr"></span>
               <span class="corner corner--bl"></span><span class="corner corner--br"></span>
-              {cover(etiqueta)}
+              {cover(etiqueta, es_video)}
             </div>
           </figure>
 
