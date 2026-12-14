@@ -7,7 +7,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=23" />
+  <link rel="stylesheet" href="./css/styles.css?v=24" />
 </head>
 <body>
 
@@ -1735,6 +1735,92 @@
 
     <!-- FICHAS:FIN -->
 
+    <!-- ============ ESCRITORIO, SEGUNDA VISITA ============
+         Presente ya está abierto y no responde. Ahora se puede entrar
+         en Experimento futuro, que lleva a la pantalla del código. -->
+    <section class="slide slide--desktop" data-lock>
+      <div class="slide__content">
+        <div class="desktop">
+          <div class="desktop__bar">
+            <span class="desktop__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="desktop__path">UNIDAD SEGURA C:\ARCHIVO_CENTRAL\ALLSTAR7</span>
+            <span class="desktop__meta">3 ELEMENTOS · 1 REVISADO</span>
+          </div>
+
+          <div class="desktop__screen">
+            <p class="desktop__hint">Directorio revisado. Seleccione el siguiente.</p>
+
+            <div class="folders">
+              <!-- Ya visto: no responde -->
+              <button class="folder is-opened" type="button" disabled>
+                <span class="folder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+                  </svg>
+                </span>
+                <span class="folder__name">Presente</span>
+                <span class="folder__meta">Nivel 1 · Revisado</span>
+              </button>
+
+              <!-- Ahora accesible: lleva a la pantalla del código -->
+              <button class="folder" type="button" data-unlock data-click-sfx="reveal">
+                <span class="folder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+                  </svg>
+                </span>
+                <span class="folder__name">Experimento futuro</span>
+                <span class="folder__meta">Nivel 2 · Descifrado completo</span>
+              </button>
+
+              <button class="folder folder--locked" type="button" disabled>
+                <span class="folder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+                  </svg>
+                  <span class="folder__lock">
+                    <svg viewBox="0 0 24 24">
+                      <rect x="5" y="11" width="14" height="10" rx="2" />
+                      <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+                    </svg>
+                  </span>
+                </span>
+                <span class="folder__name">Futuro</span>
+                <span class="folder__meta">Nivel 3 · Requiere nivel 2</span>
+                <span class="folder__bar" aria-hidden="true"><i></i></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CÓDIGO DE ACCESO ============
+         El primer intento falla siempre; después aparece la pista y el
+         segundo se da por bueno, sea cual sea. Los textos están en
+         js/app.js (CODIGO_*). -->
+    <section class="slide slide--codigo" data-lock>
+      <div class="slide__content">
+        <p class="eyebrow eyebrow--alert">Directorio Experimento futuro · acceso restringido</p>
+        <div class="keypad" id="keypad">
+          <div class="keypad__cab">
+            <span class="keypad__ruta">\ARCHIVO_CENTRAL\EXP_FUTURO</span>
+            <span class="keypad__estado" id="codigoEstado">BLOQUEADO</span>
+          </div>
+
+          <div class="keypad__log" id="codigoLog"></div>
+
+          <form class="keypad__form" id="codigoForm" autocomplete="off">
+            <label class="keypad__label" for="codigoInput">Código de acceso</label>
+            <input class="keypad__input" id="codigoInput" type="text"
+                   inputmode="numeric" maxlength="12" autocomplete="off"
+                   autocorrect="off" spellcheck="false" placeholder="· · · ·" />
+            <button class="keypad__enviar" type="submit">Validar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Superposición del escáner de retina (la activa el JS desde la
@@ -1786,6 +1872,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=23"></script>
+  <script src="./js/app.js?v=24"></script>
 </body>
 </html>

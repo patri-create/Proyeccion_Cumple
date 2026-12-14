@@ -1290,6 +1290,108 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .shot img { max-height: 40vh; }
 }
 
+/* ================= CÓDIGO DE ACCESO ================= */
+.slide--codigo.is-blocked .slide__content { animation: shake 420ms ease; }
+
+.keypad {
+  max-width: 34rem;
+  margin: 1.6rem auto 0;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.5);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5);
+}
+.keypad.is-error { border-color: var(--alert); }
+.keypad.is-ok    { border-color: var(--accent); }
+
+.keypad__cab {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.7rem 1.1rem;
+  border-bottom: 1px solid var(--line-soft);
+  background: rgba(16, 238, 200, 0.05);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.keypad__ruta   { color: var(--ink-faint); }
+.keypad__estado { color: var(--alert); }
+.keypad__estado.is-ok { color: var(--accent); }
+
+.keypad__log { padding: 1rem 1.1rem 0; min-height: 5.5em; }
+.keypad__linea {
+  margin: 0 0 0.45rem;
+  font-size: 0.74rem;
+  line-height: 1.6;
+  letter-spacing: 0.03em;
+  color: var(--ink-dim);
+}
+.keypad__linea.is-error {
+  color: var(--alert);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  animation: blink 0.6s steps(2) 3;
+}
+.keypad__linea.is-pista {
+  color: var(--accent-2);
+  border-left: 2px solid var(--accent-2);
+  padding-left: 0.8rem;
+  margin-top: 0.9rem;
+}
+.keypad__linea.is-ok {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-shadow: 0 0 24px rgba(16, 238, 200, 0.45);
+}
+.keypad__linea.is-echo { color: var(--ink); }
+
+.keypad__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1rem 1.1rem 1.2rem;
+}
+.keypad__label {
+  grid-column: 1 / -1;
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.keypad__input {
+  min-width: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  letter-spacing: 0.4em;
+  text-align: center;
+  outline: none;
+}
+.keypad__input:focus { border-color: var(--accent); }
+.keypad__input::placeholder { color: var(--ink-faint); letter-spacing: 0.3em; }
+.keypad__input:disabled { opacity: 0.5; }
+
+.keypad__enviar {
+  padding: 0.62rem 1.3rem;
+  border: 1px solid var(--accent);
+  background: rgba(16, 238, 200, 0.08);
+  color: var(--accent);
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  transition: background 240ms;
+}
+.keypad__enviar:hover { background: rgba(16, 238, 200, 0.2); }
+.keypad__enviar:disabled { opacity: 0.4; pointer-events: none; }
+
 /* ===================== CONTROLES ===================== */
 .mute-btn {
   position: fixed;

@@ -342,6 +342,9 @@
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
+    if (slide.classList.contains('slide--codigo') && codigoInput) {
+      setTimeout(() => codigoInput.focus(), 400);
+    }
   }
 
   /** Detiene temporizadores al salir de una diapositiva. */
@@ -362,6 +365,7 @@
       el.classList.remove('is-revealed');
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
+    if (slide.classList.contains('slide--codigo')) resetCodigo();
     // El perfil táctico vuelve a empezar de cero
     slide.querySelectorAll('.skills--paso .skill').forEach((s) => s.classList.remove('is-visible'));
     const pista = slide.querySelector('.skills__pista');
@@ -665,6 +669,87 @@
         if (slide) slide.classList.add('is-unlocked');
         next();
       }, last + CONSOLE_ADVANCE_IN));
+    });
+  }
+
+  /* ============ Código del directorio Experimento futuro ============
+     El primer intento falla siempre; después aparece la pista y el
+     segundo se da por bueno, escriba lo que escriba. */
+  const CODIGO_ERROR = 'Código incorrecto · acceso denegado';
+  const CODIGO_PISTA = 'El código está escondido en la piscina de bolas. Tiene 4 dígitos.';
+  const CODIGO_OK    = 'Código verificado · directorio desbloqueado';
+
+  const keypad       = document.getElementById('keypad');
+  const codigoForm   = document.getElementById('codigoForm');
+  const codigoInput  = document.getElementById('codigoInput');
+  const codigoLog    = document.getElementById('codigoLog');
+  const codigoEstado = document.getElementById('codigoEstado');
+  let codigoIntentos = 0;
+  let codigoTimers = [];
+
+  function codigoPrint(texto, clase) {
+    const p = document.createElement('p');
+    p.className = 'keypad__linea' + (clase ? ' ' + clase : '');
+    p.textContent = texto;
+    codigoLog.appendChild(p);
+    codigoLog.scrollTop = codigoLog.scrollHeight;
+  }
+
+  function resetCodigo() {
+    codigoTimers.forEach(clearTimeout);
+    codigoTimers = [];
+    codigoIntentos = 0;
+    if (!keypad) return;
+    codigoLog.innerHTML = '';
+    codigoInput.value = '';
+    codigoInput.disabled = false;
+    codigoForm.hidden = false;
+    codigoEstado.textContent = 'BLOQUEADO';
+    codigoEstado.classList.remove('is-ok');
+    keypad.classList.remove('is-error', 'is-ok');
+  }
+
+  if (codigoForm) {
+    codigoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const codigo = codigoInput.value.trim();
+      if (!codigo) { codigoInput.focus(); return; }
+
+      codigoIntentos++;
+      codigoPrint('> ' + codigo, 'is-echo');     // el código se ve al enviarlo
+      codigoInput.value = '';
+
+      if (codigoIntentos === 1) {
+        // Siempre falla
+        keypad.classList.add('is-error');
+        AudioManager.playSfx('denied', 0.6);
+        codigoTimers.push(setTimeout(() => {
+          codigoPrint(CODIGO_ERROR, 'is-error');
+        }, 500));
+        codigoTimers.push(setTimeout(() => {
+          keypad.classList.remove('is-error');
+          codigoPrint(CODIGO_PISTA, 'is-pista');
+          AudioManager.playSfx('alert', 0.45);
+          codigoInput.focus();
+        }, 1900));
+        return;
+      }
+
+      // A partir del segundo intento, vale cualquier cosa
+      codigoInput.disabled = true;
+      codigoTimers.push(setTimeout(() => {
+        keypad.classList.add('is-ok');
+        codigoEstado.textContent = 'DESBLOQUEADO';
+        codigoEstado.classList.add('is-ok');
+        codigoPrint(CODIGO_OK, 'is-ok');
+        codigoForm.hidden = true;
+        AudioManager.playSfx('access', 0.75);
+      }, 700));
+      codigoTimers.push(setTimeout(() => {
+        const slide = codigoForm.closest('.slide');
+        if (slide) slide.classList.add('is-unlocked');
+        next();
+      }, 2600));
     });
   }
 
