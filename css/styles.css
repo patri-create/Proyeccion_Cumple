@@ -1290,6 +1290,24 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .shot img { max-height: 40vh; }
 }
 
+/* ============ PROYECCIONES DEL EXPERIMENTO FUTURO ============
+   Mismo formato que las fichas, pero en ámbar: no son pruebas, son
+   simulaciones de un algoritmo que la propia agencia admite verde. */
+.slide--futuro {
+  background: radial-gradient(85% 70% at 50% 40%, rgba(255, 179, 64, 0.07), transparent 70%);
+}
+.eyebrow--futuro { color: var(--accent-2); }
+.eyebrow--futuro::before { content: "◇ "; opacity: 0.7; }
+
+.slide--futuro .shot { border-color: rgba(255, 179, 64, 0.3); }
+.slide--futuro .corner { border-color: var(--accent-2); }
+.shot__rec--sim { color: var(--accent-2) !important; }
+.shot__rec--sim::before { animation: none !important; }
+
+/* El texto largo del origen del desvío respira mejor */
+.slide--futuro .file-card__row dd { line-height: 1.7; }
+.slide--futuro .file-card__row dd.hi { color: var(--accent-2); font-size: 1.3rem; }
+
 /* ================= CÓDIGO DE ACCESO ================= */
 .slide--codigo.is-blocked .slide__content { animation: shake 420ms ease; }
 
