@@ -823,11 +823,9 @@
           cuentaNum.classList.add('is-trabado');
           intrusionEstado.textContent = 'RESISTIENDO';
           clearInterval(tic);
-          // La cuenta se queda ahí y ya se puede continuar
+          // La cuenta se queda ahí y a partir de aquí ya se puede avanzar
           const slide = cuentaNum.closest('.slide');
           if (slide) slide.classList.add('is-unlocked');
-          const pista = document.getElementById('intrusionPista');
-          if (pista) { pista.classList.remove('is-pending'); pista.classList.add('is-revealed'); }
           return;
         }
         cuentaNum.textContent = String(n).padStart(2, '0');
