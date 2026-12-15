@@ -1053,16 +1053,31 @@
     });
   }
 
+  /** Deja solo las letras acertadas, en el orden en que forman el nombre. */
+  function ordenarIdentidad() {
+    letrasProbadas.innerHTML = '';
+    letrasProbadas.classList.add('is-identidad');
+    for (let i = 0; i < LETRAS_OCULTAS.length; i++) {
+      const s = document.createElement('span');
+      s.className = 'letras__chip is-bien is-final';
+      s.style.animationDelay = (i * 140) + 'ms';
+      s.textContent = LETRAS_OCULTAS[i];
+      letrasProbadas.appendChild(s);
+    }
+    AudioManager.playSfx('reveal');
+  }
+
   function resetLetras() {
     letrasAcertadas = [];
     letrasFalladas = [];
     if (!mensajeHuecos) return;
     pintarMensaje();
+    letrasProbadas.classList.remove('is-identidad');
     pintarProbadas();
     letraForm.hidden = false;
     letraInput.value = '';
     letraInput.disabled = false;
-    mensajeAviso.textContent = 'El algoritmo ha perdido cinco caracteres. Introdúcelos uno a uno.';
+    mensajeAviso.textContent = 'Acierta un primer carácter para acceder al mensaje faltante.';
     mensajeAviso.className = 'mensaje__aviso';
   }
 
@@ -1100,6 +1115,8 @@
           letraForm.hidden = true;
           mensajeHuecos.classList.add('is-completo');
           AudioManager.playSfx('access', 0.75);
+          // Las letras recuperadas se recolocan: forman un nombre
+          setTimeout(ordenarIdentidad, 700);
           const slide = letraForm.closest('.slide');
           if (slide) slide.classList.add('is-unlocked');
         }

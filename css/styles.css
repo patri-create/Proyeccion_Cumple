@@ -1479,6 +1479,22 @@ button { font: inherit; color: inherit; cursor: pointer; }
   font-weight: 700;
 }
 .letras__chip.is-bien { color: var(--accent); }
+
+/* Al resolverse, las cinco letras se recolocan y forman el nombre */
+.letras__probadas.is-identidad { gap: 0.6rem; margin-top: 1.8rem; }
+.letras__chip.is-final {
+  width: 2.9rem;
+  height: 2.9rem;
+  font-size: 1.4rem;
+  letter-spacing: 0;
+  border-width: 2px;
+  box-shadow: 0 0 26px rgba(16, 238, 200, 0.35);
+  animation: identidad 620ms var(--ease) both;
+}
+@keyframes identidad {
+  from { opacity: 0; transform: translateY(16px) rotate(-8deg); }
+  to   { opacity: 1; transform: none; }
+}
 .letras__chip.is-mal  { color: var(--alert); opacity: 0.55; text-decoration: line-through; }
 
 /* ================= CÓDIGO DE ACCESO ================= */
