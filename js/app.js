@@ -345,7 +345,9 @@
     if (slide.classList.contains('slide--terminal')) runConsole();
     if (slide.classList.contains('slide--aliado')) runAliado();
     else if (slide.classList.contains('slide--intrusion')) runIntrusion();
-    if (slide.classList.contains('slide--codigo') && codigoInput) {
+    if (slide.classList.contains('slide--chip') && chipInput) {
+      setTimeout(() => chipInput.focus(), 400);
+    } else if (slide.classList.contains('slide--codigo') && codigoInput) {
       setTimeout(() => codigoInput.focus(), 400);
     }
   }
@@ -368,7 +370,8 @@
       el.classList.remove('is-revealed');
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
-    if (slide.classList.contains('slide--codigo')) resetCodigo();
+    if (slide.classList.contains('slide--chip')) resetChip();
+    else if (slide.classList.contains('slide--codigo')) resetCodigo();
     if (slide.classList.contains('slide--aliado')) resetAliado();
     else if (slide.classList.contains('slide--intrusion')) resetIntrusion();
     // El perfil táctico vuelve a empezar de cero
@@ -509,6 +512,7 @@
   function next() {
     const current = slides[index];
     if (revelarCapacidad(current)) return;
+    if (siguienteRespuestaAliada(current)) return;
     if (isLocked(current)) { denyAdvance(current); return; }
     if (index < slides.length - 1) goTo(index + 1);
   }
@@ -681,7 +685,8 @@
      El primer intento falla siempre; después aparece la pista y el
      segundo se da por bueno, escriba lo que escriba. */
   const CODIGO_ERROR = 'Código incorrecto · acceso denegado';
-  const CODIGO_PISTA = 'El código está escondido en la piscina de bolas. Tiene 4 dígitos.';
+  const CODIGO_PISTA = '[CANAL NO IDENTIFICADO · alias SIRIUS WHITE] «He logrado hackear '
+                     + 'el sistema. El código está escondido en el futbolín.»';
   const CODIGO_OK    = 'Código verificado · directorio desbloqueado';
 
   const keypad       = document.getElementById('keypad');
@@ -841,13 +846,21 @@
   const ALIADO_PASOS = [
     { at: 0,    text: '> Expulsión interrumpida por un tercero' },
     { at: 1100, text: '> Origen de la interferencia: dentro del propio servidor' },
-    { at: 2400, text: '> Identificación: agente durmiente, alias CARMESÍ', tag: 'ok', tagText: 'ALIADO' },
+    { at: 2400, text: '> Identificación: agente infiltrado, alias SIRIUS WHITE', tag: 'ok', tagText: 'ALIADO' },
     { at: 3800, text: '«Os he sostenido la conexión. No preguntéis cómo.»', alerta: true },
-    { at: 5200, text: '«Tenéis poco tiempo. Introducid la clave de continuidad.»', alerta: true }
+    { at: 5200, text: '«Escribidme. Rápido.»', alerta: true }
   ];
-  const ALIADO_OK = [
-    { at: 600,  text: '> Clave aceptada · canal restablecido', tag: 'ok', tagText: 'ESTABLE' },
-    { at: 1700, text: 'Seguimos dentro.', alerta: true }
+
+  /* Respuestas de Sirius White. La primera llega al enviar el mensaje;
+     las demás, con cada pulsación. Tras la última se puede avanzar. */
+  const ALIADO_RESPUESTAS = [
+    '«Están cifrando vuestros mensajes, no puedo leeros. Comunicaos con el '
+    + 'móvil interceptado de la Inspectora.»',
+    '«Hay muchas interferencias, no la oigo bien. ¡Que grite!»',
+    '«Los rusos, para utilizar su tecnología de simulación de futuros, '
+    + 'implantaron un chip a toda la población. Los agentes llevan el código '
+    + 'en el subconsciente. Tenéis que provocar que salga de su mente: hay '
+    + 'ciertas palabras que lo activan, o eso parece. Buena suerte.»'
   ];
 
   const aliadoLog    = document.getElementById('aliadoLog');
@@ -855,11 +868,13 @@
   const claveForm    = document.getElementById('claveForm');
   const claveInput   = document.getElementById('claveInput');
   let aliadoTimers = [];
-  let claveHecha = false;
+  let aliadoDichas = 0;          // respuestas ya mostradas
+  let aliadoEnviado = false;
 
   function aliadoPrint(texto, paso) {
     const p = document.createElement('p');
-    p.className = 'console__line' + (paso && paso.alerta ? ' is-alerta' : '');
+    p.className = 'console__line' + (paso && paso.alerta ? ' is-alerta' : '')
+                + (paso && paso.echo ? ' is-echo' : '');
     p.textContent = texto;
     if (paso && paso.tagText) {
       const tag = document.createElement('span');
@@ -874,7 +889,8 @@
   function resetAliado() {
     aliadoTimers.forEach(clearTimeout);
     aliadoTimers = [];
-    claveHecha = false;
+    aliadoDichas = 0;
+    aliadoEnviado = false;
     if (!aliadoLog) return;
     aliadoLog.innerHTML = '';
     claveForm.hidden = true;
@@ -899,35 +915,93 @@
     }, 6300));
   }
 
+  /** Muestra la siguiente respuesta. Devuelve false cuando ya no quedan. */
+  function siguienteRespuestaAliada(slide) {
+    if (!slide.classList.contains('slide--aliado') || !aliadoEnviado) return false;
+    if (aliadoDichas >= ALIADO_RESPUESTAS.length) return false;
+    aliadoPrint(ALIADO_RESPUESTAS[aliadoDichas], { alerta: true });
+    aliadoDichas++;
+    AudioManager.playSfx('alert', 0.35);
+    if (aliadoDichas >= ALIADO_RESPUESTAS.length) {
+      slide.classList.add('is-unlocked');     // a partir de aquí se avanza
+      aliadoEstado.textContent = 'ENLACE PERDIDO';
+    }
+    return true;
+  }
+
   if (claveForm) {
     claveForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      if (claveHecha) return;
-      const clave = claveInput.value.trim();
-      if (!clave) { claveInput.focus(); return; }
-      claveHecha = true;
+      if (aliadoEnviado) return;
+      const mensaje = claveInput.value.trim();
+      if (!mensaje) { claveInput.focus(); return; }
+      aliadoEnviado = true;
 
-      aliadoPrint('> ' + '*'.repeat(clave.length), null);
+      aliadoPrint('> ' + mensaje, { echo: true });
+      claveInput.value = '';
       claveInput.disabled = true;
       claveForm.hidden = true;
       AudioManager.playSfx('click');
 
-      ALIADO_OK.forEach((paso) => {
-        aliadoTimers.push(setTimeout(() => {
-          aliadoPrint(paso.text, paso);
-          if (paso.alerta) {
-            AudioManager.playSfx('access', 0.7);
-            aliadoEstado.textContent = 'ESTABLE';
-            aliadoEstado.classList.add('is-ok');
-          }
-        }, paso.at));
-      });
-
       aliadoTimers.push(setTimeout(() => {
-        const slide = claveForm.closest('.slide');
+        siguienteRespuestaAliada(claveForm.closest('.slide'));
+      }, 900));
+    });
+  }
+
+  /* ============ El código del subconsciente ============ */
+  const CHIP_OK = 'Código aceptado · implante desbloqueado';
+
+  const chipForm   = document.getElementById('chipForm');
+  const chipInput  = document.getElementById('chipInput');
+  const chipLog    = document.getElementById('chipLog');
+  const chipEstado = document.getElementById('chipEstado');
+  const keypadChip = document.getElementById('keypadChip');
+  let chipTimers = [];
+  let chipHecho = false;
+
+  function resetChip() {
+    chipTimers.forEach(clearTimeout);
+    chipTimers = [];
+    chipHecho = false;
+    if (!chipLog) return;
+    chipLog.innerHTML = '';
+    chipInput.value = '';
+    chipInput.disabled = false;
+    chipForm.hidden = false;
+    chipEstado.textContent = 'A LA ESPERA';
+    chipEstado.classList.remove('is-ok');
+    keypadChip.classList.remove('is-ok');
+  }
+
+  if (chipForm) {
+    chipForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (chipHecho) return;
+      const codigo = chipInput.value.trim();
+      if (!codigo) { chipInput.focus(); return; }
+      chipHecho = true;
+
+      const linea = document.createElement('p');
+      linea.className = 'keypad__linea is-echo';
+      linea.textContent = '> ' + codigo;
+      chipLog.appendChild(linea);
+      chipInput.value = '';
+      chipInput.disabled = true;
+
+      chipTimers.push(setTimeout(() => {
+        const ok = document.createElement('p');
+        ok.className = 'keypad__linea is-ok';
+        ok.textContent = CHIP_OK;
+        chipLog.appendChild(ok);
+        chipForm.hidden = true;
+        keypadChip.classList.add('is-ok');
+        chipEstado.textContent = 'DESBLOQUEADO';
+        chipEstado.classList.add('is-ok');
+        AudioManager.playSfx('access', 0.75);
+        const slide = chipForm.closest('.slide');
         if (slide) slide.classList.add('is-unlocked');
-        next();
-      }, 3200));
+      }, 800));
     });
   }
 

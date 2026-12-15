@@ -1383,6 +1383,15 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide--aliado .console__line.is-alerta { color: var(--accent); }
 .slide--aliado .keypad__form { border-top: 1px solid var(--line-soft); }
 
+/* El mensaje al aliado se escribe como texto normal, no como clave */
+.keypad__input--texto {
+  letter-spacing: 0.02em;
+  text-align: left;
+  font-size: 0.9rem;
+}
+.slide--aliado .console__line.is-echo { color: var(--ink); }
+.keypad--chip { max-width: 30rem; }
+
 /* ================= CÓDIGO DE ACCESO ================= */
 .slide--codigo.is-blocked .slide__content { animation: shake 420ms ease; }
 
