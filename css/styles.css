@@ -1392,6 +1392,95 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide--aliado .console__line.is-echo { color: var(--ink); }
 .keypad--chip { max-width: 30rem; }
 
+/* ================= LAS LETRAS QUE FALTAN ================= */
+.mensaje {
+  margin: 1.8rem auto 0;
+  max-width: 44rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.1em 0;
+  font-size: clamp(1.5rem, 6vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+}
+.mensaje__car { display: inline-block; min-width: 0.72em; text-align: center; }
+.mensaje__espacio { display: inline-block; width: 0.6em; }
+.mensaje__car--oculta { color: var(--accent); }
+.mensaje__car--oculta.is-vacio {
+  color: var(--alert);
+  border-bottom: 2px solid var(--alert);
+  animation: blink 2.2s steps(2) infinite;
+}
+/* Al recuperarse, la letra entra con un golpe */
+.mensaje__car--oculta:not(.is-vacio) { animation: recupera 520ms var(--ease) both; }
+@keyframes recupera {
+  from { opacity: 0; transform: translateY(-14px) scale(1.4); }
+  to   { opacity: 1; transform: none; }
+}
+.mensaje.is-completo .mensaje__car { color: var(--accent); text-shadow: 0 0 30px rgba(16,238,200,0.45); }
+
+.mensaje__aviso {
+  margin: 1.6rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  min-height: 1.4em;
+}
+.mensaje__aviso.is-bien  { color: var(--accent); }
+.mensaje__aviso.is-mal   { color: var(--alert); }
+.mensaje__aviso.is-repe  { color: var(--accent-2); }
+.mensaje__aviso.is-final {
+  color: var(--accent);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  font-size: 0.9rem;
+}
+
+.letras__form {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.4rem;
+}
+.letras__input {
+  width: 3.4rem;
+  padding: 0.55rem 0;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.5);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  outline: none;
+}
+.letras__input:focus { border-color: var(--accent); }
+
+.letras__probadas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+  min-height: 1.9rem;
+}
+.letras__chip {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid currentColor;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.letras__chip.is-bien { color: var(--accent); }
+.letras__chip.is-mal  { color: var(--alert); opacity: 0.55; text-decoration: line-through; }
+
 /* ================= CÓDIGO DE ACCESO ================= */
 .slide--codigo.is-blocked .slide__content { animation: shake 420ms ease; }
 

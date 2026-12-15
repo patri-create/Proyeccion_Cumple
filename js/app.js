@@ -345,7 +345,9 @@
     if (slide.classList.contains('slide--terminal')) runConsole();
     if (slide.classList.contains('slide--aliado')) runAliado();
     else if (slide.classList.contains('slide--intrusion')) runIntrusion();
-    if (slide.classList.contains('slide--chip') && chipInput) {
+    if (slide.classList.contains('slide--letras') && letraInput) {
+      setTimeout(() => letraInput.focus(), 400);
+    } else if (slide.classList.contains('slide--chip') && chipInput) {
       setTimeout(() => chipInput.focus(), 400);
     } else if (slide.classList.contains('slide--codigo') && codigoInput) {
       setTimeout(() => codigoInput.focus(), 400);
@@ -370,7 +372,8 @@
       el.classList.remove('is-revealed');
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
-    if (slide.classList.contains('slide--chip')) resetChip();
+    if (slide.classList.contains('slide--letras')) resetLetras();
+    else if (slide.classList.contains('slide--chip')) resetChip();
     else if (slide.classList.contains('slide--codigo')) resetCodigo();
     if (slide.classList.contains('slide--aliado')) resetAliado();
     else if (slide.classList.contains('slide--intrusion')) resetIntrusion();
@@ -950,7 +953,7 @@
   }
 
   /* ============ El código del subconsciente ============ */
-  const CHIP_OK = 'Código aceptado · implante desbloqueado';
+  const CHIP_OK = 'Código parcialmente desbloqueado · algoritmo incompleto';
 
   const chipForm   = document.getElementById('chipForm');
   const chipInput  = document.getElementById('chipInput');
@@ -996,12 +999,117 @@
         chipLog.appendChild(ok);
         chipForm.hidden = true;
         keypadChip.classList.add('is-ok');
-        chipEstado.textContent = 'DESBLOQUEADO';
+        chipEstado.textContent = 'PARCIAL';
         chipEstado.classList.add('is-ok');
         AudioManager.playSfx('access', 0.75);
         const slide = chipForm.closest('.slide');
         if (slide) slide.classList.add('is-unlocked');
       }, 800));
+    });
+  }
+
+  /* ============ Las letras que faltan ============
+     Se ocultan todas las apariciones de las letras de CAROL. Cada
+     acierto las revela todas de golpe. */
+  const LETRAS_MENSAJE = 'FELIZ CUMPLEAÑOS INSPECTORA';
+  const LETRAS_OCULTAS = 'CAROL';
+  const LETRAS_FINAL   = 'Identidad confirmada';
+
+  const mensajeHuecos  = document.getElementById('mensajeHuecos');
+  const mensajeAviso   = document.getElementById('mensajeAviso');
+  const letraForm      = document.getElementById('letraForm');
+  const letraInput     = document.getElementById('letraInput');
+  const letrasProbadas = document.getElementById('letrasProbadas');
+  let letrasAcertadas = [];
+  let letrasFalladas = [];
+
+  function pintarMensaje() {
+    mensajeHuecos.innerHTML = '';
+    for (const car of LETRAS_MENSAJE) {
+      if (car === ' ') {
+        const hueco = document.createElement('span');
+        hueco.className = 'mensaje__espacio';
+        mensajeHuecos.appendChild(hueco);
+        continue;
+      }
+      const oculta = LETRAS_OCULTAS.indexOf(car) !== -1;
+      const visible = !oculta || letrasAcertadas.indexOf(car) !== -1;
+      const s = document.createElement('span');
+      s.className = 'mensaje__car' + (oculta ? ' mensaje__car--oculta' : '')
+                  + (visible ? '' : ' is-vacio');
+      s.textContent = visible ? car : '_';
+      mensajeHuecos.appendChild(s);
+    }
+  }
+
+  function pintarProbadas() {
+    letrasProbadas.innerHTML = '';
+    letrasFalladas.concat(letrasAcertadas).sort().forEach((l) => {
+      const s = document.createElement('span');
+      const bien = letrasAcertadas.indexOf(l) !== -1;
+      s.className = 'letras__chip ' + (bien ? 'is-bien' : 'is-mal');
+      s.textContent = l;
+      letrasProbadas.appendChild(s);
+    });
+  }
+
+  function resetLetras() {
+    letrasAcertadas = [];
+    letrasFalladas = [];
+    if (!mensajeHuecos) return;
+    pintarMensaje();
+    pintarProbadas();
+    letraForm.hidden = false;
+    letraInput.value = '';
+    letraInput.disabled = false;
+    mensajeAviso.textContent = 'El algoritmo ha perdido cinco caracteres. Introdúcelos uno a uno.';
+    mensajeAviso.className = 'mensaje__aviso';
+  }
+
+  if (letraForm) {
+    letraForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const letra = (letraInput.value || '').trim().toUpperCase();
+      letraInput.value = '';
+      letraInput.focus();
+      if (!letra) return;
+
+      const yaProbada = letrasAcertadas.indexOf(letra) !== -1
+                     || letrasFalladas.indexOf(letra) !== -1;
+      if (yaProbada) {
+        mensajeAviso.textContent = 'Ese carácter ya se ha probado.';
+        mensajeAviso.className = 'mensaje__aviso is-repe';
+        return;
+      }
+
+      if (LETRAS_OCULTAS.indexOf(letra) !== -1) {
+        letrasAcertadas.push(letra);
+        pintarMensaje();
+        pintarProbadas();
+        AudioManager.playSfx('reveal');
+        const faltan = LETRAS_OCULTAS.length - letrasAcertadas.length;
+        if (faltan > 0) {
+          mensajeAviso.textContent = faltan === 1
+            ? 'Carácter recuperado. Falta uno.'
+            : 'Carácter recuperado. Faltan ' + faltan + '.';
+          mensajeAviso.className = 'mensaje__aviso is-bien';
+        } else {
+          // Están las cinco: el mensaje queda completo
+          mensajeAviso.textContent = LETRAS_FINAL;
+          mensajeAviso.className = 'mensaje__aviso is-final';
+          letraForm.hidden = true;
+          mensajeHuecos.classList.add('is-completo');
+          AudioManager.playSfx('access', 0.75);
+          const slide = letraForm.closest('.slide');
+          if (slide) slide.classList.add('is-unlocked');
+        }
+      } else {
+        letrasFalladas.push(letra);
+        pintarProbadas();
+        AudioManager.playSfx('denied', 0.5);
+        mensajeAviso.textContent = 'Ese carácter no pertenece al mensaje.';
+        mensajeAviso.className = 'mensaje__aviso is-mal';
+      }
     });
   }
 
