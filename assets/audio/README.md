@@ -43,6 +43,7 @@ conservando el nombre.
 |---|---|---|
 | `sfx-retina.mp3` | `retina` | Escáner de retina (unos 9 s, marca la duración del escaneo) |
 | `sfx-descifrar-documento.mp3` | `documento` | Informe de síntesis, al entrar en la diapositiva |
+| `sfx-loading-skills.mp3` | `loading` | Cada barra del perfil táctico, al cargarse |
 | `sfx-descifrar.mp3` | `descifrar` | Al descifrar una foto o un informe de las fichas |
 | `sfx-tecla.mp3` | `type` | Cada línea que sale por una terminal, en ráfaga |
 | `sfx-denegado.mp3` | `denied` | Enlace rechazado y al intentar avanzar sin autenticarse |

@@ -18,7 +18,8 @@
      ================================================================= */
   const SFX = {
     retina:    './assets/audio/sfx-retina.mp3',     // escáner de retina (≈9 s)
-    documento: './assets/audio/sfx-descifrar-documento.mp3',  // informe de síntesis (8 s)
+    documento: './assets/audio/sfx-descifrar-documento.mp3',  // informe de síntesis (11,7 s)
+    loading:   './assets/audio/sfx-loading-skills.mp3',       // carga de cada barra de habilidad
     descifrar: './assets/audio/sfx-descifrar.mp3',  // descifrar una foto o un informe
     denied:  './assets/audio/sfx-denegado.mp3',   // "acceso denegado"
     access:  './assets/audio/sfx-acceso.mp3',     // "acceso concedido"
@@ -34,7 +35,7 @@
     // Los mp3 conservan el nombre cuando se sustituyen, así que el
     // navegador seguiría sirviendo el viejo desde su caché. Subiendo
     // este número se fuerza la descarga de los archivos nuevos.
-    audioVersion: 2,
+    audioVersion: 3,
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
     musicDb:      -16,    // la música suena 16 dB por debajo de los efectos
     get musicVolume() {   // ese -6 dB convertido a factor de volumen
@@ -47,7 +48,7 @@
     typeSfxEvery: 3,      // suena 'type' cada N caracteres (0 = desactivado)
     // Efectos largos que no deben solaparse consigo mismos: si suenan
     // otra vez, la instancia anterior se corta en vez de acumularse.
-    sfxExclusivos: ['documento', 'retina'],
+    sfxExclusivos: ['documento', 'retina', 'loading'],
     loopMusic:    true
   };
 
@@ -488,7 +489,7 @@
     const siguiente = lista.querySelector('.skill:not(.is-visible)');
     if (siguiente) {
       siguiente.classList.add('is-visible');
-      AudioManager.playSfx('beep', 0.45);
+      AudioManager.playSfx('loading');
       return true;                       // quedaba al menos una
     }
     const pista = slide.querySelector('.skills__pista');
