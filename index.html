@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=28" />
+  <link rel="stylesheet" href="./css/styles.css?v=29" />
 </head>
 <body>
 
@@ -1971,6 +1971,83 @@
       </div>
     </section>
 
+    <!-- ============ ESCRITORIO, TERCERA VISITA ============
+         Presente y Experimento futuro ya están revisados y no
+         responden. Solo queda Futuro, que lleva a la intrusión. -->
+    <section class="slide slide--desktop" data-lock>
+      <div class="slide__content">
+        <div class="desktop">
+          <div class="desktop__bar">
+            <span class="desktop__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="desktop__path">UNIDAD SEGURA C:\ARCHIVO_CENTRAL\ALLSTAR7</span>
+            <span class="desktop__meta">3 ELEMENTOS · 2 REVISADOS</span>
+          </div>
+
+          <div class="desktop__screen">
+            <p class="desktop__hint">Queda un directorio sin abrir.</p>
+
+            <div class="folders">
+              <button class="folder is-opened" type="button" disabled>
+                <span class="folder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+                  </svg>
+                </span>
+                <span class="folder__name">Presente</span>
+                <span class="folder__meta">Nivel 1 · Revisado</span>
+              </button>
+
+              <button class="folder is-opened" type="button" disabled>
+                <span class="folder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+                  </svg>
+                </span>
+                <span class="folder__name">Experimento futuro</span>
+                <span class="folder__meta">Nivel 2 · Revisado</span>
+              </button>
+
+              <!-- El último, ya accesible -->
+              <button class="folder" type="button" data-unlock data-click-sfx="reveal">
+                <span class="folder__icon" aria-hidden="true">
+                  <svg viewBox="0 0 64 48">
+                    <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
+                  </svg>
+                </span>
+                <span class="folder__name">Futuro</span>
+                <span class="folder__meta">Nivel 3 · Acceso disponible</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INTRUSIÓN DETECTADA ============
+         Al abrir Futuro, el servidor nos descubre. Los textos y los
+         tiempos están en js/app.js (INTRUSION_PASOS). -->
+    <section class="slide slide--intrusion">
+      <div class="slide__content slide__content--center">
+        <div class="alarma" aria-hidden="true"></div>
+
+        <p class="intrusion__banda">Acceso no autorizado detectado</p>
+
+        <div class="console console--roja">
+          <div class="console__bar">
+            <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="console__title">sesión remota · acc-01</span>
+            <span class="console__state" id="intrusionEstado">COMPROMETIDA</span>
+          </div>
+          <div class="console__body" id="intrusionLog"></div>
+        </div>
+
+        <div class="cuenta is-pending" id="cuentaAtras" data-reveal-after="7200">
+          <span class="cuenta__texto">Expulsión del servidor en</span>
+          <span class="cuenta__num" id="cuentaNum">05</span>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Superposición del escáner de retina (la activa el JS desde la
@@ -2022,6 +2099,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=28"></script>
+  <script src="./js/app.js?v=29"></script>
 </body>
 </html>

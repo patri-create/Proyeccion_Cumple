@@ -343,6 +343,7 @@
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
+    if (slide.classList.contains('slide--intrusion')) runIntrusion();
     if (slide.classList.contains('slide--codigo') && codigoInput) {
       setTimeout(() => codigoInput.focus(), 400);
     }
@@ -367,6 +368,7 @@
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
     if (slide.classList.contains('slide--codigo')) resetCodigo();
+    if (slide.classList.contains('slide--intrusion')) resetIntrusion();
     // El perfil táctico vuelve a empezar de cero
     slide.querySelectorAll('.skills--paso .skill').forEach((s) => s.classList.remove('is-visible'));
     const pista = slide.querySelector('.skills__pista');
@@ -759,6 +761,73 @@
         next();
       }, 2600));
     });
+  }
+
+  /* ============ Intrusión detectada (última diapositiva) ============
+     El servidor descubre la sesión y empieza a expulsarnos. La cuenta
+     atrás se queda trabada a propósito: aquí se corta por ahora. */
+  const INTRUSION_PASOS = [
+    { at: 0,    text: '> Auditoría de sesión iniciada por el servidor remoto' },
+    { at: 900,  text: '> Huella de conexión rastreada hasta el origen', tag: 'warn', tagText: 'EXPUESTA' },
+    { at: 2000, text: '> Credenciales ALLSTAR7 revocadas',              tag: 'warn', tagText: 'SIN ACCESO' },
+    { at: 3200, text: '> Contramedidas desplegadas desde el lado español' },
+    { at: 4400, text: '> Volcado de nuestra actividad en curso…' },
+    { at: 5600, text: 'La inspectora sabe que estamos aquí.', alerta: true }
+  ];
+  const CUENTA_DESDE = 5;
+
+  const intrusionLog    = document.getElementById('intrusionLog');
+  const intrusionEstado = document.getElementById('intrusionEstado');
+  const cuentaNum       = document.getElementById('cuentaNum');
+  let intrusionTimers = [];
+
+  function resetIntrusion() {
+    intrusionTimers.forEach((t) => { clearTimeout(t); clearInterval(t); });
+    intrusionTimers = [];
+    if (!intrusionLog) return;
+    intrusionLog.innerHTML = '';
+    intrusionEstado.textContent = 'COMPROMETIDA';
+    cuentaNum.textContent = String(CUENTA_DESDE).padStart(2, '0');
+    cuentaNum.classList.remove('is-trabado');
+  }
+
+  function runIntrusion() {
+    resetIntrusion();
+    INTRUSION_PASOS.forEach((paso) => {
+      intrusionTimers.push(setTimeout(() => {
+        const linea = document.createElement('p');
+        linea.className = 'console__line' + (paso.alerta ? ' is-alerta' : '');
+        linea.textContent = paso.text;
+        if (paso.tagText) {
+          const tag = document.createElement('span');
+          tag.className = paso.tag || 'warn';
+          tag.textContent = ' ' + paso.tagText;
+          linea.appendChild(tag);
+        }
+        intrusionLog.appendChild(linea);
+        intrusionLog.scrollTop = intrusionLog.scrollHeight;
+        if (paso.alerta) AudioManager.playSfx('denied', 0.6);
+        else playTypeBurst(paso.text);
+      }, paso.at));
+    });
+
+    // La cuenta atrás arranca con la aparición del bloque y se traba al final
+    intrusionTimers.push(setTimeout(() => {
+      let n = CUENTA_DESDE;
+      const tic = setInterval(() => {
+        n--;
+        if (n <= 1) {
+          cuentaNum.textContent = '01';
+          cuentaNum.classList.add('is-trabado');
+          intrusionEstado.textContent = 'RESISTIENDO';
+          clearInterval(tic);
+          return;
+        }
+        cuentaNum.textContent = String(n).padStart(2, '0');
+        AudioManager.playSfx('alert', 0.4);
+      }, 1000);
+      intrusionTimers.push(tic);
+    }, 7600));
   }
 
   /* -------------------- Arranque -------------------- */
