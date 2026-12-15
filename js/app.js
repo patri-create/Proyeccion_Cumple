@@ -702,6 +702,8 @@
     if (!keypad) return;
     codigoLog.innerHTML = '';
     codigoInput.value = '';
+    codigoInput.type = 'text';            // el primer intento se ve
+    codigoInput.placeholder = '· · · ·';
     codigoInput.disabled = false;
     codigoForm.hidden = false;
     codigoEstado.textContent = 'BLOQUEADO';
@@ -716,7 +718,9 @@
       if (!codigo) { codigoInput.focus(); return; }
 
       codigoIntentos++;
-      codigoPrint('> ' + codigo, 'is-echo');     // el código se ve al enviarlo
+      // El primero se ve tal cual; a partir del segundo va oculto
+      const eco = codigoIntentos === 1 ? codigo : '*'.repeat(codigo.length);
+      codigoPrint('> ' + eco, 'is-echo');
       codigoInput.value = '';
 
       if (codigoIntentos === 1) {
@@ -730,6 +734,9 @@
           keypad.classList.remove('is-error');
           codigoPrint(CODIGO_PISTA, 'is-pista');
           AudioManager.playSfx('alert', 0.45);
+          // El segundo código se teclea oculto, en asteriscos
+          codigoInput.type = 'password';
+          codigoInput.placeholder = '• • • •';
           codigoInput.focus();
         }, 1900));
         return;
