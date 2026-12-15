@@ -1025,21 +1025,21 @@
 
   function pintarMensaje() {
     mensajeHuecos.innerHTML = '';
-    for (const car of LETRAS_MENSAJE) {
-      if (car === ' ') {
-        const hueco = document.createElement('span');
-        hueco.className = 'mensaje__espacio';
-        mensajeHuecos.appendChild(hueco);
-        continue;
+    // Cada palabra en su propio bloque: así ninguna se parte al saltar línea
+    LETRAS_MENSAJE.split(' ').forEach((palabra) => {
+      const grupo = document.createElement('span');
+      grupo.className = 'mensaje__palabra';
+      for (const car of palabra) {
+        const oculta = LETRAS_OCULTAS.indexOf(car) !== -1;
+        const visible = !oculta || letrasAcertadas.indexOf(car) !== -1;
+        const s = document.createElement('span');
+        s.className = 'mensaje__car' + (oculta ? ' mensaje__car--oculta' : '')
+                    + (visible ? '' : ' is-vacio');
+        s.textContent = visible ? car : '_';
+        grupo.appendChild(s);
       }
-      const oculta = LETRAS_OCULTAS.indexOf(car) !== -1;
-      const visible = !oculta || letrasAcertadas.indexOf(car) !== -1;
-      const s = document.createElement('span');
-      s.className = 'mensaje__car' + (oculta ? ' mensaje__car--oculta' : '')
-                  + (visible ? '' : ' is-vacio');
-      s.textContent = visible ? car : '_';
-      mensajeHuecos.appendChild(s);
-    }
+      mensajeHuecos.appendChild(grupo);
+    });
   }
 
   function pintarProbadas() {
