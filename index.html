@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=32" />
+  <link rel="stylesheet" href="./css/styles.css?v=33" />
 </head>
 <body>
 
@@ -281,7 +281,7 @@
 
             <div class="folders">
               <!-- Carpeta habilitada -->
-              <button class="folder" type="button" id="folderPresente" data-unlock data-click-sfx="reveal">
+              <button class="folder" type="button" id="folderPresente" data-unlock data-click-sfx="reveal" data-nivel="1">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -292,7 +292,7 @@
               </button>
 
               <!-- Carpetas bloqueadas -->
-              <button class="folder folder--locked" type="button" disabled>
+              <button class="folder folder--locked" type="button" disabled data-nivel="2">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -309,7 +309,7 @@
                 <span class="folder__bar" aria-hidden="true"><i></i></span>
               </button>
 
-              <button class="folder folder--locked" type="button" disabled>
+              <button class="folder folder--locked" type="button" disabled data-nivel="3">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -1739,7 +1739,7 @@
     <!-- ============ ESCRITORIO, SEGUNDA VISITA ============
          Presente ya está abierto y no responde. Ahora se puede entrar
          en Experimento futuro, que lleva a la pantalla del código. -->
-    <section class="slide slide--desktop" data-lock>
+    <section class="slide slide--desktop" data-music="./assets/audio/musica-misterio.mp3" data-lock>
       <div class="slide__content">
         <div class="desktop">
           <div class="desktop__bar">
@@ -1753,7 +1753,7 @@
 
             <div class="folders">
               <!-- Ya visto: no responde -->
-              <button class="folder is-opened" type="button" disabled>
+              <button class="folder is-opened" type="button" disabled data-nivel="1">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -1764,7 +1764,7 @@
               </button>
 
               <!-- Ahora accesible: lleva a la pantalla del código -->
-              <button class="folder" type="button" data-unlock data-click-sfx="reveal">
+              <button class="folder" type="button" data-unlock data-click-sfx="reveal" data-nivel="2">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -1774,7 +1774,7 @@
                 <span class="folder__meta">Nivel 2 · Descifrado completo</span>
               </button>
 
-              <button class="folder folder--locked" type="button" disabled>
+              <button class="folder folder--locked" type="button" disabled data-nivel="3">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -1828,7 +1828,7 @@
          Fotos en ./assets/img/experimento_futuro/ -->
 
     <!-- Proyección 01 · influencer -->
-    <section class="slide slide--dossier slide--futuro">
+    <section class="slide slide--dossier slide--futuro" data-music="./assets/audio/musica-animada.mp3">
       <div class="slide__content">
         <p class="eyebrow eyebrow--futuro">Experimento futuro · Proyección 01 de 03 · algoritmo en fase experimental</p>
 
@@ -1974,7 +1974,7 @@
     <!-- ============ ESCRITORIO, TERCERA VISITA ============
          Presente y Experimento futuro ya están revisados y no
          responden. Solo queda Futuro, que lleva a la intrusión. -->
-    <section class="slide slide--desktop" data-lock>
+    <section class="slide slide--desktop" data-music="./assets/audio/musica-misterio.mp3" data-lock>
       <div class="slide__content">
         <div class="desktop">
           <div class="desktop__bar">
@@ -1987,7 +1987,7 @@
             <p class="desktop__hint">Queda un directorio sin abrir.</p>
 
             <div class="folders">
-              <button class="folder is-opened" type="button" disabled>
+              <button class="folder is-opened" type="button" disabled data-nivel="1">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -1997,7 +1997,7 @@
                 <span class="folder__meta">Nivel 1 · Revisado</span>
               </button>
 
-              <button class="folder is-opened" type="button" disabled>
+              <button class="folder is-opened" type="button" disabled data-nivel="2">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -2008,7 +2008,7 @@
               </button>
 
               <!-- El último, ya accesible -->
-              <button class="folder" type="button" data-unlock data-click-sfx="reveal">
+              <button class="folder" type="button" data-unlock data-click-sfx="reveal" data-nivel="3">
                 <span class="folder__icon" aria-hidden="true">
                   <svg viewBox="0 0 64 48">
                     <path d="M3 10a4 4 0 0 1 4-4h16l6 7h32a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" />
@@ -2092,9 +2092,9 @@
 
           <form class="keypad__form" id="chipForm" autocomplete="off">
             <label class="keypad__label" for="chipInput">Código extraído</label>
-            <input class="keypad__input" id="chipInput" type="text"
+            <input class="keypad__input" id="chipInput" type="password"
                    inputmode="numeric" maxlength="12" autocomplete="off"
-                   autocorrect="off" spellcheck="false" placeholder="· · · ·" />
+                   autocorrect="off" spellcheck="false" placeholder="• • • •" />
             <button class="keypad__enviar" type="submit">Introducir</button>
           </form>
         </div>
@@ -2152,6 +2152,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=32"></script>
+  <script src="./js/app.js?v=33"></script>
 </body>
 </html>

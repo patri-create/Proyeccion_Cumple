@@ -984,7 +984,7 @@
 
       const linea = document.createElement('p');
       linea.className = 'keypad__linea is-echo';
-      linea.textContent = '> ' + codigo;
+      linea.textContent = '> ' + '*'.repeat(codigo.length);   // el código no se enseña
       chipLog.appendChild(linea);
       chipInput.value = '';
       chipInput.disabled = true;
@@ -1096,11 +1096,14 @@
        siguiente empieza a descifrarse, como si fuera a caer después. */
     if (opener.classList.contains('folder')) {
       opener.classList.add('is-opened');
-      opener.querySelector('.folder__meta').textContent = 'Nivel 1 · Abierto';
+      const meta = opener.querySelector('.folder__meta');
+      // El nivel es el de la propia carpeta y no cambia nunca
+      meta.textContent = 'Nivel ' + (opener.dataset.nivel || '?') + ' · Abierto';
       const siguiente = opener.parentElement.querySelector('.folder--locked:not(.is-thawing)');
       if (siguiente) {
         siguiente.classList.add('is-thawing');
-        siguiente.querySelector('.folder__meta').textContent = 'Nivel 2 · Descifrando…';
+        siguiente.querySelector('.folder__meta').textContent =
+          'Nivel ' + (siguiente.dataset.nivel || '?') + ' · Descifrando…';
       }
     }
     next();
@@ -1241,14 +1244,12 @@
     if (retinaBtn) retinaBtn.disabled = false;
     document.querySelectorAll('.redacted.is-open, .evidence.is-open, .protegido.is-open')
       .forEach((b) => b.classList.remove('is-open'));
-    const presente = document.getElementById('folderPresente');
-    if (presente) {
-      presente.classList.remove('is-opened');
-      presente.querySelector('.folder__meta').textContent = 'Nivel 1 · Acceso permitido';
-    }
-    document.querySelectorAll('.folder.is-thawing').forEach((f) => {
+    // Las carpetas vuelven a su estado y a su texto original
+    document.querySelectorAll('.folder').forEach((f) => {
+      const meta = f.querySelector('.folder__meta');
+      if (meta && meta.dataset.original) meta.textContent = meta.dataset.original;
+      if (f.id === 'folderPresente') f.classList.remove('is-opened');
       f.classList.remove('is-thawing');
-      f.querySelector('.folder__meta').textContent = 'Nivel 2 · Requiere nivel 1';
     });
     goTo(0, { force: true, silent: true });
   }
@@ -1287,6 +1288,11 @@
       ['pointerdown', 'keydown', 'touchstart'].forEach((e2) =>
         document.removeEventListener(e2, abrir, true));
     }, true);
+  });
+
+  // Cada carpeta guarda su rótulo inicial para poder restaurarlo
+  document.querySelectorAll('.folder__meta').forEach((m) => {
+    m.dataset.original = m.textContent;
   });
 
   /* Si la URL trae número (…/#5), abre directamente esa diapositiva.

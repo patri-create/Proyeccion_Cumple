@@ -11,9 +11,11 @@ Hay dos pistas, las dos en bucle:
 
 | Archivo | Desde dónde suena |
 |---|---|
-| `musica-misterio.mp3` | Diapositiva 1, hasta el informe de síntesis |
-| `musica-ambiente.mp3` | Diapositiva 9, la primera ficha, hasta el final |
-| `musica-animada.mp3` | Sin usar, guardada por si hace falta |
+| `musica-misterio.mp3` | Diapositiva 1, el expediente |
+| `musica-ambiente.mp3` | Diapositiva 9, las fichas del Presente |
+| `musica-misterio.mp3` | Diapositiva 49, vuelta al escritorio |
+| `musica-animada.mp3` | Diapositiva 51, las proyecciones del futuro |
+| `musica-misterio.mp3` | Diapositiva 54, hasta el final |
 
 El cambio se hace con fundido de salida y de entrada. La segunda la pone el
 generador de fichas: está en `MUSICA_FICHAS`, al principio de
