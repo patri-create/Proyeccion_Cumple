@@ -343,7 +343,8 @@
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
-    if (slide.classList.contains('slide--intrusion')) runIntrusion();
+    if (slide.classList.contains('slide--aliado')) runAliado();
+    else if (slide.classList.contains('slide--intrusion')) runIntrusion();
     if (slide.classList.contains('slide--codigo') && codigoInput) {
       setTimeout(() => codigoInput.focus(), 400);
     }
@@ -368,7 +369,8 @@
     });
     if (slide.classList.contains('slide--terminal')) resetConsole();
     if (slide.classList.contains('slide--codigo')) resetCodigo();
-    if (slide.classList.contains('slide--intrusion')) resetIntrusion();
+    if (slide.classList.contains('slide--aliado')) resetAliado();
+    else if (slide.classList.contains('slide--intrusion')) resetIntrusion();
     // El perfil táctico vuelve a empezar de cero
     slide.querySelectorAll('.skills--paso .skill').forEach((s) => s.classList.remove('is-visible'));
     const pista = slide.querySelector('.skills__pista');
@@ -772,7 +774,7 @@
     { at: 2000, text: '> Credenciales ALLSTAR7 revocadas',              tag: 'warn', tagText: 'SIN ACCESO' },
     { at: 3200, text: '> Contramedidas desplegadas desde el lado español' },
     { at: 4400, text: '> Volcado de nuestra actividad en curso…' },
-    { at: 5600, text: 'La inspectora sabe que estamos aquí.', alerta: true }
+    { at: 5600, text: 'Se ha avisado al Servicio Federal de Seguridad ruso.', alerta: true }
   ];
   const CUENTA_DESDE = 5;
 
@@ -821,13 +823,114 @@
           cuentaNum.classList.add('is-trabado');
           intrusionEstado.textContent = 'RESISTIENDO';
           clearInterval(tic);
+          // La cuenta se queda ahí y ya se puede continuar
+          const slide = cuentaNum.closest('.slide');
+          if (slide) slide.classList.add('is-unlocked');
+          const pista = document.getElementById('intrusionPista');
+          if (pista) { pista.classList.remove('is-pending'); pista.classList.add('is-revealed'); }
           return;
         }
         cuentaNum.textContent = String(n).padStart(2, '0');
         AudioManager.playSfx('alert', 0.4);
-      }, 1000);
+      }, 1600);
       intrusionTimers.push(tic);
     }, 7600));
+  }
+
+  /* ============ El agente aliado sostiene la conexión ============
+     Nos han mantenido dentro desde el otro lado y piden una clave para
+     seguir. Cualquier clave sirve. */
+  const ALIADO_PASOS = [
+    { at: 0,    text: '> Expulsión interrumpida por un tercero' },
+    { at: 1100, text: '> Origen de la interferencia: dentro del propio servidor' },
+    { at: 2400, text: '> Identificación: agente durmiente, alias CARMESÍ', tag: 'ok', tagText: 'ALIADO' },
+    { at: 3800, text: '«Os he sostenido la conexión. No preguntéis cómo.»', alerta: true },
+    { at: 5200, text: '«Tenéis poco tiempo. Introducid la clave de continuidad.»', alerta: true }
+  ];
+  const ALIADO_OK = [
+    { at: 600,  text: '> Clave aceptada · canal restablecido', tag: 'ok', tagText: 'ESTABLE' },
+    { at: 1700, text: 'Seguimos dentro.', alerta: true }
+  ];
+
+  const aliadoLog    = document.getElementById('aliadoLog');
+  const aliadoEstado = document.getElementById('aliadoEstado');
+  const claveForm    = document.getElementById('claveForm');
+  const claveInput   = document.getElementById('claveInput');
+  let aliadoTimers = [];
+  let claveHecha = false;
+
+  function aliadoPrint(texto, paso) {
+    const p = document.createElement('p');
+    p.className = 'console__line' + (paso && paso.alerta ? ' is-alerta' : '');
+    p.textContent = texto;
+    if (paso && paso.tagText) {
+      const tag = document.createElement('span');
+      tag.className = paso.tag || 'ok';
+      tag.textContent = ' ' + paso.tagText;
+      p.appendChild(tag);
+    }
+    aliadoLog.appendChild(p);
+    aliadoLog.scrollTop = aliadoLog.scrollHeight;
+  }
+
+  function resetAliado() {
+    aliadoTimers.forEach(clearTimeout);
+    aliadoTimers = [];
+    claveHecha = false;
+    if (!aliadoLog) return;
+    aliadoLog.innerHTML = '';
+    claveForm.hidden = true;
+    claveInput.value = '';
+    claveInput.disabled = false;
+    aliadoEstado.textContent = 'INTERVENIDO';
+    aliadoEstado.classList.remove('is-ok');
+  }
+
+  function runAliado() {
+    resetAliado();
+    ALIADO_PASOS.forEach((paso) => {
+      aliadoTimers.push(setTimeout(() => {
+        aliadoPrint(paso.text, paso);
+        if (paso.alerta) AudioManager.playSfx('alert', 0.35);
+        else playTypeBurst(paso.text);
+      }, paso.at));
+    });
+    aliadoTimers.push(setTimeout(() => {
+      claveForm.hidden = false;
+      claveInput.focus();
+    }, 6300));
+  }
+
+  if (claveForm) {
+    claveForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (claveHecha) return;
+      const clave = claveInput.value.trim();
+      if (!clave) { claveInput.focus(); return; }
+      claveHecha = true;
+
+      aliadoPrint('> ' + '*'.repeat(clave.length), null);
+      claveInput.disabled = true;
+      claveForm.hidden = true;
+      AudioManager.playSfx('click');
+
+      ALIADO_OK.forEach((paso) => {
+        aliadoTimers.push(setTimeout(() => {
+          aliadoPrint(paso.text, paso);
+          if (paso.alerta) {
+            AudioManager.playSfx('access', 0.7);
+            aliadoEstado.textContent = 'ESTABLE';
+            aliadoEstado.classList.add('is-ok');
+          }
+        }, paso.at));
+      });
+
+      aliadoTimers.push(setTimeout(() => {
+        const slide = claveForm.closest('.slide');
+        if (slide) slide.classList.add('is-unlocked');
+        next();
+      }, 3200));
+    });
   }
 
   /* -------------------- Arranque -------------------- */
