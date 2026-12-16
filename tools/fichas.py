@@ -372,7 +372,7 @@ FICHAS = [
                  'parece más leal que la mayoría de nuestros informadores.'),
 
     dict(archivo='Familia/3-familia.jpg', tipo='foto',
-         complices='Núcleo familiar al completo (12 sujetos)',
+         complices='Núcleo familiar al completo (13 sujetos)',
          ubicacion='Congreso de los Diputados, Madrid',
          sello='CÁM 29 · 11:36:48',
          informe='ATENCIÓN. El núcleo familiar del objetivo se fotografía al completo '
