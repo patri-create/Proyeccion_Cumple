@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=40" />
+  <link rel="stylesheet" href="./css/styles.css?v=41" />
 </head>
 <body>
 
@@ -335,7 +335,7 @@
          Se teclea solo. Los tiempos de cada párrafo están en los
          data-type-delay; data-type-speed son los ms por carácter.
          Al pulsar sobre la hoja se completa el texto de golpe. -->
-    <section class="slide slide--sintesis">
+    <section class="slide slide--sintesis" data-lock>
       <div class="slide__content">
         <div class="sintesis" id="sintesis">
           <header class="sintesis__cab">
@@ -2231,7 +2231,7 @@
       <div class="slide__content slide__content--center">
         <p class="eyebrow eyebrow--alert">Archivo adjunto · colaboración con la Federación</p>
         <h2 class="moscu__titulo">Listado de <em>traidores</em></h2>
-        <p class="traidores__aviso">Marca a quienes cedieron el código.
+        <p class="traidores__aviso">Marca a quienes no colaboraron con el código.
           <span id="traidoresCuenta">0 de 12 señalados</span></p>
 
         <div class="traidores">
@@ -2302,6 +2302,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=40"></script>
+  <script src="./js/app.js?v=41"></script>
 </body>
 </html>

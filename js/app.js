@@ -330,6 +330,11 @@
       el.classList.add('is-revealed');
       // data-reveal-sfx: efecto que suena justo al aparecer
       if (el.dataset.revealSfx) AudioManager.playSfx(el.dataset.revealSfx);
+      // Si es lo último que faltaba, la diapositiva se puede pasar
+      const slide = el.closest('.slide');
+      if (slide && el.classList.contains('sintesis__pie')) {
+        slide.classList.add('is-unlocked');
+      }
     }, wait);
   }
 
@@ -435,6 +440,13 @@
     slides.forEach((s, k) => s.classList.toggle('is-active', k === target));
     index = target;
 
+    /* Una diapositiva con candado vuelve a exigirlo cada vez que se
+       entra en ella: si no, al pasar por segunda vez se podría avanzar
+       sin hacer lo que pide. */
+    if (slides[index].hasAttribute('data-lock')) {
+      slides[index].classList.remove('is-unlocked');
+    }
+
     slideNum.textContent = pad(index + 1);
     progressBar.style.width = ((index + 1) / slides.length * 100) + '%';
     prevBtn.disabled = index === 0;
@@ -483,8 +495,9 @@
       deck.hidden = false;
       [muteBtn, hud, progress, frame, prevBtn, nextBtn].forEach((el) => { el.hidden = false; });
     }
-    // Al saltar se dan por superados los candados
-    slides.forEach((s) => s.classList.add('is-unlocked'));
+    /* Saltar no da por superadas las interacciones: la diapositiva a
+       la que se llega sigue pidiendo lo suyo para poder continuar.
+       Para esquivarla, se salta otra vez con el número siguiente. */
     goTo(idx, { force: true, silent: true });
   }
 
@@ -1405,6 +1418,8 @@
         el.classList.remove('is-pending');
         el.classList.add('is-revealed');
       });
+      const slide = sintesis.closest('.slide');
+      if (slide) slide.classList.add('is-unlocked');
     });
   }
 
