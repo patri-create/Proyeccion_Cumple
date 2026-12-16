@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=38" />
+  <link rel="stylesheet" href="./css/styles.css?v=39" />
 </head>
 <body>
 
@@ -2123,6 +2123,84 @@
       </div>
     </section>
 
+    <!-- ============ CONEXIÓN CON MOSCÚ ============
+         Algoritmo completado y rastreo del servidor. Los pasos están
+         en js/app.js (MOSCU_PASOS). -->
+    <section class="slide slide--moscu" data-lock>
+      <div class="slide__content slide__content--center">
+        <p class="eyebrow">Algoritmo completado · estableciendo conexión</p>
+        <h2 class="moscu__titulo">Servidor central · <em>Moscú</em></h2>
+
+        <div class="gps">
+          <svg class="gps__mapa" viewBox="0 0 600 300" aria-hidden="true">
+            <!-- retícula de meridianos y paralelos -->
+            <g class="gps__red">
+              <path d="M0 60h600M0 110h600M0 160h600M0 210h600M0 260h600" />
+              <path d="M60 0v300M140 0v300M220 0v300M300 0v300M380 0v300M460 0v300M540 0v300" />
+            </g>
+            <!-- trazo del continente, esquemático -->
+            <path class="gps__tierra" d="M70 210 L110 170 L150 185 L190 150 L230 165 L250 130
+                     L300 120 L340 135 L390 105 L440 120 L480 95 L530 110" />
+            <path class="gps__tierra" d="M90 250 L140 235 L200 245 L260 220 L330 230 L400 205
+                     L470 215 L540 190" />
+
+            <!-- origen: Madrid -->
+            <g class="gps__punto gps__punto--origen">
+              <circle cx="120" cy="200" r="4" />
+              <text x="120" y="222">MADRID</text>
+            </g>
+
+            <!-- destino: Moscú -->
+            <g class="gps__punto gps__punto--destino">
+              <circle class="gps__pulso" cx="470" cy="120" r="14" />
+              <circle cx="470" cy="120" r="5" />
+              <path d="M470 96v-18M470 162v-18M446 120h-18M512 120h-18" />
+              <text x="470" y="152">MOSCÚ</text>
+            </g>
+
+            <!-- la ruta, que se dibuja sola -->
+            <path class="gps__ruta" d="M120 200 Q300 60 470 120" />
+          </svg>
+
+          <div class="gps__datos">
+            <span>55° 45′ 21″ N · 37° 37′ 02″ E</span>
+            <span id="gpsEstado">RASTREANDO</span>
+          </div>
+        </div>
+
+        <div class="console console--roja moscu__consola">
+          <div class="console__body" id="moscuLog"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SIRIUS WHITE · LOS TRAIDORES ============
+         Conversación abierta: se puede escribir lo que sea, las
+         respuestas van en orden (SIRIUS_RESPUESTAS en js/app.js). -->
+    <section class="slide slide--intrusion slide--aliado slide--sirius" data-lock>
+      <div class="slide__content slide__content--center">
+        <div class="alarma" aria-hidden="true"></div>
+
+        <p class="intrusion__banda intrusion__banda--aliada">Canal recuperado · Sirius White</p>
+
+        <div class="console console--roja">
+          <div class="console__bar">
+            <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="console__title">canal cifrado · sirius white</span>
+            <span class="console__state is-ok" id="siriusEstado">EN LÍNEA</span>
+          </div>
+          <div class="console__body" id="siriusLog"></div>
+          <form class="keypad__form" id="siriusForm" autocomplete="off">
+            <label class="keypad__label" for="siriusInput">Escribe a Sirius White</label>
+            <input class="keypad__input keypad__input--texto" id="siriusInput" type="text"
+                   maxlength="120" autocomplete="off" autocorrect="off"
+                   spellcheck="false" placeholder="Escribe aquí…" />
+            <button class="keypad__enviar" type="submit">Enviar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Superposición del escáner de retina (la activa el JS desde la
@@ -2174,6 +2252,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=38"></script>
+  <script src="./js/app.js?v=39"></script>
 </body>
 </html>

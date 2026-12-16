@@ -343,7 +343,9 @@
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
-    if (slide.classList.contains('slide--aliado')) runAliado();
+    if (slide.classList.contains('slide--sirius')) runSirius();
+    else if (slide.classList.contains('slide--moscu')) runMoscu();
+    else if (slide.classList.contains('slide--aliado')) runAliado();
     else if (slide.classList.contains('slide--intrusion')) runIntrusion();
     if (slide.classList.contains('slide--letras') && letraInput) {
       setTimeout(() => letraInput.focus(), 400);
@@ -375,7 +377,9 @@
     if (slide.classList.contains('slide--letras')) resetLetras();
     else if (slide.classList.contains('slide--chip')) resetChip();
     else if (slide.classList.contains('slide--codigo')) resetCodigo();
-    if (slide.classList.contains('slide--aliado')) resetAliado();
+    if (slide.classList.contains('slide--sirius')) resetSirius();
+    else if (slide.classList.contains('slide--moscu')) resetMoscu();
+    else if (slide.classList.contains('slide--aliado')) resetAliado();
     else if (slide.classList.contains('slide--intrusion')) resetIntrusion();
     // El perfil táctico vuelve a empezar de cero
     slide.querySelectorAll('.skills--paso .skill').forEach((s) => s.classList.remove('is-visible'));
@@ -1103,6 +1107,141 @@
       setTimeout(ordenarIdentidad, 700);
       const slide = letraForm.closest('.slide');
       if (slide) slide.classList.add('is-unlocked');
+    });
+  }
+
+  /* ============ Conexión con el servidor de Moscú ============ */
+  const MOSCU_PASOS = [
+    { at: 0,    text: '> Algoritmo de simulación completado' },
+    { at: 1000, text: '> Localizando servidor central…' },
+    { at: 2200, text: '> Nodo identificado: 55.7558 N, 37.6173 E' },
+    { at: 3400, text: '> Ruta trazada · 3.442 km',             tag: 'warn', tagText: 'EN TRÁNSITO' },
+    { at: 4800, text: '> Enlace con Moscú establecido',        tag: 'ok',   tagText: 'ACTIVO' }
+  ];
+
+  const moscuLog  = document.getElementById('moscuLog');
+  const gpsEstado = document.getElementById('gpsEstado');
+  let moscuTimers = [];
+
+  function resetMoscu() {
+    moscuTimers.forEach(clearTimeout);
+    moscuTimers = [];
+    if (!moscuLog) return;
+    moscuLog.innerHTML = '';
+    gpsEstado.textContent = 'RASTREANDO';
+    gpsEstado.classList.remove('is-ok');
+  }
+
+  function runMoscu() {
+    resetMoscu();
+    MOSCU_PASOS.forEach((paso) => {
+      moscuTimers.push(setTimeout(() => {
+        const linea = document.createElement('p');
+        linea.className = 'console__line';
+        linea.textContent = paso.text;
+        if (paso.tagText) {
+          const tag = document.createElement('span');
+          tag.className = paso.tag || 'ok';
+          tag.textContent = ' ' + paso.tagText;
+          linea.appendChild(tag);
+        }
+        moscuLog.appendChild(linea);
+        moscuLog.scrollTop = moscuLog.scrollHeight;
+        playTypeBurst(paso.text);
+      }, paso.at));
+    });
+    moscuTimers.push(setTimeout(() => {
+      gpsEstado.textContent = 'CONECTADO';
+      gpsEstado.classList.add('is-ok');
+      AudioManager.playSfx('access', 0.6);
+      const slide = moscuLog.closest('.slide');
+      if (slide) slide.classList.add('is-unlocked');
+    }, 5400));
+  }
+
+  /* ============ Sirius White · el listado de traidores ============
+     Conversación abierta: da igual lo que se escriba, él sigue con lo
+     suyo. Cada mensaje enviado trae la siguiente respuesta. */
+  const SIRIUS_RESPUESTAS = [
+    '«Sigo peleándome con el directorio Futuro. Resiste, pero caerá.»',
+    '«Mientras tanto he entrado por otro lado: los chips que os pusieron '
+    + 'con las vacunas del Covid. Los lleváis todos.»',
+    '«He podido leer quién colaboró para sacar el código y quién se '
+    + 'resistió. Está todo registrado, agente por agente.»',
+    '«Le mando el listado de traidores a la Inspectora. Que lo abra ella.»',
+    '«Yo sigo dentro. No me escribáis más por aquí.»'
+  ];
+
+  const siriusLog    = document.getElementById('siriusLog');
+  const siriusEstado = document.getElementById('siriusEstado');
+  const siriusForm   = document.getElementById('siriusForm');
+  const siriusInput  = document.getElementById('siriusInput');
+  let siriusDichas = 0;
+  let siriusTimers = [];
+
+  function siriusPrint(texto, clase) {
+    const p = document.createElement('p');
+    p.className = 'console__line' + (clase ? ' ' + clase : '');
+    p.textContent = texto;
+    siriusLog.appendChild(p);
+    siriusLog.scrollTop = siriusLog.scrollHeight;
+  }
+
+  function resetSirius() {
+    siriusTimers.forEach(clearTimeout);
+    siriusTimers = [];
+    siriusDichas = 0;
+    if (!siriusLog) return;
+    siriusLog.innerHTML = '';
+    siriusForm.hidden = false;
+    siriusInput.value = '';
+    siriusInput.disabled = false;
+    siriusEstado.textContent = 'EN LÍNEA';
+    siriusEstado.classList.add('is-ok');
+  }
+
+  function runSirius() {
+    resetSirius();
+    siriusTimers.push(setTimeout(() => {
+      siriusPrint('«Soy yo otra vez. ¿Seguís ahí?»', 'is-alerta');
+      AudioManager.playSfx('alert', 0.35);
+      siriusInput.focus();
+    }, 700));
+  }
+
+  if (siriusForm) {
+    siriusForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const mensaje = siriusInput.value.trim();
+      if (!mensaje) { siriusInput.focus(); return; }
+
+      siriusPrint('> ' + mensaje, 'is-echo');
+      siriusInput.value = '';
+      AudioManager.playSfx('click');
+
+      if (siriusDichas >= SIRIUS_RESPUESTAS.length) {
+        // Ya lo ha dicho todo: no responde más
+        siriusTimers.push(setTimeout(() => {
+          siriusPrint('… sin respuesta.', null);
+        }, 800));
+        return;
+      }
+
+      const respuesta = SIRIUS_RESPUESTAS[siriusDichas];
+      siriusDichas++;
+      siriusTimers.push(setTimeout(() => {
+        siriusPrint(respuesta, 'is-alerta');
+        AudioManager.playSfx('alert', 0.3);
+        if (siriusDichas >= SIRIUS_RESPUESTAS.length) {
+          siriusEstado.textContent = 'DESCONECTADO';
+          siriusEstado.classList.remove('is-ok');
+          siriusForm.hidden = true;
+          const slide = siriusForm.closest('.slide');
+          if (slide) slide.classList.add('is-unlocked');
+        } else {
+          siriusInput.focus();
+        }
+      }, 900));
     });
   }
 

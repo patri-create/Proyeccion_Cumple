@@ -1392,6 +1392,79 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide--aliado .console__line.is-echo { color: var(--ink); }
 .keypad--chip { max-width: 30rem; }
 
+/* ================= CONEXIÓN CON MOSCÚ ================= */
+.moscu__titulo {
+  margin: 0 0 1.4rem;
+  font-size: clamp(1.4rem, 4vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.moscu__titulo em { font-style: normal; color: var(--alert); }
+
+.gps {
+  max-width: 42rem;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  background: rgba(0, 0, 0, 0.45);
+}
+.gps__mapa { display: block; width: 100%; height: auto; }
+.gps__red path { stroke: var(--line-soft); stroke-width: 1; fill: none; }
+.gps__tierra { stroke: rgba(16, 238, 200, 0.35); stroke-width: 1.5; fill: none; }
+
+.gps__punto circle { fill: none; stroke-width: 2; }
+.gps__punto text {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-anchor: middle;
+}
+.gps__punto--origen circle { stroke: var(--accent); fill: var(--accent); }
+.gps__punto--origen text   { fill: var(--ink-faint); }
+.gps__punto--destino circle { stroke: var(--alert); }
+.gps__punto--destino circle:nth-of-type(2) { fill: var(--alert); }
+.gps__punto--destino path  { stroke: var(--alert); stroke-width: 1.5; }
+.gps__punto--destino text  { fill: var(--alert); }
+.gps__pulso {
+  fill: none;
+  stroke: var(--alert);
+  transform-origin: 470px 120px;
+  animation: gpsPulso 2.2s ease-out infinite;
+}
+@keyframes gpsPulso {
+  0%   { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+/* La ruta se traza sola de Madrid a Moscú */
+.gps__ruta {
+  fill: none;
+  stroke: var(--accent-2);
+  stroke-width: 2;
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+  animation: trazar 2.6s var(--ease) 600ms forwards;
+}
+@keyframes trazar { to { stroke-dashoffset: 0; } }
+
+.gps__datos {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.6rem 1rem;
+  border-top: 1px solid var(--line-soft);
+  font-size: 0.58rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+#gpsEstado { color: var(--accent-2); }
+#gpsEstado.is-ok { color: var(--alert); }
+
+.moscu__consola { max-width: 42rem; margin: 1.2rem auto 0; text-align: left; }
+.moscu__consola .console__body { min-height: 6.5em; }
+
 /* ================= LAS LETRAS QUE FALTAN ================= */
 .mensaje {
   margin: 1.8rem auto 0;
