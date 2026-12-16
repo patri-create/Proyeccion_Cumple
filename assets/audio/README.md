@@ -15,7 +15,8 @@ Hay dos pistas, las dos en bucle:
 | `musica-ambiente.mp3` | Diapositiva 9, las fichas del Presente |
 | `musica-misterio.mp3` | Diapositiva 49, vuelta al escritorio |
 | `musica-animada.mp3` | Diapositiva 51, las proyecciones del futuro |
-| `musica-misterio.mp3` | Diapositiva 54, hasta el final |
+| `musica-misterio.mp3` | Diapositiva 54, la intrusión |
+| `musica-ambiente.mp3` | Diapositiva 62, el directorio Futuro y el cierre |
 
 El cambio se hace con fundido de salida y de entrada. La segunda la pone el
 generador de fichas: está en `MUSICA_FICHAS`, al principio de
