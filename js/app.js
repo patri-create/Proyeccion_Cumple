@@ -1365,6 +1365,9 @@
     // Mientras se escribe en la terminal, el teclado no navega
     if (e.target && e.target.closest && e.target.closest('input, textarea')) return;
     if (!started) {
+      // En la portada también valen la pantalla completa y el silencio
+      if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); return; }
+      if (e.key === 'm' || e.key === 'M') { setMuteUI(AudioManager.toggleMute()); return; }
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); start(); }
       return;
     }
