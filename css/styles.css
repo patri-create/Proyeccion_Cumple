@@ -45,18 +45,15 @@ html, body {
 
 button { font: inherit; color: inherit; cursor: pointer; }
 
-/* ---- Pantalla completa (tecla F) ----
-   El navegador pinta de blanco el elemento que pasa a pantalla
-   completa si no le damos fondo, y de ahí el marco claro alrededor. */
-html:fullscreen,
-html:-webkit-full-screen,
-:fullscreen,
-:-webkit-full-screen {
-  width: 100%;
-  height: 100%;
-  background: var(--bg);
+/* ============ PANTALLA COMPLETA (tecla F) ============
+   Sin esto, el navegador pinta los márgenes del elemento a pantalla
+   completa con su color por defecto y se ven franjas claras. */
+:fullscreen, :-webkit-full-screen { background: var(--bg) !important; }
+::backdrop, :fullscreen::backdrop { background: var(--bg); }
+html:fullscreen, body:fullscreen {
+  width: 100%; height: 100%;
+  background: linear-gradient(170deg, var(--bg), var(--bg-2));
 }
-::backdrop { background: var(--bg); }
 
 /* ===================== CAPAS DE AMBIENTE ===================== */
 
@@ -264,9 +261,9 @@ html:-webkit-full-screen,
 .deck {
   position: fixed;
   inset: 0;
-  /* inset:0 ya lo estira al viewport. Con 100vw/100vh pueden quedar
-     franjas, porque incluyen la barra de desplazamiento y no siguen a
-     la ventana al entrar en pantalla completa. */
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
   background: linear-gradient(170deg, var(--bg), var(--bg-2));
 }
 
