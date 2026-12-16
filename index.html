@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=43" />
+  <link rel="stylesheet" href="./css/styles.css?v=44" />
 </head>
 <body>
 
@@ -2255,12 +2255,19 @@
     <section class="slide slide--boot slide--futuro-ok" data-music="./assets/audio/musica-ambiente.mp3" data-lock>
       <div class="slide__content slide__content--center">
         <div class="terminal">
-          <p class="terminal__line" data-type="&gt; Sirius White ha forzado el cierre del directorio"></p>
+          <p class="terminal__line" data-type="&gt; Sirius White ha hackeado el directorio"></p>
           <p class="terminal__line" data-type="&gt; Descifrando FUTURO.......... 100%" data-type-delay="1700"></p>
           <p class="terminal__line" data-type="&gt; Proyecciones reales: 3" data-type-delay="3400"></p>
         </div>
         <h2 class="granted is-pending" data-reveal-after="4600" data-reveal-sfx="access">Acceso concedido</h2>
         <p class="lede is-pending" data-reveal-after="5300">Directorio <span class="hi-cian">Futuro</span>. Lo que el algoritmo completo devolvió.</p>
+
+        <div class="is-pending" data-reveal-after="6000">
+          <button class="btn-start btn-entrar" id="entrarFuturo" type="button" data-click-sfx="descifrar">
+            <span class="btn-start__dot" aria-hidden="true"></span>
+            Entrar
+          </button>
+        </div>
       </div>
     </section>
 
@@ -2494,6 +2501,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=43"></script>
+  <script src="./js/app.js?v=44"></script>
 </body>
 </html>

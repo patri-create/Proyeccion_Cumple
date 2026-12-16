@@ -1421,6 +1421,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 /* ============ DIRECTORIO FUTURO · ESCENARIOS REALES ============ */
 .hi-cian { color: var(--accent); }
+.btn-entrar { margin-top: 2.4rem; }
 .slide--real .shot__rec { color: var(--accent) !important; }
 .slide--real .shot__rec::before { animation: none !important; }
 

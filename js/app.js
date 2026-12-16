@@ -1290,6 +1290,16 @@
   });
   actualizarCuenta();
 
+  /* El botón de entrar al directorio Futuro */
+  const entrarFuturo = document.getElementById('entrarFuturo');
+  if (entrarFuturo) {
+    entrarFuturo.addEventListener('click', () => {
+      const slide = entrarFuturo.closest('.slide');
+      if (slide) slide.classList.add('is-unlocked');
+      next();
+    });
+  }
+
   /* ============ Confeti del cierre ============ */
   const COLORES_CONFETI = ['#10eec8', '#ffb340', '#ff4d5e', '#6ea8ff', '#f4f4f8'];
   const confeti = document.getElementById('confeti');
