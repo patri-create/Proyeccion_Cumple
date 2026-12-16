@@ -864,6 +864,8 @@
     '«Están cifrando vuestros mensajes, no puedo leeros. Comunicaos con el '
     + 'móvil interceptado de la Inspectora.»',
     '«Hay muchas interferencias, no la oigo bien. ¡Que grite!»',
+    '«Su voz se entrecorta mucho. ¿Puede ayudarla alguien más? Pero que '
+    + 'griten de verdad.»',
     '«Los rusos, para utilizar su tecnología de simulación de futuros, '
     + 'implantaron un chip a toda la población. Los agentes llevan el código '
     + 'en el subconsciente. Tenéis que provocar que salga de su mente: hay '
@@ -957,7 +959,9 @@
   }
 
   /* ============ El código del subconsciente ============ */
-  const CHIP_OK = 'Código parcialmente desbloqueado · algoritmo incompleto';
+  const CHIP_OK  = 'Código parcialmente desbloqueado · algoritmo incompleto';
+  const CHIP_POR = 'El corte de conexión desvió parte de la transmisión. Faltan '
+                 + 'caracteres por recuperar.';
 
   const chipForm   = document.getElementById('chipForm');
   const chipInput  = document.getElementById('chipInput');
@@ -1001,6 +1005,10 @@
         ok.className = 'keypad__linea is-ok';
         ok.textContent = CHIP_OK;
         chipLog.appendChild(ok);
+        const por = document.createElement('p');
+        por.className = 'keypad__linea is-pista';
+        por.textContent = CHIP_POR;
+        chipLog.appendChild(por);
         chipForm.hidden = true;
         keypadChip.classList.add('is-ok');
         chipEstado.textContent = 'PARCIAL';
@@ -1163,9 +1171,10 @@
      Conversación abierta: da igual lo que se escriba, él sigue con lo
      suyo. Cada mensaje enviado trae la siguiente respuesta. */
   const SIRIUS_RESPUESTAS = [
-    '«Sigo peleándome con el directorio Futuro. Resiste, pero caerá.»',
-    '«Mientras tanto he entrado por otro lado: los chips que os pusieron '
-    + 'con las vacunas del Covid. Los lleváis todos.»',
+    '«Sigo con el directorio Futuro. Estoy a punto de hackearlo para daros acceso.»',
+    '«Tranquilos, estáis haciendo todos un buen trabajo. Mientras tanto he '
+    + 'estado investigando: los chips que os pusieron con las vacunas del '
+    + 'Covid. Los lleváis todos.»',
     '«He podido leer quién colaboró para sacar el código y quién se '
     + 'resistió. Está todo registrado, agente por agente.»',
     '«Le mando el listado de traidores a la Inspectora. Que lo abra ella.»',
@@ -1244,6 +1253,27 @@
       }, 900));
     });
   }
+
+  /* ============ Listado de traidores ============
+     Cada agente se marca y se desmarca al pulsarlo. */
+  const traidoresCuenta = document.getElementById('traidoresCuenta');
+  const agentes = Array.from(document.querySelectorAll('.agente'));
+
+  function actualizarCuenta() {
+    if (!traidoresCuenta) return;
+    const n = agentes.filter((a) => a.classList.contains('is-traidor')).length;
+    traidoresCuenta.textContent = n + ' de ' + agentes.length + ' señalados';
+  }
+
+  agentes.forEach((agente) => {
+    agente.addEventListener('click', () => {
+      const marcado = agente.classList.toggle('is-traidor');
+      agente.setAttribute('aria-pressed', marcado ? 'true' : 'false');
+      AudioManager.playSfx(marcado ? 'denied' : 'reveal', marcado ? 0.45 : 0.5);
+      actualizarCuenta();
+    });
+  });
+  actualizarCuenta();
 
   /* -------------------- Arranque -------------------- */
   function enterDeck() {

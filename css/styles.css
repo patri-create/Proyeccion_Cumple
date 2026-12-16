@@ -1392,6 +1392,77 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .slide--aliado .console__line.is-echo { color: var(--ink); }
 .keypad--chip { max-width: 30rem; }
 
+/* ============ EL IMPLANTE DE LA DIAPOSITIVA DEL CÓDIGO ============ */
+.cerebro { margin: 1.2rem auto 0; width: clamp(130px, 26vw, 190px); }
+.cerebro svg { display: block; width: 100%; height: auto; fill: none; }
+.cerebro__masa  { stroke: var(--accent); stroke-width: 2.4; }
+.cerebro__surco { stroke: rgba(16, 238, 200, 0.45); stroke-width: 1.4; }
+.cerebro__chip rect { stroke: var(--alert); stroke-width: 2; fill: rgba(255, 77, 94, 0.12); }
+.cerebro__chip path { stroke: var(--alert); stroke-width: 1.6; }
+.cerebro__chip { animation: chipLate 1.9s ease-in-out infinite; transform-origin: 80px 67px; }
+@keyframes chipLate {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+.cerebro__pie {
+  margin: 0.7rem 0 0;
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.chip__aviso {
+  margin: 1.2rem auto 0;
+  max-width: 32rem;
+  font-size: 0.78rem;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+/* ================= LISTADO DE TRAIDORES ================= */
+.traidores__aviso {
+  margin: 1rem 0 0;
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+#traidoresCuenta { color: var(--alert); margin-left: 0.6rem; }
+
+.traidores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.7rem;
+  margin: 1.8rem auto 0;
+  max-width: 48rem;
+}
+.agente {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  background: rgba(16, 238, 200, 0.05);
+  color: var(--accent);
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-align: left;
+  transition: background 240ms, border-color 240ms, color 240ms, transform 200ms var(--ease);
+}
+.agente::before {
+  content: "○ ";
+  opacity: 0.7;
+}
+.agente:hover { background: rgba(16, 238, 200, 0.14); transform: translateY(-2px); }
+
+/* Señalado como traidor */
+.agente.is-traidor {
+  border-color: var(--alert);
+  background: rgba(255, 77, 94, 0.12);
+  color: var(--alert);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+.agente.is-traidor::before { content: "✕ "; text-decoration: none; opacity: 1; }
+.agente.is-traidor:hover { background: rgba(255, 77, 94, 0.2); }
+
 /* ================= CONEXIÓN CON MOSCÚ ================= */
 .moscu__titulo {
   margin: 0 0 1.4rem;

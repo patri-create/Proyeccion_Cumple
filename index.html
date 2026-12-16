@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=39" />
+  <link rel="stylesheet" href="./css/styles.css?v=40" />
 </head>
 <body>
 
@@ -2082,6 +2082,29 @@
       <div class="slide__content slide__content--center">
         <p class="eyebrow eyebrow--alert">Extracción del código · sujeto ALLSTAR7</p>
 
+        <!-- El implante, con el chip latiendo dentro -->
+        <div class="cerebro" aria-hidden="true">
+          <svg viewBox="0 0 160 130">
+            <path class="cerebro__masa" d="M52 112c-14 0-24-9-24-21 0-4 1-7 3-10-6-4-9-10-9-17
+                     0-8 5-15 12-18-1-2-1-4-1-6 0-11 9-20 21-20 5 0 9 1 13 4 4-3 9-5 15-5
+                     12 0 22 9 22 20v1c9 2 15 9 15 18 0 6-3 11-8 15 3 3 5 8 5 13 0 13-11 23-25 23
+                     -5 0-9-1-13-4-4 4-10 7-17 7-3 0-6 0-9-1" />
+            <path class="cerebro__surco" d="M62 32c0 14 2 26 2 40s-3 26-6 38" />
+            <path class="cerebro__surco" d="M86 28c-4 12-2 24 2 34s6 22 3 34" />
+            <path class="cerebro__surco" d="M40 56c8 2 16 1 24-2M100 50c-8 4-16 4-24 2M46 86c10-2 20 0 28 4" />
+            <g class="cerebro__chip">
+              <rect x="66" y="56" width="28" height="22" rx="2" />
+              <path d="M72 56v-7M80 56v-7M88 56v-7M72 78v7M80 78v7M88 78v7
+                       M66 62h-7M66 70h-7M94 62h7M94 70h7" />
+              <rect x="74" y="63" width="12" height="8" rx="1" />
+            </g>
+          </svg>
+          <p class="cerebro__pie">Implante activo en todos los agentes</p>
+        </div>
+
+        <p class="chip__aviso">El código viaja en el subconsciente del personal implantado.
+          Sin él, la transmisión no puede continuar.</p>
+
         <div class="keypad keypad--chip" id="keypadChip">
           <div class="keypad__cab">
             <span class="keypad__ruta">\IMPLANTE\SUBCONSCIENTE</span>
@@ -2201,6 +2224,33 @@
       </div>
     </section>
 
+    <!-- ============ LISTADO DE TRAIDORES ============
+         Doce agentes. Al pulsarlos quedan marcados en rojo.
+         Sustituye el texto de cada botón por el nombre que toque. -->
+    <section class="slide slide--traidores">
+      <div class="slide__content slide__content--center">
+        <p class="eyebrow eyebrow--alert">Archivo adjunto · colaboración con la Federación</p>
+        <h2 class="moscu__titulo">Listado de <em>traidores</em></h2>
+        <p class="traidores__aviso">Marca a quienes cedieron el código.
+          <span id="traidoresCuenta">0 de 12 señalados</span></p>
+
+        <div class="traidores">
+          <button class="agente" type="button">Agente 01</button>
+          <button class="agente" type="button">Agente 02</button>
+          <button class="agente" type="button">Agente 03</button>
+          <button class="agente" type="button">Agente 04</button>
+          <button class="agente" type="button">Agente 05</button>
+          <button class="agente" type="button">Agente 06</button>
+          <button class="agente" type="button">Agente 07</button>
+          <button class="agente" type="button">Agente 08</button>
+          <button class="agente" type="button">Agente 09</button>
+          <button class="agente" type="button">Agente 10</button>
+          <button class="agente" type="button">Agente 11</button>
+          <button class="agente" type="button">Agente 12</button>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- Superposición del escáner de retina (la activa el JS desde la
@@ -2252,6 +2302,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=39"></script>
+  <script src="./js/app.js?v=40"></script>
 </body>
 </html>
