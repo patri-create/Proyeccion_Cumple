@@ -1416,11 +1416,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
   border-bottom: 2px solid var(--alert);
   animation: blink 2.2s steps(2) infinite;
 }
-/* Al recuperarse, la letra entra con un golpe */
-.mensaje__car--oculta:not(.is-vacio) { animation: recupera 520ms var(--ease) both; }
+/* Al recuperarse, la letra entra con un golpe.
+   La animación mueve y escala, pero nunca toca la opacidad: si el
+   navegador la congela o no llega a ejecutarla, la letra se ve igual. */
+.mensaje__car--oculta:not(.is-vacio) { animation: recupera 520ms var(--ease); }
 @keyframes recupera {
-  from { opacity: 0; transform: translateY(-14px) scale(1.4); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(-14px) scale(1.5); }
+  to   { transform: none; }
 }
 .mensaje.is-completo .mensaje__car { color: var(--accent); text-shadow: 0 0 30px rgba(16,238,200,0.45); }
 
@@ -1464,6 +1466,18 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .letras__input:focus { border-color: var(--accent); }
 
+/* El campo de la palabra clave es más ancho que el de una letra */
+.letras__input--clave {
+  width: min(16rem, 70vw);
+  font-size: 1.25rem;
+  letter-spacing: 0.35em;
+  text-indent: 0.35em;        /* compensa el espaciado del último carácter */
+}
+.letras__input.is-error {
+  border-color: var(--alert);
+  animation: shake 420ms ease;
+}
+
 .letras__probadas {
   display: flex;
   flex-wrap: wrap;
@@ -1495,8 +1509,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   animation: identidad 620ms var(--ease) both;
 }
 @keyframes identidad {
-  from { opacity: 0; transform: translateY(16px) rotate(-8deg); }
-  to   { opacity: 1; transform: none; }
+  from { transform: translateY(16px) rotate(-8deg); }
+  to   { transform: none; }
 }
 .letras__chip.is-mal  { color: var(--alert); opacity: 0.55; text-decoration: line-through; }
 

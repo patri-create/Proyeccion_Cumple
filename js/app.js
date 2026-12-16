@@ -1012,7 +1012,7 @@
      Se ocultan todas las apariciones de las letras de CAROL. Cada
      acierto las revela todas de golpe. */
   const LETRAS_MENSAJE = 'FELIZ CUMPLEAÑOS INSPECTORA';
-  const LETRAS_OCULTAS = 'CAROL';
+  const LETRAS_OCULTAS = 'CAROL';          // la palabra clave, en orden
   const LETRAS_FINAL   = 'Identidad confirmada';
 
   const mensajeHuecos  = document.getElementById('mensajeHuecos');
@@ -1020,10 +1020,9 @@
   const letraForm      = document.getElementById('letraForm');
   const letraInput     = document.getElementById('letraInput');
   const letrasProbadas = document.getElementById('letrasProbadas');
-  let letrasAcertadas = [];
-  let letrasFalladas = [];
+  let claveResuelta = false;
 
-  function pintarMensaje() {
+  function pintarMensaje(completo) {
     mensajeHuecos.innerHTML = '';
     // Cada palabra en su propio bloque: así ninguna se parte al saltar línea
     LETRAS_MENSAJE.split(' ').forEach((palabra) => {
@@ -1031,29 +1030,17 @@
       grupo.className = 'mensaje__palabra';
       for (const car of palabra) {
         const oculta = LETRAS_OCULTAS.indexOf(car) !== -1;
-        const visible = !oculta || letrasAcertadas.indexOf(car) !== -1;
         const s = document.createElement('span');
         s.className = 'mensaje__car' + (oculta ? ' mensaje__car--oculta' : '')
-                    + (visible ? '' : ' is-vacio');
-        s.textContent = visible ? car : '_';
+                    + (oculta && !completo ? ' is-vacio' : '');
+        s.textContent = (oculta && !completo) ? '_' : car;
         grupo.appendChild(s);
       }
       mensajeHuecos.appendChild(grupo);
     });
   }
 
-  function pintarProbadas() {
-    letrasProbadas.innerHTML = '';
-    letrasFalladas.concat(letrasAcertadas).sort().forEach((l) => {
-      const s = document.createElement('span');
-      const bien = letrasAcertadas.indexOf(l) !== -1;
-      s.className = 'letras__chip ' + (bien ? 'is-bien' : 'is-mal');
-      s.textContent = l;
-      letrasProbadas.appendChild(s);
-    });
-  }
-
-  /** Deja solo las letras acertadas, en el orden en que forman el nombre. */
+  /** Las letras de la clave, en orden, bajo el mensaje ya completo. */
   function ordenarIdentidad() {
     letrasProbadas.innerHTML = '';
     letrasProbadas.classList.add('is-identidad');
@@ -1068,65 +1055,54 @@
   }
 
   function resetLetras() {
-    letrasAcertadas = [];
-    letrasFalladas = [];
+    claveResuelta = false;
     if (!mensajeHuecos) return;
-    pintarMensaje();
+    pintarMensaje(false);
+    letrasProbadas.innerHTML = '';
     letrasProbadas.classList.remove('is-identidad');
-    pintarProbadas();
     letraForm.hidden = false;
     letraInput.value = '';
     letraInput.disabled = false;
-    mensajeAviso.textContent = 'Acierta un primer carácter para acceder al mensaje faltante.';
+    mensajeHuecos.classList.remove('is-completo');
+    mensajeAviso.textContent = 'Los caracteres perdidos componen la palabra clave. Introdúcela en orden.';
     mensajeAviso.className = 'mensaje__aviso';
+  }
+
+  /** Quita acentos y mayúsculas, para no ser quisquillosos al comparar. */
+  function normalizar(texto) {
+    return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toUpperCase().trim();
   }
 
   if (letraForm) {
     letraForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const letra = (letraInput.value || '').trim().toUpperCase();
-      letraInput.value = '';
-      letraInput.focus();
-      if (!letra) return;
+      if (claveResuelta) return;
+      const intento = normalizar(letraInput.value || '');
+      if (!intento) { letraInput.focus(); return; }
 
-      const yaProbada = letrasAcertadas.indexOf(letra) !== -1
-                     || letrasFalladas.indexOf(letra) !== -1;
-      if (yaProbada) {
-        mensajeAviso.textContent = 'Ese carácter ya se ha probado.';
-        mensajeAviso.className = 'mensaje__aviso is-repe';
+      if (intento !== LETRAS_OCULTAS) {
+        AudioManager.playSfx('denied', 0.5);
+        mensajeAviso.textContent = 'Clave incorrecta. Fíjate en qué caracteres faltan.';
+        mensajeAviso.className = 'mensaje__aviso is-mal';
+        letraInput.value = '';
+        letraInput.focus();
+        letraInput.classList.remove('is-error');
+        void letraInput.offsetWidth;          // reinicia la sacudida
+        letraInput.classList.add('is-error');
         return;
       }
 
-      if (LETRAS_OCULTAS.indexOf(letra) !== -1) {
-        letrasAcertadas.push(letra);
-        pintarMensaje();
-        pintarProbadas();
-        AudioManager.playSfx('reveal');
-        const faltan = LETRAS_OCULTAS.length - letrasAcertadas.length;
-        if (faltan > 0) {
-          mensajeAviso.textContent = faltan === 1
-            ? 'Carácter recuperado. Falta uno.'
-            : 'Carácter recuperado. Faltan ' + faltan + '.';
-          mensajeAviso.className = 'mensaje__aviso is-bien';
-        } else {
-          // Están las cinco: el mensaje queda completo
-          mensajeAviso.textContent = LETRAS_FINAL;
-          mensajeAviso.className = 'mensaje__aviso is-final';
-          letraForm.hidden = true;
-          mensajeHuecos.classList.add('is-completo');
-          AudioManager.playSfx('access', 0.75);
-          // Las letras recuperadas se recolocan: forman un nombre
-          setTimeout(ordenarIdentidad, 700);
-          const slide = letraForm.closest('.slide');
-          if (slide) slide.classList.add('is-unlocked');
-        }
-      } else {
-        letrasFalladas.push(letra);
-        pintarProbadas();
-        AudioManager.playSfx('denied', 0.5);
-        mensajeAviso.textContent = 'Ese carácter no pertenece al mensaje.';
-        mensajeAviso.className = 'mensaje__aviso is-mal';
-      }
+      claveResuelta = true;
+      letraInput.disabled = true;
+      letraForm.hidden = true;
+      pintarMensaje(true);                    // el mensaje se completa
+      mensajeHuecos.classList.add('is-completo');
+      mensajeAviso.textContent = LETRAS_FINAL;
+      mensajeAviso.className = 'mensaje__aviso is-final';
+      AudioManager.playSfx('access', 0.75);
+      setTimeout(ordenarIdentidad, 700);
+      const slide = letraForm.closest('.slide');
+      if (slide) slide.classList.add('is-unlocked');
     });
   }
 

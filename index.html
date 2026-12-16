@@ -8,7 +8,7 @@
   <meta name="description" content="Dossier clasificado. Nivel de acceso restringido." />
   <!-- Al tocar css/js hay que subir este ?v= para que el navegador
        no sirva la versión vieja desde su caché. -->
-  <link rel="stylesheet" href="./css/styles.css?v=36" />
+  <link rel="stylesheet" href="./css/styles.css?v=38" />
 </head>
 <body>
 
@@ -2110,13 +2110,13 @@
 
         <div class="mensaje" id="mensajeHuecos" aria-label="Mensaje incompleto"></div>
 
-        <p class="mensaje__aviso" id="mensajeAviso">Acierta un primer carácter para acceder al mensaje faltante.</p>
+        <p class="mensaje__aviso" id="mensajeAviso">Los caracteres perdidos componen la palabra clave. Introdúcela en orden.</p>
 
         <form class="letras__form" id="letraForm" autocomplete="off">
-          <input class="letras__input" id="letraInput" type="text" maxlength="1"
+          <input class="letras__input letras__input--clave" id="letraInput" type="text" maxlength="16"
                  autocomplete="off" autocorrect="off" spellcheck="false"
-                 aria-label="Letra" placeholder="?" />
-          <button class="keypad__enviar" type="submit">Probar</button>
+                 aria-label="Palabra clave" placeholder="· · · · ·" />
+          <button class="keypad__enviar" type="submit">Introducir</button>
         </form>
 
         <div class="letras__probadas" id="letrasProbadas" aria-live="polite"></div>
@@ -2174,6 +2174,6 @@
   <button id="prevBtn" class="nav-arrow nav-arrow--prev" type="button" hidden aria-label="Anterior">‹</button>
   <button id="nextBtn" class="nav-arrow nav-arrow--next" type="button" hidden aria-label="Siguiente">›</button>
 
-  <script src="./js/app.js?v=36"></script>
+  <script src="./js/app.js?v=38"></script>
 </body>
 </html>
