@@ -1419,6 +1419,69 @@ button { font: inherit; color: inherit; cursor: pointer; }
   color: var(--ink-dim);
 }
 
+/* ============ DIRECTORIO FUTURO · ESCENARIOS REALES ============ */
+.hi-cian { color: var(--accent); }
+.slide--real .shot__rec { color: var(--accent) !important; }
+.slide--real .shot__rec::before { animation: none !important; }
+
+.sintesis--cierre { border-top-color: var(--accent); }
+.sintesis__sello--ok { border-color: var(--accent); color: var(--accent); }
+
+/* ===================== FELICIDADES ===================== */
+.slide--fiesta {
+  background:
+    radial-gradient(70% 60% at 50% 45%, rgba(16, 238, 200, 0.16), transparent 70%),
+    linear-gradient(170deg, #050a12, #0d1a24);
+}
+.fiesta__kicker {
+  margin: 0 0 1.2rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.fiesta__titulo {
+  margin: 0;
+  font-size: clamp(2.6rem, 11vw, 7rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  text-shadow: 0 0 44px rgba(16, 238, 200, 0.4);
+}
+.fiesta__titulo em {
+  font-style: normal;
+  color: var(--accent);
+  text-shadow: 0 0 50px rgba(16, 238, 200, 0.7);
+}
+.fiesta__pie {
+  margin: 2rem 0 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+/* Confeti: el JS va soltando trocitos que caen girando */
+.confeti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.confeti i {
+  position: absolute;
+  top: -5vh;
+  width: 9px;
+  height: 15px;
+  opacity: 0.9;
+  animation: caer linear forwards;
+}
+@keyframes caer {
+  to { transform: translateY(112vh) rotate(760deg); }
+}
+
 /* ================= LISTADO DE TRAIDORES ================= */
 .traidores__aviso {
   margin: 1rem 0 0;

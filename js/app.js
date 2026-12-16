@@ -348,7 +348,8 @@
     slide.querySelectorAll('[data-decrypt]').forEach(descifrar);
     slide.querySelectorAll('[data-reveal-after]').forEach(revealLater);
     if (slide.classList.contains('slide--terminal')) runConsole();
-    if (slide.classList.contains('slide--sirius')) runSirius();
+    if (slide.classList.contains('slide--fiesta')) lanzarConfeti();
+    else if (slide.classList.contains('slide--sirius')) runSirius();
     else if (slide.classList.contains('slide--moscu')) runMoscu();
     else if (slide.classList.contains('slide--aliado')) runAliado();
     else if (slide.classList.contains('slide--intrusion')) runIntrusion();
@@ -382,7 +383,8 @@
     if (slide.classList.contains('slide--letras')) resetLetras();
     else if (slide.classList.contains('slide--chip')) resetChip();
     else if (slide.classList.contains('slide--codigo')) resetCodigo();
-    if (slide.classList.contains('slide--sirius')) resetSirius();
+    if (slide.classList.contains('slide--fiesta')) pararConfeti();
+    else if (slide.classList.contains('slide--sirius')) resetSirius();
     else if (slide.classList.contains('slide--moscu')) resetMoscu();
     else if (slide.classList.contains('slide--aliado')) resetAliado();
     else if (slide.classList.contains('slide--intrusion')) resetIntrusion();
@@ -1287,6 +1289,41 @@
     });
   });
   actualizarCuenta();
+
+  /* ============ Confeti del cierre ============ */
+  const COLORES_CONFETI = ['#10eec8', '#ffb340', '#ff4d5e', '#6ea8ff', '#f4f4f8'];
+  const confeti = document.getElementById('confeti');
+  let confetiTimers = [];
+
+  function lanzarConfeti() {
+    if (!confeti) return;
+    confeti.innerHTML = '';
+    const soltar = (cuantos) => {
+      for (let i = 0; i < cuantos; i++) {
+        const trozo = document.createElement('i');
+        trozo.style.left = Math.random() * 100 + '%';
+        trozo.style.background = COLORES_CONFETI[i % COLORES_CONFETI.length];
+        trozo.style.animationDuration = (2.6 + Math.random() * 2.4) + 's';
+        trozo.style.animationDelay = (Math.random() * 0.6) + 's';
+        trozo.style.opacity = 0.65 + Math.random() * 0.35;
+        if (Math.random() > 0.5) trozo.style.borderRadius = '50%';
+        confeti.appendChild(trozo);
+        // Se retira solo para no dejar cientos de nodos colgando
+        setTimeout(() => trozo.remove(), 6000);
+      }
+    };
+    soltar(70);
+    // dos tandas más, para que no se acabe de golpe
+    confetiTimers.push(setTimeout(() => soltar(50), 1400));
+    confetiTimers.push(setTimeout(() => soltar(40), 3000));
+    AudioManager.playSfx('access', 0.8);
+  }
+
+  function pararConfeti() {
+    confetiTimers.forEach(clearTimeout);
+    confetiTimers = [];
+    if (confeti) confeti.innerHTML = '';
+  }
 
   /* -------------------- Arranque -------------------- */
   function enterDeck() {
