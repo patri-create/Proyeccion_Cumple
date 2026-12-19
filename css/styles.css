@@ -1934,17 +1934,27 @@ html:fullscreen, body:fullscreen {
   margin-bottom: 0.5rem;
   font-size: 0.78rem;
 }
-.slide--dossier .file-card {
+.slide--dossier .file-card,
+.slide--futuro .file-card {
   margin-top: 0.65rem;
-  gap: clamp(0.7rem, 1.8vw, 1.35rem);
+  gap: clamp(0.7rem, 1.8vw, 1.25rem);
+  /* Más ancho para texto; foto/vídeo en columna más estrecha */
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+}
+.slide--dossier .file-card__shot,
+.slide--futuro .file-card__shot {
+  max-width: 94%;
+  justify-self: center;
 }
 .slide--dossier .file-card__row {
   padding-bottom: 0.55rem;
   margin-bottom: 0.55rem;
 }
 .slide--dossier .shot img,
-.slide--dossier .shot--video video {
-  max-height: min(43vh, 372px);
+.slide--dossier .shot--video video,
+.slide--futuro .shot img,
+.slide--futuro .shot--video video {
+  max-height: min(35vh, 300px);
 }
 .slide--futuro .file-card__row dd.hi { font-size: 1.48rem; }
 
@@ -1954,10 +1964,27 @@ html:fullscreen, body:fullscreen {
 }
 .slide--redacted .headline { font-size: clamp(1.85rem, 5.1vw, 3.5rem); }
 .slide--skills .skills { margin-top: 1.8rem; gap: 0.95rem; }
-.slide--desktop .desktop__screen { padding: clamp(1rem, 2.8vw, 2rem); }
+.slide--desktop .desktop {
+  max-width: min(64rem, 100%);
+}
+.slide--desktop .desktop__screen { padding: clamp(1rem, 2.6vw, 1.85rem) clamp(1.1rem, 2.8vw, 2.1rem); }
 .slide--desktop .desktop__hint {
   margin-bottom: 1.2rem;
   font-size: 0.8rem;
+}
+.slide--desktop .folders {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.55rem, 1.5vw, 1.1rem);
+}
+.slide--desktop .folder {
+  padding: 1.25rem 0.65rem 1rem;
+  width: 100%;
+}
+.slide--desktop .folder__meta {
+  white-space: normal;
+  line-height: 1.42;
+  letter-spacing: 0.07em;
+  max-width: 100%;
 }
 .slide--sintesis .sintesis { margin-top: -0.2rem; }
 
