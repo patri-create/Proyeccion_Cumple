@@ -196,9 +196,9 @@ html:fullscreen, body:fullscreen {
   border-radius: 2px;
   background: rgba(16, 238, 200, 0.08);
   color: var(--accent);
-  font-size: 0.85rem;
+  font-size: clamp(0.92rem, 1.35vw, 1.02rem);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: background 260ms, box-shadow 260ms, transform 260ms var(--ease);
   box-shadow: 0 0 0 rgba(16, 238, 200, 0);
@@ -214,7 +214,12 @@ html:fullscreen, body:fullscreen {
 }
 @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.7); } }
 
-.intro__hint { margin-top: 2.2rem; font-size: 0.68rem; letter-spacing: 0.14em; color: var(--ink-faint); }
+.intro__hint {
+  margin-top: 2rem;
+  font-size: clamp(0.76rem, 1.1vw, 0.86rem);
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+}
 
 /* ---- Registro de conexión de la portada ---- */
 .bootseq {
@@ -231,9 +236,9 @@ html:fullscreen, body:fullscreen {
 }
 .bootseq__line {
   margin: 0 0 0.4rem;
-  font-size: 0.74rem;
-  letter-spacing: 0.04em;
-  line-height: 1.5;
+  font-size: clamp(0.84rem, 1.25vw, 0.96rem);
+  letter-spacing: 0.03em;
+  line-height: 1.48;
   color: var(--ink-dim);
   white-space: pre-wrap;
 }
@@ -386,10 +391,10 @@ html:fullscreen, body:fullscreen {
 }
 
 .denied__reason {
-  margin: 1.4rem auto 2.6rem;
-  font-size: 0.82rem;
-  line-height: 2;
-  letter-spacing: 0.1em;
+  margin: 1.2rem auto 2.2rem;
+  font-size: clamp(0.9rem, 1.35vw, 1.02rem);
+  line-height: 1.78;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--ink-dim);
 }
@@ -403,9 +408,9 @@ html:fullscreen, body:fullscreen {
   border-radius: 2px;
   background: rgba(16, 238, 200, 0.07);
   color: var(--accent);
-  font-size: 0.82rem;
+  font-size: clamp(0.92rem, 1.4vw, 1.04rem);
   font-weight: 600;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: background 260ms, box-shadow 260ms, transform 260ms var(--ease);
 }
@@ -413,7 +418,13 @@ html:fullscreen, body:fullscreen {
 .btn-retina:disabled { opacity: 0.4; pointer-events: none; }
 .btn-retina__eye svg { width: 30px; fill: none; stroke: currentColor; stroke-width: 2.4; display: block; }
 
-.denied__hint { margin-top: 1.6rem; font-size: 0.65rem; letter-spacing: 0.18em; color: var(--ink-faint); text-transform: uppercase; }
+.denied__hint {
+  margin-top: 1.4rem;
+  font-size: clamp(0.76rem, 1.15vw, 0.88rem);
+  letter-spacing: 0.14em;
+  color: var(--ink-faint);
+  text-transform: uppercase;
+}
 
 /* ---- Superposición del escáner de retina ---- */
 .retina-scan {
@@ -464,8 +475,8 @@ html:fullscreen, body:fullscreen {
 
 .retina-scan__status {
   margin: 0;
-  font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  font-size: clamp(0.84rem, 1.3vw, 0.96rem);
+  letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--accent);
   min-height: 1.2em;
@@ -628,9 +639,9 @@ html:fullscreen, body:fullscreen {
 .skills--paso .skill.is-visible .skill__fill { width: calc(var(--val) * 1%); }
 
 .skills__pista {
-  margin: 1.6rem 0 0;
-  font-size: 0.64rem;
-  letter-spacing: 0.2em;
+  margin: 1.4rem 0 0;
+  font-size: clamp(0.74rem, 1.1vw, 0.86rem);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--accent-2);
   animation: blink 2s steps(2) infinite;
@@ -660,7 +671,13 @@ html:fullscreen, body:fullscreen {
 .skill__val--low { color: var(--alert); }
 
 /* ================= 05 · CENSURADO ================= */
-.redacted-hint { margin: 1.2rem 0 0; font-size: 0.68rem; letter-spacing: 0.16em; color: var(--accent-2); text-transform: uppercase; }
+.redacted-hint {
+  margin: 1rem 0 0;
+  font-size: clamp(0.76rem, 1.15vw, 0.88rem);
+  letter-spacing: 0.14em;
+  color: var(--accent-2);
+  text-transform: uppercase;
+}
 
 /* Texto del informe + prueba adjunta, en dos columnas */
 .case-file {
@@ -873,8 +890,8 @@ html:fullscreen, body:fullscreen {
   border: 1px solid var(--line);
   background: transparent;
   color: var(--accent);
-  font-size: 0.6rem;
-  letter-spacing: 0.18em;
+  font-size: clamp(0.68rem, 1vw, 0.78rem);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   transition: background 240ms, border-color 240ms;
 }
@@ -1369,8 +1386,8 @@ html:fullscreen, body:fullscreen {
   margin-top: 1.8rem;
 }
 .cuenta__texto {
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
+  font-size: clamp(0.76rem, 1.15vw, 0.88rem);
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--ink-dim);
 }
@@ -1499,8 +1516,8 @@ html:fullscreen, body:fullscreen {
 /* ================= LISTADO DE TRAIDORES ================= */
 .traidores__aviso {
   margin: 1rem 0 0;
-  font-size: 0.66rem;
-  letter-spacing: 0.18em;
+  font-size: clamp(0.74rem, 1.1vw, 0.86rem);
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -1756,8 +1773,8 @@ html:fullscreen, body:fullscreen {
   padding: 0.7rem 1.1rem;
   border-bottom: 1px solid var(--line-soft);
   background: rgba(16, 238, 200, 0.05);
-  font-size: 0.56rem;
-  letter-spacing: 0.16em;
+  font-size: clamp(0.64rem, 1vw, 0.74rem);
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 .keypad__ruta   { color: var(--ink-faint); }
@@ -1767,8 +1784,8 @@ html:fullscreen, body:fullscreen {
 .keypad__log { padding: 1rem 1.1rem 0; min-height: 5.5em; }
 .keypad__linea {
   margin: 0 0 0.45rem;
-  font-size: 0.74rem;
-  line-height: 1.6;
+  font-size: clamp(0.86rem, 1.28vw, 0.98rem);
+  line-height: 1.55;
   letter-spacing: 0.03em;
   color: var(--ink-dim);
 }
@@ -1803,8 +1820,8 @@ html:fullscreen, body:fullscreen {
 }
 .keypad__label {
   grid-column: 1 / -1;
-  font-size: 0.56rem;
-  letter-spacing: 0.2em;
+  font-size: clamp(0.66rem, 1vw, 0.76rem);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--ink-faint);
 }
@@ -1829,8 +1846,8 @@ html:fullscreen, body:fullscreen {
   border: 1px solid var(--accent);
   background: rgba(16, 238, 200, 0.08);
   color: var(--accent);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: clamp(0.72rem, 1.05vw, 0.84rem);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   transition: background 240ms;
 }
