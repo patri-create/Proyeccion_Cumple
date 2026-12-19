@@ -1505,10 +1505,10 @@ html:fullscreen, body:fullscreen {
 
 .traidores {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
   gap: 0.7rem;
   margin: 1.8rem auto 0;
-  max-width: 48rem;
+  max-width: 52rem;
 }
 .agente {
   padding: 0.85rem 1rem;
