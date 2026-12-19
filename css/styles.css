@@ -1349,6 +1349,12 @@ html:fullscreen, body:fullscreen {
   .file-card__shot { grid-row: auto; }
   .file-card__report { grid-column: 1; }
   .shot img { max-height: 40vh; }
+  .slide--dossier .shot img,
+  .slide--dossier .shot--video video,
+  .slide--futuro .shot img,
+  .slide--futuro .shot--video video {
+    max-height: min(46vh, 380px);
+  }
 }
 
 /* ============ PROYECCIONES DEL EXPERIMENTO FUTURO ============
@@ -1985,14 +1991,14 @@ html:fullscreen, body:fullscreen {
 .slide--dossier .file-card,
 .slide--futuro .file-card {
   margin-top: 0.65rem;
-  gap: clamp(0.7rem, 1.8vw, 1.25rem);
-  /* Más ancho para texto; foto/vídeo en columna más estrecha */
-  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+  gap: clamp(0.7rem, 1.8vw, 1.2rem);
+  /* Vertical: la foto puede ocupar más; el informe sigue en columna derecha */
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
 }
 .slide--dossier .file-card__shot,
 .slide--futuro .file-card__shot {
-  max-width: 94%;
-  justify-self: center;
+  max-width: 100%;
+  justify-self: stretch;
 }
 .slide--dossier .file-card__row {
   padding-bottom: 0.55rem;
@@ -2002,7 +2008,11 @@ html:fullscreen, body:fullscreen {
 .slide--dossier .shot--video video,
 .slide--futuro .shot img,
 .slide--futuro .shot--video video {
-  max-height: min(35vh, 300px);
+  max-height: min(48vh, 420px);
+}
+.slide--dossier .shot.protegido:not(.is-open),
+.slide--futuro .shot.protegido:not(.is-open) {
+  min-height: clamp(11rem, 27vh, 15.5rem);
 }
 .slide--futuro .file-card__row dd.hi { font-size: 1.48rem; }
 
