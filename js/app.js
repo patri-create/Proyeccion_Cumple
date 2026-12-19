@@ -353,8 +353,10 @@
     else if (slide.classList.contains('slide--moscu')) runMoscu();
     else if (slide.classList.contains('slide--aliado')) runAliado();
     else if (slide.classList.contains('slide--intrusion')) runIntrusion();
-    if (slide.classList.contains('slide--letras') && letraInput) {
-      setTimeout(() => letraInput.focus(), 400);
+    if (slide.classList.contains('slide--letras')) {
+      // El mensaje se monta en JS: sin esto la primera visita llega vacía
+      if (mensajeHuecos) pintarMensaje(claveResuelta);
+      if (letraInput) setTimeout(() => letraInput.focus(), 400);
     } else if (slide.classList.contains('slide--chip') && chipInput) {
       setTimeout(() => chipInput.focus(), 400);
     } else if (slide.classList.contains('slide--codigo') && codigoInput) {
@@ -1132,6 +1134,8 @@
       if (slide) slide.classList.add('is-unlocked');
     });
   }
+
+  if (mensajeHuecos) pintarMensaje(false);
 
   /* ============ Conexión con el servidor de Moscú ============ */
   const MOSCU_PASOS = [
