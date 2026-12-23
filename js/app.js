@@ -724,6 +724,11 @@
   const CODIGO_ERROR = 'Código incorrecto · acceso denegado';
   const CODIGO_PISTA = '[CANAL NO IDENTIFICADO · alias SIRIUS WHITE] «He logrado hackear '
                      + 'el sistema. El código está escondido en el futbolín.»';
+  const CODIGO_SIRIUS = '[CANAL NO IDENTIFICADO · alias SIRIUS WHITE] «¡Me están '
+                      + 'cifrando los mensajes! Escuchad: no es un código, es una дата. '
+                      + 'Tiene que ver con la Navidad, fantasma, pasado, presente y '
+                      + 'будущее… Ordenad los числа como un año y buscad donde viven '
+                      + 'las historias…, мне обрывают связь»';
   const CODIGO_OK    = 'Código verificado · directorio desbloqueado';
 
   const keypad       = document.getElementById('keypad');
@@ -762,12 +767,13 @@
     codigoForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const codigo = codigoInput.value.trim();
-      if (!codigo) { codigoInput.focus(); return; }
+      // El primer intento necesita algo escrito; los siguientes valen vacíos
+      if (!codigo && codigoIntentos === 0) { codigoInput.focus(); return; }
 
       codigoIntentos++;
       // El primero se ve tal cual; a partir del segundo va oculto
       const eco = codigoIntentos === 1 ? codigo : '*'.repeat(codigo.length);
-      codigoPrint('> ' + eco, 'is-echo');
+      codigoPrint('> ' + (eco || '—'), 'is-echo');
       codigoInput.value = '';
 
       if (codigoIntentos === 1) {
@@ -789,7 +795,21 @@
         return;
       }
 
-      // A partir del segundo intento, vale cualquier cosa
+      if (codigoIntentos === 2) {
+        /* El canal vuelve a abrirse: Sirius White suelta la pista buena
+           antes de que le corten. Después queda otro intento, el bueno. */
+        keypad.classList.add('is-error');
+        AudioManager.playSfx('denied', 0.5);
+        codigoTimers.push(setTimeout(() => {
+          keypad.classList.remove('is-error');
+          codigoPrint(CODIGO_SIRIUS, 'is-pista');
+          AudioManager.playSfx('alert', 0.45);
+          codigoInput.focus();
+        }, 800));
+        return;
+      }
+
+      // A partir del tercer intento, vale cualquier cosa
       codigoInput.disabled = true;
       codigoTimers.push(setTimeout(() => {
         keypad.classList.add('is-ok');
