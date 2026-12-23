@@ -1551,6 +1551,8 @@ html:fullscreen, body:fullscreen {
 }
 
 /* ================= LISTADO DE TRAIDORES ================= */
+/* Esta diapositiva necesita más ancho que las demás */
+.slide--traidores .slide__content { max-width: 92rem; }
 .traidores__aviso {
   margin: 1rem 0 0;
   font-size: clamp(0.74rem, 1.1vw, 0.86rem);
@@ -1562,10 +1564,10 @@ html:fullscreen, body:fullscreen {
 
 .traidores {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
   gap: 0.7rem;
   margin: 1.8rem auto 0;
-  max-width: 52rem;
+  max-width: 100%;          /* la rejilla aprovecha todo el ancho */
 }
 .agente {
   padding: 0.85rem 1rem;
@@ -1575,12 +1577,17 @@ html:fullscreen, body:fullscreen {
   font-size: clamp(0.98rem, 1.42vw, 1.1rem);
   letter-spacing: 0.09em;
   text-align: left;
+  white-space: nowrap;      /* el alias se lee de una línea, sin recortes */
   transition: background 240ms, border-color 240ms, color 240ms, transform 200ms var(--ease);
 }
-.agente::before {
-  content: "○ ";
-  opacity: 0.7;
+/* El número de orden, delante del alias */
+.agente__num {
+  display: inline-block;
+  min-width: 1.7em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
 }
+.agente.is-traidor .agente__num { color: var(--alert); text-decoration: none; }
 .agente:hover { background: rgba(16, 238, 200, 0.14); transform: translateY(-2px); }
 
 /* Señalado como traidor */
@@ -1591,7 +1598,7 @@ html:fullscreen, body:fullscreen {
   text-decoration: line-through;
   text-decoration-thickness: 1px;
 }
-.agente.is-traidor::before { content: "✕ "; text-decoration: none; opacity: 1; }
+
 .agente.is-traidor:hover { background: rgba(255, 77, 94, 0.2); }
 
 /* ================= CONEXIÓN CON MOSCÚ ================= */
