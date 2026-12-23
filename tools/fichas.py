@@ -18,6 +18,24 @@ Campos:
 
 FICHAS = [
 
+    # ----------------------------- MARIA
+    dict(archivo='Maria/1-eclipse.jpg', tipo='foto',
+         complices='María · Rubén · Patri · un cuarto sujeto sin interés',
+         ubicacion='Fuentepiñel, Segovia · eclipse de 2026',
+         sello='CÁM 38 · 20:41:17',
+         informe='Cinco sujetos avanzan en formación por campo abierto a las afueras '
+                 'de Fuentepiñel, provincia de Segovia, coincidiendo con el eclipse. La '
+                 'lectura de esta Dirección es inequívoca: marcha de acondicionamiento '
+                 'físico combinada con un ejercicio de desplazamiento sobre terreno '
+                 'descubierto en condiciones de oscuridad, exactamente el tipo de '
+                 'maniobra que se ensaya antes de cruzar una frontera de noche. Visores '
+                 'oscuros en los cinco y separación regular entre ellos. El único '
+                 'elemento cuya función táctica no hemos logrado determinar es el '
+                 'girasol seco que uno de los cómplices sostiene en alto. La penumbra '
+                 'duró dos minutos; ellos siguieron allí hasta que se puso el sol. Se '
+                 'recomienda no subestimar a una unidad capaz de recorrer media '
+                 'península para entrenar sin saber que está entrenando.'),
+
     # ----------------------------- MARILUZ
     dict(archivo='Mariluz/1-bolera.jpg', tipo='foto',
          complices='Mariluz',

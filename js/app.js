@@ -453,8 +453,7 @@
 
     slideNum.textContent = pad(index + 1);
     progressBar.style.width = ((index + 1) / slides.length * 100) + '%';
-    prevBtn.disabled = index === 0;
-    nextBtn.disabled = index === slides.length - 1;
+    refreshNavButtons();
 
     const music = musicFor(index);
     if (music) AudioManager.playMusic(music);
@@ -474,6 +473,16 @@
   /** Diapositivas con data-lock no dejan avanzar hasta desbloquearse. */
   function isLocked(slide) {
     return slide.hasAttribute('data-lock') && !slide.classList.contains('is-unlocked');
+  }
+
+  /** data-no-prev: el botón ‹ no retrocede (secuencias que se reinician al salir). */
+  function blocksPrev(slide) {
+    return slide.hasAttribute('data-no-prev');
+  }
+
+  function refreshNavButtons() {
+    prevBtn.disabled = index === 0 || blocksPrev(slides[index]);
+    nextBtn.disabled = index === slides.length - 1;
   }
 
   function denyAdvance(slide) {
@@ -540,7 +549,11 @@
     if (isLocked(current)) { denyAdvance(current); return; }
     if (index < slides.length - 1) goTo(index + 1);
   }
-  function prev() { if (index > 0) goTo(index - 1); }
+  function prev() {
+    const current = slides[index];
+    if (blocksPrev(current)) { denyAdvance(current); return; }
+    if (index > 0) goTo(index - 1);
+  }
 
   /* ============ Secuencia de conexión fallida de la portada ============
      Cada paso: texto, cuándo aparece (ms) y cómo termina.
@@ -1395,7 +1408,8 @@
         e.preventDefault(); next(); break;
       case 'ArrowLeft':
       case 'PageUp':
-        e.preventDefault(); prev(); break;
+        e.preventDefault();
+        break;
       case 'Home': e.preventDefault(); goTo(0); break;
       case 'End':  e.preventDefault(); goTo(slides.length - 1); break;
       case 'm':
@@ -1411,13 +1425,12 @@
   });
 
   /* ------------- Clic / toque para navegar -------------
-     Zona izquierda (25%) retrocede, el resto avanza.
+     Solo avanza; retroceder únicamente con el botón ‹.
      Los elementos interactivos no navegan.               */
   deck.addEventListener('click', (e) => {
     if (!started) return;
     if (e.target.closest('button, a, input, .redacted, .sintesis, [data-click-sfx]')) return;
-    if (e.clientX < window.innerWidth * 0.25) prev();
-    else next();
+    next();
   });
 
   /* ------------- Elementos que desbloquean y avanzan -------------
@@ -1505,7 +1518,7 @@
     if (touchX === null) return;
     const dx = e.changedTouches[0].clientX - touchX;
     const dy = e.changedTouches[0].clientY - touchY;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) (dx < 0 ? next : prev)();
+    if (dx < -50 && Math.abs(dx) > Math.abs(dy)) next();
     touchX = touchY = null;
   }, { passive: true });
 

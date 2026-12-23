@@ -32,7 +32,7 @@ FIN = '    <!-- FICHAS:FIN -->'
 SIGLAS = {
     'Familia': 'FA', 'Gurupaso': 'GU', 'Jessica': 'JE',
     'Mariluz': 'ML', 'Rober': 'RO', 'Sahily': 'SH', 'Sara': 'SR',
-    'Juanki': 'JU',
+    'Juanki': 'JU', 'Maria': 'MA',
     'Silvia': 'SI', 'Toni': 'TO',
 }
 
