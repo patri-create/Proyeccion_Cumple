@@ -38,6 +38,7 @@
     audioVersion: 3,
     sfxVolume:    0.65,   // volumen de los efectos (0–1)
     musicDb:      -16,    // la música suena 16 dB por debajo de los efectos
+    videoDb:      3,      // los vídeos suenan 3 dB por encima de lo normal
     get musicVolume() {   // ese -6 dB convertido a factor de volumen
       return this.sfxVolume * Math.pow(10, this.musicDb / 20);
     },
@@ -179,6 +180,24 @@
         }
       };
       this._fadeTimers.set(audio, requestAnimationFrame(step));
+    },
+
+    /** Amplifica un vídeo por encima de su volumen máximo.
+        La propiedad volume no pasa de 1, así que el audio se encamina
+        por un nodo de ganancia. Solo se puede enganchar una vez por
+        elemento, de ahí la marca. */
+    amplificarVideo(v) {
+      if (!this.ctx || v._amplificado) return;
+      try {
+        const fuente = this.ctx.createMediaElementSource(v);
+        const ganancia = this.ctx.createGain();
+        ganancia.gain.value = Math.pow(10, CONFIG.videoDb / 20);
+        fuente.connect(ganancia).connect(this.ctx.destination);
+        v._amplificado = true;
+      } catch (e) {
+        // Si el navegador no deja, el vídeo suena a su volumen normal
+      }
+      if (this.ctx.state === 'suspended') this.ctx.resume();
     },
 
     /** Baja la música mientras suena un vídeo, para que se oiga. */
@@ -1481,7 +1500,11 @@
 
   /* ------------- Vídeos: la música se aparta cuando suenan ------------- */
   document.addEventListener('play', (e) => {
-    if (e.target.tagName === 'VIDEO') AudioManager.duckMusic(true);
+    if (e.target.tagName === 'VIDEO') {
+      // También al darle a reproducir desde los controles del vídeo
+      AudioManager.amplificarVideo(e.target);
+      AudioManager.duckMusic(true);
+    }
   }, true);
   ['pause', 'ended'].forEach((evento) => {
     document.addEventListener(evento, (e) => {
@@ -1519,6 +1542,8 @@
       const v = block.querySelector('video');
       if (v) {
         v.muted = false;
+        v.volume = 1;
+        AudioManager.amplificarVideo(v);
         const p = v.play();
         if (p && p.catch) p.catch(() => {});
       }

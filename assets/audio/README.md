@@ -82,3 +82,11 @@ guarde nada, así que basta con recargar.
 
 Para la versión publicada, sube `CONFIG.audioVersion` en `js/app.js` y se
 descargarán todos de nuevo.
+
+## Volumen de los vídeos
+
+Los seis vídeos de las fichas suenan 3 dB por encima de su nivel normal. La
+propiedad de volumen de un vídeo no pasa de su máximo, así que el audio se
+encamina por un nodo de ganancia; el valor está en `CONFIG.videoDb`, en
+`js/app.js`. Mientras un vídeo suena, la música baja a un cuarto y vuelve al
+pausarlo o al salir de la ficha.
