@@ -31,10 +31,9 @@ FICHAS = [
                  'maniobra que se ensaya antes de cruzar una frontera de noche. Visores '
                  'oscuros en los cinco y separación regular entre ellos. El único '
                  'elemento cuya función táctica no hemos logrado determinar es el '
-                 'girasol seco que uno de los cómplices sostiene en alto. La penumbra '
-                 'duró dos minutos; ellos siguieron allí hasta que se puso el sol. Se '
-                 'recomienda no subestimar a una unidad capaz de recorrer media '
-                 'península para entrenar.'),
+                 'girasol seco que uno de los cómplices sostiene en alto. Se recomienda '
+                 'no subestimar a una unidad capaz de recorrer media península para '
+                 'entrenar.'),
 
     # ----------------------------- MARILUZ
     dict(archivo='Mariluz/1-bolera.jpg', tipo='foto',
