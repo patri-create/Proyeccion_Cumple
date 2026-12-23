@@ -362,8 +362,8 @@ FICHAS = [
                  'pequeño formato. El análisis de la grabación descarta el consumo '
                  'recreativo: la ingesta es metódica, pieza a pieza, con pausas '
                  'regulares entre unidades. Nuestros especialistas lo identifican como '
-                 'un protocolo de mitridatismo, la ingestión progresiva de sustancias '
-                 'para habituar el organismo. Se concluye que estaban probando venenos '
+                 'un protocolo para desarrollar inmunidad: la ingestión progresiva de '
+                 'sustancias para habituar el organismo. Se concluye que estaban probando venenos '
                  'para preparar el cuerpo ante un eventual secuestro. Los tres '
                  'sobrevivieron.'),
 
