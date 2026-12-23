@@ -34,7 +34,7 @@ FICHAS = [
                  'girasol seco que uno de los cómplices sostiene en alto. La penumbra '
                  'duró dos minutos; ellos siguieron allí hasta que se puso el sol. Se '
                  'recomienda no subestimar a una unidad capaz de recorrer media '
-                 'península para entrenar sin saber que está entrenando.'),
+                 'península para entrenar.'),
 
     # ----------------------------- MARILUZ
     dict(archivo='Mariluz/1-bolera.jpg', tipo='foto',
